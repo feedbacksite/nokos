@@ -260,28 +260,6 @@
       resize: vertical;
     }
 
-    .img-preview-box {
-      margin-top: 8px;
-      display: none;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-      background: var(--bg);
-      padding: 6px;
-    }
-
-    .img-preview-box.has-img {
-      display: block;
-    }
-
-    .img-preview-box img {
-      display: block;
-      width: 100%;
-      max-height: 180px;
-      object-fit: cover;
-      border-radius: 7px;
-    }
-
     .star-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -303,6 +281,40 @@
       background: var(--gold-soft);
       border-color: var(--gold);
       color: var(--gold);
+    }
+
+    .star-quote-box {
+      margin-top: 8px;
+      padding: 8px 11px;
+      border-radius: 8px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fde68a;
+      font-size: 0.79rem;
+      font-weight: 700;
+    }
+
+    .img-preview-box {
+      margin-top: 8px;
+      display: none;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--bg);
+      padding: 6px;
+    }
+
+    .img-preview-box.has-img {
+      display: block;
+    }
+
+    .img-preview-box img {
+      display: block;
+      width: 100%;
+      max-height: 180px;
+      object-fit: contain;
+      border-radius: 7px;
+      cursor: zoom-in;
     }
 
     .btn {
@@ -404,7 +416,7 @@
     .fb-top {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       gap: 10px;
       flex-wrap: wrap;
     }
@@ -441,11 +453,22 @@
       border-radius: 6px;
     }
 
+    .fb-rating-box {
+      text-align: right;
+    }
+
     .fb-stars {
       color: var(--gold);
       font-size: 0.9rem;
       letter-spacing: 1px;
       font-weight: 700;
+      display: block;
+    }
+
+    .fb-star-phrase {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
     }
 
     .fb-comment {
@@ -462,14 +485,24 @@
       overflow: hidden;
       border: 1px solid var(--border);
       background: var(--bg);
-      max-width: 340px;
+      display: inline-block;
+      max-width: 100%;
     }
 
     .fb-photo img {
       display: block;
-      width: 100%;
-      max-height: 260px;
-      object-fit: cover;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      cursor: zoom-in;
+    }
+
+    .fb-photo-hint {
+      font-size: 0.7rem;
+      color: var(--muted);
+      padding: 5px 9px;
+      background: var(--card-2);
+      border-top: 1px solid var(--border);
     }
 
     .fb-foot {
@@ -494,10 +527,11 @@
       font-size: 0.86rem;
     }
 
+    /* MODAL POPUP & KEPASITIAN */
     .popup-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(5, 8, 13, 0.78);
+      background: rgba(5, 8, 13, 0.82);
       backdrop-filter: blur(4px);
       display: none;
       align-items: center;
@@ -512,12 +546,14 @@
 
     .popup-card {
       width: 100%;
-      max-width: 380px;
+      max-width: 410px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 20px;
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.6);
+      max-height: 90vh;
+      overflow-y: auto;
     }
 
     .popup-card.warn {
@@ -528,26 +564,100 @@
       border-color: rgba(20, 184, 166, 0.55);
     }
 
+    .popup-card.confirm {
+      border-color: rgba(245, 158, 11, 0.55);
+    }
+
     .popup-heading {
       margin: 0 0 8px;
       font-size: 1rem;
       font-weight: 800;
     }
 
-    .popup-card.warn .popup-heading {
-      color: #fda4af;
-    }
-
-    .popup-card.ok .popup-heading {
-      color: #5eead4;
-    }
+    .popup-card.warn .popup-heading { color: #fda4af; }
+    .popup-card.ok .popup-heading { color: #5eead4; }
+    .popup-card.confirm .popup-heading { color: var(--gold); }
 
     .popup-body {
-      margin: 0 0 16px;
+      margin: 0 0 14px;
       font-size: 0.86rem;
       color: #e2e8f0;
+      white-space: pre-wrap;
+      word-break: break-word;
     }
 
+    .confirm-thumb {
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 220px;
+      display: block;
+      margin: 0 auto 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .popup-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    /* LIGHTBOX GAMBAR SAIZ PENUH */
+    .lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 5, 9, 0.92);
+      display: none;
+      flex-direction: column;
+      z-index: 1100;
+    }
+
+    .lightbox-backdrop.open {
+      display: flex;
+    }
+
+    .lightbox-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      background: rgba(19, 24, 34, 0.95);
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+    }
+
+    .lightbox-info {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .lightbox-stage {
+      flex: 1;
+      overflow: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .lightbox-stage img {
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.75);
+    }
+
+    .lightbox-stage img.actual-size {
+      max-width: none;
+      max-height: none;
+    }
+
+    /* PANEL ADMIN TERSEMBUNYI */
     .admin-wrap {
       display: none;
       margin-top: 24px;
@@ -614,7 +724,7 @@
           <span>Tulis Feedback</span>
           <span id="visitorIdLabel" style="font-size:0.72rem;color:#5eead4;">ID: SS-...</span>
         </h2>
-        <form id="reviewForm" onsubmit="submitFeedback(event); return false;" novalidate>
+        <form id="reviewForm" onsubmit="requestSubmitConfirmation(event); return false;" novalidate>
           <div class="field">
             <label for="inpName">Nama Pelanggan *</label>
             <input type="text" id="inpName" maxlength="32" placeholder="Wajib diisi (cth: Hakim)" required />
@@ -629,6 +739,7 @@
               <button type="button" class="star-btn" data-r="4" onclick="selectStar(4)">4 ★</button>
               <button type="button" class="star-btn active" data-r="5" onclick="selectStar(5)">5 ★</button>
             </div>
+            <div id="starQuoteDisplay" class="star-quote-box"></div>
           </div>
 
           <div class="field">
@@ -640,7 +751,7 @@
             <label for="inpPhoto">Gambar Feedback (Wajib) *</label>
             <input type="file" id="inpPhoto" accept="image/png,image/jpeg,image/webp" onchange="onPhotoSelected(this)" required />
             <div id="previewBox" class="img-preview-box">
-              <img id="previewImg" alt="Pratonton gambar feedback" />
+              <img id="previewImg" alt="Pratonton gambar feedback" onclick="openLightbox(this.src)" />
             </div>
           </div>
 
@@ -698,11 +809,41 @@
     </section>
   </main>
 
+  <!-- POPUP AMARAN / INFO -->
   <div id="popupModal" class="popup-backdrop" role="dialog" aria-modal="true" onclick="closePopup()">
     <div id="popupCard" class="popup-card warn" onclick="event.stopPropagation()">
       <h3 id="popupTitle" class="popup-heading">Amaran</h3>
       <p id="popupText" class="popup-body"></p>
-      <button type="button" class="btn btn-primary" onclick="closePopup()">Faham</button>
+      <div class="popup-actions">
+        <button type="button" class="btn btn-primary" onclick="closePopup()">Faham</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP KEPASITIAN SEBELUM HANTAR -->
+  <div id="confirmModal" class="popup-backdrop" role="dialog" aria-modal="true" onclick="closeConfirmModal()">
+    <div class="popup-card confirm" onclick="event.stopPropagation()">
+      <h3 class="popup-heading">Kepastian Sebelum Dihantar</h3>
+      <p id="confirmSummaryText" class="popup-body"></p>
+      <img id="confirmThumbImg" class="confirm-thumb" alt="Gambar untuk disahkan" />
+      <div class="popup-actions">
+        <button type="button" class="btn btn-sec" onclick="closeConfirmModal()">Semak Semula</button>
+        <button type="button" class="btn btn-primary" style="width:auto;" onclick="confirmAndSendFeedback()">Pasti &amp; Hantar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX PAPARAN GAMBAR PENUH -->
+  <div id="lightboxModal" class="lightbox-backdrop" role="dialog" aria-modal="true" onclick="closeLightbox()">
+    <div class="lightbox-bar" onclick="event.stopPropagation()">
+      <span id="lightboxDims" class="lightbox-info">Saiz gambar</span>
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="btn btn-sec" id="btnToggleZoom" onclick="toggleActualImageSize()">Saiz Sebenar (1:1)</button>
+        <button type="button" class="btn btn-del" onclick="closeLightbox()">Tutup</button>
+      </div>
+    </div>
+    <div class="lightbox-stage" id="lightboxStage" onclick="closeLightbox()">
+      <img id="lightboxImg" alt="Paparan gambar penuh" onclick="event.stopPropagation()" />
     </div>
   </div>
 
@@ -710,20 +851,29 @@
     var DB_DEFAULT = "https://nokos-675be-default-rtdb.asia-southeast1.firebasedatabase.app";
     var DB_PATH = "feedback";
     var ADMIN_PIN = "132343";
-    var REPEAT_THRESHOLD = 1; // Badge aktif apabila ulangan > 1 kali (2 kali ke atas)
-    var MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
-    var MAX_IMAGE_BASE64_CHARS = 360000;
+    var REPEAT_THRESHOLD = 1;
+    var MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
+    var MAX_IMAGE_BASE64_CHARS = 580000;
     var COOLDOWN_MS = 20000;
 
-    var K_CACHE = "ss_nokos_v3_cache";
-    var K_URL = "ss_nokos_v3_url";
-    var K_CID = "ss_nokos_v3_cid";
-    var K_CD = "ss_nokos_v3_cd";
+    var STAR_MESSAGES = {
+      1: "1 Bintang — Kurang memuaskan, banyak perkara perlu diperbaiki.",
+      2: "2 Bintang — Sederhana sahaja, masih boleh ditingkatkan.",
+      3: "3 Bintang — Memuaskan, urusan berjalan seperti biasa.",
+      4: "4 Bintang — Sangat baik, servis pantas dan mudah berurusan.",
+      5: "5 Bintang — Terbaik! Sangat berpuas hati dengan servis SyahStore Nokos."
+    };
+
+    var K_CACHE = "ss_nokos_v4_cache";
+    var K_URL = "ss_nokos_v4_url";
+    var K_CID = "ss_nokos_v4_cid";
+    var K_CD = "ss_nokos_v4_cd";
 
     var mapStore = {};
     var listStore = [];
     var chosenRating = 5;
     var chosenPhotoData = "";
+    var pendingPayload = null;
     var starFilterVal = 0;
     var repeatOnly = false;
     var submitting = false;
@@ -737,6 +887,11 @@
 
     function byId(id) { return document.getElementById(id); }
 
+    function getStarPhrase(rating) {
+      var r = Math.min(5, Math.max(1, Number(rating) || 5));
+      return STAR_MESSAGES[r] || STAR_MESSAGES[5];
+    }
+
     function showPopup(title, message, mode) {
       var card = byId("popupCard");
       card.className = "popup-card " + (mode === "ok" ? "ok" : "warn");
@@ -747,6 +902,34 @@
 
     function closePopup() {
       byId("popupModal").classList.remove("show");
+    }
+
+    function closeConfirmModal() {
+      pendingPayload = null;
+      byId("confirmModal").classList.remove("show");
+    }
+
+    function openLightbox(src) {
+      if (!src) return;
+      var img = byId("lightboxImg");
+      img.classList.remove("actual-size");
+      byId("btnToggleZoom").textContent = "Saiz Sebenar (1:1)";
+      img.onload = function () {
+        byId("lightboxDims").textContent = "Resolusi asal: " + img.naturalWidth + " × " + img.naturalHeight + " px";
+      };
+      img.src = src;
+      byId("lightboxModal").classList.add("open");
+    }
+
+    function toggleActualImageSize() {
+      var img = byId("lightboxImg");
+      var isActual = img.classList.toggle("actual-size");
+      byId("btnToggleZoom").textContent = isActual ? "Muat Skrin" : "Saiz Sebenar (1:1)";
+    }
+
+    function closeLightbox() {
+      byId("lightboxModal").classList.remove("open");
+      byId("lightboxImg").removeAttribute("src");
     }
 
     function sanitizeDbUrl(raw) {
@@ -854,6 +1037,7 @@
         if (r === chosenRating) btns[i].classList.add("active");
         else btns[i].classList.remove("active");
       }
+      byId("starQuoteDisplay").textContent = getStarPhrase(chosenRating);
     }
 
     function setStarFilter(val) {
@@ -879,7 +1063,7 @@
       reader.onload = function (ev) {
         var img = new Image();
         img.onload = function () {
-          var maxSide = 720;
+          var maxSide = 1080;
           var w = img.width;
           var h = img.height;
           if (w > maxSide || h > maxSide) {
@@ -897,7 +1081,7 @@
           var ctx = canvas.getContext("2d");
           ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
 
-          var qualities = [0.76, 0.62, 0.48];
+          var qualities = [0.84, 0.72, 0.58, 0.45];
           var resultUrl = "";
           for (var i = 0; i < qualities.length; i++) {
             var candidate = canvas.toDataURL("image/jpeg", qualities[i]);
@@ -931,14 +1115,14 @@
 
       if (file.size > MAX_UPLOAD_BYTES) {
         input.value = "";
-        showPopup("Fail Terlalu Besar", "Saiz gambar maksimum ialah 4 MB.", "warn");
+        showPopup("Fail Terlalu Besar", "Saiz gambar maksimum ialah 5 MB.", "warn");
         return;
       }
 
       compressImageFile(file, function (compressedUrl) {
         if (!compressedUrl) {
           input.value = "";
-          showPopup("Gambar Gagal Diproses", "Gambar melebihi had saiz data atau rosak. Sila pilih gambar lain.", "warn");
+          showPopup("Gambar Gagal Diproses", "Gambar terlalu besar selepas dimampatkan. Sila pilih gambar lain.", "warn");
           return;
         }
         chosenPhotoData = compressedUrl;
@@ -1061,10 +1245,16 @@
                 '<span class="fb-id">' + esc(entry.customerId) + '</span>' +
                 (isRepeatBadge ? '<span class="repeat-badge">Repeat Customer (' + repeatTimes + 'x)</span>' : '') +
               '</div>' +
-              '<span class="fb-stars">' + stars + '</span>' +
+              '<div class="fb-rating-box">' +
+                '<span class="fb-stars">' + stars + '</span>' +
+                '<span class="fb-star-phrase">' + esc(getStarPhrase(entry.rating)) + '</span>' +
+              '</div>' +
             '</div>' +
             '<p class="fb-comment">' + esc(entry.comment) + '</p>' +
-            '<div class="fb-photo"><img src="' + esc(entry.image) + '" alt="Bukti feedback pelanggan" loading="lazy" /></div>' +
+            '<div class="fb-photo">' +
+              '<img src="' + esc(entry.image) + '" alt="Bukti feedback pelanggan" loading="lazy" onclick="openLightbox(this.src)" />' +
+              '<div class="fb-photo-hint">Klik gambar untuk lihat saiz penuh</div>' +
+            '</div>' +
             '<div class="fb-foot">' +
               '<span>' + esc(fmtMYT(new Date(entry.createdAt))) + '</span>' +
               delBtn +
@@ -1175,7 +1365,7 @@
         });
     }
 
-    function submitFeedback(ev) {
+    function requestSubmitConfirmation(ev) {
       if (ev) ev.preventDefault();
       if (submitting) return;
 
@@ -1207,7 +1397,7 @@
         return;
       }
 
-      var payload = {
+      pendingPayload = {
         customerId: getCustomerId(),
         name: nm,
         rating: chosenRating,
@@ -1215,6 +1405,20 @@
         image: photo,
         createdAt: Date.now()
       };
+
+      byId("confirmSummaryText").textContent =
+        "Nama: " + maskName(pendingPayload.name) + "\n" +
+        "Penilaian: " + getStarPhrase(pendingPayload.rating) + "\n" +
+        "Komen: " + pendingPayload.comment;
+      byId("confirmThumbImg").src = pendingPayload.image;
+      byId("confirmModal").classList.add("show");
+    }
+
+    function confirmAndSendFeedback() {
+      if (!pendingPayload || submitting) return;
+      var payload = pendingPayload;
+      payload.createdAt = Date.now();
+      closeConfirmModal();
 
       submitting = true;
       byId("btnSubmit").disabled = true;
@@ -1327,12 +1531,13 @@
 
     function exportCsv() {
       if (!adminActive) return;
-      var rows = ["ID,Nama Tersensor,Rating,Komen,Ada Gambar,Masa MYT"];
+      var rows = ["ID,Nama Tersensor,Rating,Ulasan Bintang,Komen,Ada Gambar,Masa MYT"];
       listStore.forEach(function (r) {
         var cols = [
           r.customerId,
           maskName(r.name),
           r.rating,
+          getStarPhrase(r.rating),
           r.comment.replace(/"/g, '""'),
           r.image ? "Ya" : "Tidak",
           fmtMYT(new Date(r.createdAt))
@@ -1402,10 +1607,16 @@
         e.preventDefault();
         revealAdminGate();
       }
+      if (e.key === "Escape") {
+        closeLightbox();
+        closeConfirmModal();
+        closePopup();
+      }
     });
 
     byId("visitorIdLabel").textContent = "ID: " + getCustomerId();
     byId("dbUrlField").value = getBaseUrl();
+    selectStar(5);
     setInterval(function () { byId("clockMYT").textContent = fmtMYT(new Date()); }, 1000);
     byId("clockMYT").textContent = fmtMYT(new Date());
     loadCacheStore();
