@@ -302,6 +302,7 @@
       overflow: hidden;
       background: var(--bg);
       padding: 6px;
+      width: fit-content;
     }
 
     .img-preview-box.has-img {
@@ -310,9 +311,9 @@
 
     .img-preview-box img {
       display: block;
-      width: 100%;
-      max-height: 180px;
-      object-fit: contain;
+      width: 96px;
+      height: 126px;
+      object-fit: cover;
       border-radius: 7px;
       cursor: zoom-in;
     }
@@ -486,23 +487,24 @@
       border: 1px solid var(--border);
       background: var(--bg);
       display: inline-block;
-      max-width: 190px;
+      width: 96px;
     }
 
     .fb-photo img {
       display: block;
-      width: 100%;
-      max-height: 140px;
+      width: 96px;
+      height: 126px;
       object-fit: cover;
       cursor: zoom-in;
     }
 
     .fb-photo-hint {
-      font-size: 0.7rem;
+      font-size: 0.64rem;
       color: var(--muted);
-      padding: 5px 9px;
+      padding: 4px 6px;
       background: var(--card-2);
       border-top: 1px solid var(--border);
+      text-align: center;
     }
 
     .fb-foot {
@@ -578,10 +580,9 @@
     }
 
     .confirm-thumb {
-      width: auto;
-      height: auto;
-      max-width: 100%;
-      max-height: 220px;
+      width: 96px;
+      height: 126px;
+      object-fit: cover;
       display: block;
       margin: 0 auto 14px;
       border-radius: 8px;
@@ -1239,7 +1240,7 @@
             '<p class="fb-comment">' + esc(entry.comment) + '</p>' +
             '<div class="fb-photo">' +
               '<img src="' + esc(entry.image) + '" alt="Bukti feedback pelanggan" loading="lazy" onclick="openLightbox(this.src)" />' +
-              '<div class="fb-photo-hint">Klik gambar untuk lihat saiz penuh</div>' +
+              '<div class="fb-photo-hint">Klik buka</div>' +
             '</div>' +
             '<div class="fb-foot">' +
               '<span>' + esc(fmtMYT(new Date(entry.createdAt))) + '</span>' +
