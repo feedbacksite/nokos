@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0d12">
+  <title>SYAHSTORE NOKOS | Customer Feedback</title>
+  <style>
+    :root{--bg:#090b10;--panel:#121722;--panel2:#171e2b;--line:#283244;--gold:#e5c477;--muted:#9ba7b8;--green:#20c878;--white:#f4f6fa}
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(ellipse at 50% -15%,#263044 0,transparent 48%),var(--bg);color:var(--white);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+    .wrap{width:min(760px,100%);margin:auto;padding:28px 17px 50px}
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:34px}
+    .brand{font-weight:900;letter-spacing:2px;font-size:19px}.brand span{color:var(--gold)}
+    .tag{font-size:11px;letter-spacing:1.5px;color:#10140f;background:var(--gold);padding:7px 10px;border-radius:999px;font-weight:800}
+    .hero{text-align:center;margin-bottom:25px}
+    .eyebrow{color:var(--green);font-size:11px;font-weight:800;letter-spacing:2.5px}
+    h1{font-size:clamp(27px,7vw,42px);line-height:1.1;margin:12px 0;color:var(--white)}
+    h1 span{color:var(--gold)}
+    .sub{color:var(--muted);font-size:14px;line-height:1.7;max-width:470px;margin:0 auto}
+    .card{background:linear-gradient(160deg,#151c29,#10151e);border:1px solid var(--line);border-radius:20px;padding:22px;margin:18px 0;box-shadow:0 18px 55px #0005}
+    .card h2{font-size:17px;margin:0 0 5px}.hint{color:var(--muted);font-size:12px;margin:0 0 19px}
+    label{display:block;font-size:13px;font-weight:700;margin:15px 0 8px}
+    input,textarea{width:100%;background:#0b1018;border:1px solid #303b4e;color:var(--white);border-radius:11px;padding:13px 14px;font:inherit;font-size:14px;outline:none}
+    input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #e5c47718}
+    textarea{min-height:112px;resize:vertical}
+    .stars{display:flex;gap:7px;margin:5px 0 2px}
+    .star{border:0;background:#202938;color:#667184;border-radius:10px;width:45px;height:43px;font-size:25px;cursor:pointer}
+    .star.active{color:var(--gold);background:#3a3120}
+    button.submit{width:100%;margin-top:19px;border:0;border-radius:12px;padding:14px;background:linear-gradient(100deg,#e5c477,#f3dda5);color:#17130a;font-weight:900;font-size:14px;cursor:pointer}
+    button:disabled{opacity:.55;cursor:not-allowed}
+    .status{min-height:20px;margin:12px 0 0;font-size:13px;color:var(--muted);text-align:center}
+    .status.ok{color:#69dfa6}.status.err{color:#ff9292}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:12px}
+    .count{font-size:12px;color:var(--muted)}
+    .summary{display:flex;align-items:center;gap:12px;background:#0c121b;border:1px solid var(--line);padding:13px;border-radius:13px;margin:15px 0}
+    .avg{font-size:28px;font-weight:900;color:var(--gold)}.avg small{font-size:12px;color:var(--muted);font-weight:500}
+    .review{padding:15px 0;border-top:1px solid var(--line)}
+    .review:first-child{border-top:0}.review-top{display:flex;justify-content:space-between;gap:10px}
+    .review-name{font-size:14px;font-weight:800}.review-date{font-size:11px;color:var(--muted)}
+    .review-stars{color:var(--gold);letter-spacing:2px;font-size:13px;margin:6px 0}
+    .review-text{font-size:13px;color:#c3ccda;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+    .empty{text-align:center;color:var(--muted);font-size:13px;padding:24px 5px}
+    footer{text-align:center;color:#697487;font-size:11px;line-height:1.7;margin-top:27px}
+    @media(min-width:600px){.card{padding:27px}.wrap{padding-top:36px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="brand">SYAH<span>STORE</span></div>
+      <div class="tag">NOKOS WHATSAPP</div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">CUSTOMER EXPERIENCE</div>
+      <h1>SUARA ANDA,<br><span>KEUTAMAAN KAMI.</span></h1>
+      <p class="sub">Kongsikan pengalaman anda berurusan dengan SYAHSTORE. Setiap maklum balas membantu kami menambah baik perkhidmatan.</p>
+    </section>
+
+    <section class="card">
+      <h2>Hantar feedback</h2>
+      <p class="hint">Sila berikan penilaian yang jujur berdasarkan pengalaman anda.</p>
+      <form id="feedbackForm">
+        <label for="customerName">Nama pelanggan</label>
+        <input id="customerName" maxlength="40" placeholder="Contoh: Ali" required autocomplete="name">
+        <label>Penilaian anda</label>
+        <div class="stars" id="starPicker" role="group" aria-label="Pilih rating">
+          <button class="star" type="button" data-rating="1" aria-label="1 bintang">★</button>
+          <button class="star" type="button" data-rating="2" aria-label="2 bintang">★</button>
+          <button class="star" type="button" data-rating="3" aria-label="3 bintang">★</button>
+          <button class="star" type="button" data-rating="4" aria-label="4 bintang">★</button>
+          <button class="star" type="button" data-rating="5" aria-label="5 bintang">★</button>
+        </div>
+        <label for="comment">Komen / pengalaman</label>
+        <textarea id="comment" maxlength="500" placeholder="Ceritakan pengalaman anda..." required></textarea>
+        <button class="submit" id="submitBtn" type="submit">HANTAR FEEDBACK</button>
+        <p class="status" id="formStatus" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="card" id="adminSection" hidden>
+      <div class="section-head">
+        <div><h2>Admin panel</h2><p class="hint" style="margin:5px 0 0">Log masuk untuk mengurus feedback</p></div>
+        <span class="tag" id="adminState">ADMIN</span>
+      </div>
+      <form id="adminLoginForm">
+        <label for="adminEmail">Email admin</label>
+        <input id="adminEmail" type="email" placeholder="Email Firebase Authentication" required autocomplete="username">
+        <label for="adminPassword">Password admin</label>
+        <input id="adminPassword" type="password" placeholder="Password" required autocomplete="current-password">
+        <button class="submit" id="adminLoginBtn" type="submit">LOG MASUK ADMIN</button>
+        <p class="status" id="adminStatus" aria-live="polite"></p>
+      </form>
+      <div id="adminTools" hidden>
+        <p class="hint">Anda telah log masuk. Anda boleh memadam feedback yang tidak sesuai.</p>
+        <button class="submit" id="adminLogoutBtn" type="button">LOG KELUAR</button>
+        <p class="status" id="adminToolsStatus"></p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <div><h2>Feedback pelanggan</h2><p class="hint" style="margin:5px 0 0">Paparan maklum balas terkini</p></div>
+        <span class="count" id="reviewCount">0 feedback</span>
+      </div>
+      <div class="summary">
+        <div class="avg" id="averageRating">—<small>/ 5</small></div>
+        <div><div style="color:var(--gold);letter-spacing:2px" id="averageStars">☆☆☆☆☆</div><div class="count">Purata rating pelanggan</div></div>
+      </div>
+      <div id="reviews"><div class="empty">Memuatkan feedback...</div></div>
+    </section>
+
+    <footer>SYAHSTORE NOKOS · Terima kasih atas kepercayaan anda.<br>Jangan kongsi OTP, kata laluan atau maklumat keselamatan dalam ruangan feedback.</footer>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+    import { getDatabase, ref, push, onValue, query, limitToLast, remove } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
+    import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAZNHrEO-ko50ooXTnJohI6yBOiTcRWJIA",
+      authDomain: "nokos-675be.firebaseapp.com",
+      databaseURL: "https://nokos-675be-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "nokos-675be",
+      storageBucket: "nokos-675be.firebasestorage.app",
+      messagingSenderId: "677435353595",
+      appId: "1:677435353595:web:8e23047a98bc25f127835e",
+      measurementId: "G-2W7Y3BLN3Z"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const auth = getAuth(app);
+    const feedbackRef = ref(db, "feedback");
+    let selectedRating = 0;
+    let isAdmin = false;
+
+    const stars = [...document.querySelectorAll(".star")];
+    const statusEl = document.getElementById("formStatus");
+    const submitBtn = document.getElementById("submitBtn");
+
+    function setRating(value) {
+      selectedRating = value;
+      stars.forEach((star, index) => {
+        star.classList.toggle("active", index < value);
+        star.setAttribute("aria-pressed", String(index < value));
+      });
+    }
+    stars.forEach(star => star.addEventListener("click", () => setRating(Number(star.dataset.rating))));
+
+    document.getElementById("feedbackForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      const name = document.getElementById("customerName").value.trim();
+      const comment = document.getElementById("comment").value.trim();
+
+      if (!selectedRating) {
+        statusEl.textContent = "Sila pilih rating 1 hingga 5 bintang.";
+        statusEl.className = "status err";
+        return;
+      }
+      if (name.length < 2 || comment.length < 3) {
+        statusEl.textContent = "Sila isi nama dan komen dengan lengkap.";
+        statusEl.className = "status err";
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "SEDANG MENGHANTAR...";
+      statusEl.textContent = "";
+      try {
+        await push(feedbackRef, {
+          name,
+          rating: selectedRating,
+          comment,
+          createdAt: Date.now()
+        });
+        document.getElementById("feedbackForm").reset();
+        setRating(0);
+        statusEl.textContent = "Feedback berjaya dihantar. Terima kasih!";
+        statusEl.className = "status ok";
+      } catch (error) {
+        console.error(error);
+        statusEl.textContent = "Tidak berjaya dihantar. Semak sambungan atau Firebase Rules.";
+        statusEl.className = "status err";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "HANTAR FEEDBACK";
+      }
+    });
+
+    // Hidden admin entry: tap the SYAHSTORE logo five times quickly.
+    let logoTapCount = 0;
+    let logoTapTimer;
+    const brandLogo = document.querySelector(".brand");
+    brandLogo.title = "";
+    brandLogo.style.cursor = "default";
+    brandLogo.addEventListener("click", () => {
+      logoTapCount += 1;
+      clearTimeout(logoTapTimer);
+      logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1800);
+      if (logoTapCount >= 5) {
+        logoTapCount = 0;
+        const panel = document.getElementById("adminSection");
+        panel.hidden = !panel.hidden;
+        if (!panel.hidden) panel.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    });
+
+    const adminLoginForm = document.getElementById("adminLoginForm");
+    const adminStatus = document.getElementById("adminStatus");
+    const adminTools = document.getElementById("adminTools");
+    const adminState = document.getElementById("adminState");
+
+    adminLoginForm.addEventListener("submit", async event => {
+      event.preventDefault();
+      const email = document.getElementById("adminEmail").value.trim();
+      const password = document.getElementById("adminPassword").value;
+      const loginButton = document.getElementById("adminLoginBtn");
+      loginButton.disabled = true;
+      adminStatus.className = "status";
+      adminStatus.textContent = "Sedang log masuk...";
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        adminStatus.textContent = "Log masuk berjaya.";
+        adminStatus.className = "status ok";
+        adminLoginForm.reset();
+        window.location.reload();
+        return;
+      } catch (error) {
+        console.error(error);
+        adminStatus.textContent = "Log masuk gagal. Semak email, password dan tetapan Email/Password di Firebase Authentication.";
+        adminStatus.className = "status err";
+      } finally {
+        loginButton.disabled = false;
+      }
+    });
+
+    document.getElementById("adminLogoutBtn").addEventListener("click", async () => {
+      try {
+        await signOut(auth);
+        window.location.reload();
+        return;
+      } catch (error) {
+        document.getElementById("adminToolsStatus").textContent = "Log keluar tidak berjaya.";
+      }
+    });
+
+    onAuthStateChanged(auth, user => {
+      isAdmin = !!user;
+      adminLoginForm.hidden = isAdmin;
+      adminTools.hidden = !isAdmin;
+      adminState.textContent = isAdmin ? "LOG MASUK" : "ADMIN";
+      adminState.style.background = isAdmin ? "#20c878" : "#e5c477";
+    });
+
+    const reviewsEl = document.getElementById("reviews");
+    onValue(query(feedbackRef, limitToLast(50)), snapshot => {
+      const entries = [];
+      snapshot.forEach(child => entries.push({ id: child.key, ...child.val() }));
+      entries.sort((a,b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+      document.getElementById("reviewCount").textContent = `${entries.length} feedback`;
+      if (!entries.length) {
+        reviewsEl.innerHTML = '<div class="empty">Belum ada feedback. Jadilah pelanggan pertama yang berkongsi pengalaman!</div>';
+        document.getElementById("averageRating").innerHTML = '—<small>/ 5</small>';
+        document.getElementById("averageStars").textContent = "☆☆☆☆☆";
+        return;
+      }
+
+      const avg = entries.reduce((sum, item) => sum + Number(item.rating || 0), 0) / entries.length;
+      document.getElementById("averageRating").innerHTML = `${avg.toFixed(1)}<small>/ 5</small>`;
+      document.getElementById("averageStars").textContent = "★★★★★".slice(0, Math.round(avg)) + "☆☆☆☆☆".slice(0, 5 - Math.round(avg));
+
+      reviewsEl.replaceChildren();
+      entries.forEach(item => {
+        const article = document.createElement("article");
+        article.className = "review";
+        const top = document.createElement("div");
+        top.className = "review-top";
+        const name = document.createElement("div");
+        name.className = "review-name";
+        name.textContent = item.name || "Pelanggan";
+        const date = document.createElement("div");
+        date.className = "review-date";
+        date.textContent = item.createdAt ? new Date(item.createdAt).toLocaleDateString("ms-MY", { day:"numeric", month:"short", year:"numeric" }) : "";
+        top.append(name, date);
+        const rating = document.createElement("div");
+        rating.className = "review-stars";
+        rating.textContent = "★".repeat(Math.max(0, Math.min(5, Number(item.rating) || 0))) + "☆".repeat(5 - Math.max(0, Math.min(5, Number(item.rating) || 0)));
+        const comment = document.createElement("div");
+        comment.className = "review-text";
+        comment.textContent = item.comment || "";
+        article.append(top, rating, comment);
+        if (isAdmin) {
+          const deleteButton = document.createElement("button");
+          deleteButton.type = "button";
+          deleteButton.textContent = "Padam feedback";
+          deleteButton.style.cssText = "margin-top:10px;padding:8px 11px;border:1px solid #75404a;border-radius:9px;background:#321c24;color:#ffb6bd;font-weight:700;cursor:pointer";
+          deleteButton.addEventListener("click", async () => {
+            if (!auth.currentUser) return alert("Sila log masuk semula.");
+            if (!confirm("Padam feedback ini? Tindakan ini tidak boleh dibatalkan.")) return;
+            deleteButton.disabled = true;
+            try {
+              await remove(ref(db, "feedback/" + item.id));
+            } catch (error) {
+              console.error(error);
+              alert("Tidak berjaya memadam. Semak Firebase Rules dan akaun admin.");
+              deleteButton.disabled = false;
+            }
+          });
+          article.append(deleteButton);
+        }
+        reviewsEl.append(article);
+      });
+    }, error => {
+      console.error(error);
+      reviewsEl.innerHTML = '<div class="empty">Tidak dapat membaca database. Semak Firebase Realtime Database Rules.</div>';
+    });
+  </script>
+</body>
+</html>
