@@ -3,26 +3,43 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SYAHSTORE NOKOS — Maklum Balas Pelanggan</title>
+  <title>SYAHSTORE NOKOS — Feedback Pelanggan</title>
   <style>
     :root {
-      --bg: #0c0f14;
-      --surface: #141923;
-      --surface-alt: #1b2230;
-      --line: #273142;
-      --text: #eef2f7;
-      --sub: #8f9bb0;
-      --amber: #eab308;
-      --amber-bg: rgba(234, 179, 8, 0.14);
+      --bg: #0b0e14;
+      --card: #131822;
+      --card-2: #19202e;
+      --border: #252f42;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --gold: #f59e0b;
+      --gold-soft: rgba(245, 158, 11, 0.14);
       --teal: #14b8a6;
-      --teal-bg: rgba(20, 184, 166, 0.14);
-      --red: #f43f5e;
-      --red-bg: rgba(244, 63, 94, 0.14);
+      --teal-soft: rgba(20, 184, 166, 0.14);
+      --purple: #a855f7;
+      --purple-soft: rgba(168, 85, 247, 0.16);
+      --danger: #f43f5e;
+      --danger-soft: rgba(244, 63, 94, 0.15);
       --radius: 14px;
     }
 
     * {
       box-sizing: border-box;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    input,
+    textarea,
+    select {
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      -ms-user-select: text;
+      user-select: text;
+      -webkit-touch-callout: default;
     }
 
     body {
@@ -35,176 +52,174 @@
     }
 
     .topbar {
-      border-bottom: 1px solid var(--line);
-      background: rgba(20, 25, 35, 0.92);
-      backdrop-filter: blur(10px);
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
+      background: rgba(19, 24, 34, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
     }
 
     .topbar-inner {
-      max-width: 1040px;
+      max-width: 1060px;
       margin: 0 auto;
       padding: 12px 18px;
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 12px;
       flex-wrap: wrap;
     }
 
-    .brand-wrap {
+    .brand-trigger {
       display: flex;
       align-items: center;
       gap: 10px;
       cursor: pointer;
-      user-select: none;
     }
 
-    .brand-badge {
-      background: var(--amber);
-      color: #111318;
+    .brand-tag {
+      background: var(--gold);
+      color: #0f172a;
       font-weight: 900;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       letter-spacing: 0.08em;
       padding: 5px 9px;
       border-radius: 7px;
     }
 
-    .brand-name {
+    .brand-title {
       font-weight: 800;
       font-size: 1rem;
       letter-spacing: 0.03em;
     }
 
-    .brand-name span {
-      color: var(--amber);
+    .brand-title span {
+      color: var(--gold);
     }
 
-    .topbar-right {
+    .top-meta {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       font-size: 0.78rem;
-      color: var(--sub);
+      color: var(--muted);
       font-variant-numeric: tabular-nums;
     }
 
-    .live-indicator {
+    .live-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       padding: 4px 10px;
       border-radius: 999px;
-      background: var(--teal-bg);
-      color: #5eead4;
-      font-weight: 700;
       font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--teal-soft);
+      color: #5eead4;
     }
 
-    .live-indicator.off {
-      background: var(--red-bg);
+    .live-pill.offline {
+      background: var(--danger-soft);
       color: #fda4af;
     }
 
-    .dot {
+    .live-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
       background: #2dd4bf;
     }
 
-    .live-indicator.off .dot {
-      background: var(--red);
+    .live-pill.offline .live-dot {
+      background: var(--danger);
     }
 
-    .page {
-      max-width: 1040px;
+    .wrap {
+      max-width: 1060px;
       margin: 0 auto;
-      padding: 24px 18px 64px;
+      padding: 22px 18px 72px;
     }
 
-    .intro-strip {
+    .header-row {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
       gap: 16px;
       flex-wrap: wrap;
-      margin-bottom: 22px;
       padding-bottom: 16px;
-      border-bottom: 1px solid var(--line);
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border);
     }
 
-    .intro-strip h1 {
+    .header-row h1 {
       margin: 0;
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       font-weight: 800;
-      letter-spacing: -0.02em;
     }
 
-    .intro-strip p {
+    .header-row p {
       margin: 4px 0 0;
-      color: var(--sub);
-      font-size: 0.88rem;
+      color: var(--muted);
+      font-size: 0.86rem;
     }
 
-    .metrics-bar {
+    .stats-row {
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
     }
 
-    .metric-chip {
-      background: var(--surface);
-      border: 1px solid var(--line);
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 8px 13px;
-      min-width: 104px;
+      padding: 8px 14px;
+      min-width: 106px;
     }
 
-    .metric-chip small {
+    .stat-box small {
       display: block;
       font-size: 0.68rem;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--sub);
+      color: var(--muted);
+      letter-spacing: 0.04em;
     }
 
-    .metric-chip strong {
+    .stat-box strong {
       font-size: 1.12rem;
       font-weight: 800;
-      color: var(--amber);
+      color: var(--gold);
       font-variant-numeric: tabular-nums;
     }
 
-    .workspace {
+    .main-grid {
       display: grid;
-      grid-template-columns: 350px 1fr;
+      grid-template-columns: 360px 1fr;
       gap: 22px;
       align-items: start;
     }
 
-    @media (max-width: 840px) {
-      .workspace {
+    @media (max-width: 860px) {
+      .main-grid {
         grid-template-columns: 1fr;
       }
     }
 
-    .box {
-      background: var(--surface);
-      border: 1px solid var(--line);
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 18px;
     }
 
-    .box-title {
+    .panel-title {
       margin: 0 0 14px;
       font-size: 0.98rem;
       font-weight: 800;
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
     }
 
     .field {
@@ -222,10 +237,11 @@
     input[type="text"],
     input[type="password"],
     input[type="url"],
+    input[type="file"],
     textarea {
       width: 100%;
       background: var(--bg);
-      border: 1px solid var(--line);
+      border: 1px solid var(--border);
       border-radius: 9px;
       color: var(--text);
       padding: 10px 12px;
@@ -236,24 +252,46 @@
     input:focus,
     textarea:focus {
       outline: none;
-      border-color: var(--amber);
+      border-color: var(--gold);
     }
 
     textarea {
-      min-height: 92px;
+      min-height: 88px;
       resize: vertical;
     }
 
-    .star-selector {
+    .img-preview-box {
+      margin-top: 8px;
+      display: none;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--bg);
+      padding: 6px;
+    }
+
+    .img-preview-box.has-img {
+      display: block;
+    }
+
+    .img-preview-box img {
+      display: block;
+      width: 100%;
+      max-height: 180px;
+      object-fit: cover;
+      border-radius: 7px;
+    }
+
+    .star-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 6px;
     }
 
-    .star-option {
-      border: 1px solid var(--line);
+    .star-btn {
+      border: 1px solid var(--border);
       background: var(--bg);
-      color: var(--sub);
+      color: var(--muted);
       border-radius: 8px;
       padding: 8px 4px;
       font-size: 0.82rem;
@@ -261,10 +299,10 @@
       cursor: pointer;
     }
 
-    .star-option.selected {
-      background: var(--amber-bg);
-      border-color: var(--amber);
-      color: var(--amber);
+    .star-btn.active {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--gold);
     }
 
     .btn {
@@ -280,44 +318,34 @@
       gap: 6px;
     }
 
-    .btn-send {
+    .btn-primary {
       width: 100%;
-      background: var(--amber);
-      color: #111318;
+      background: var(--gold);
+      color: #0f172a;
     }
 
-    .btn-send:disabled {
+    .btn-primary:disabled {
       opacity: 0.55;
       cursor: not-allowed;
     }
 
-    .btn-ghost {
-      background: var(--surface-alt);
-      border-color: var(--line);
+    .btn-sec {
+      background: var(--card-2);
+      border-color: var(--border);
       color: var(--text);
       font-size: 0.76rem;
       padding: 7px 11px;
     }
 
-    .btn-remove {
-      background: var(--red-bg);
+    .btn-del {
+      background: var(--danger-soft);
       border-color: rgba(244, 63, 94, 0.35);
       color: #fda4af;
       font-size: 0.74rem;
       padding: 5px 10px;
     }
 
-    .msg-banner {
-      margin-top: 10px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      min-height: 18px;
-    }
-
-    .msg-banner.ok { color: #5eead4; }
-    .msg-banner.err { color: #fda4af; }
-
-    .feed-toolbar {
+    .toolbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -326,16 +354,16 @@
       margin-bottom: 14px;
     }
 
-    .pills {
+    .filter-group {
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
     }
 
-    .pill {
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--sub);
+    .f-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
       border-radius: 8px;
       padding: 5px 10px;
       font-size: 0.75rem;
@@ -343,31 +371,37 @@
       cursor: pointer;
     }
 
-    .pill.active {
-      background: var(--amber-bg);
-      border-color: var(--amber);
-      color: var(--amber);
+    .f-btn.active {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--gold);
     }
 
-    .feed-list {
+    .f-btn.repeat-filter.active {
+      background: var(--purple-soft);
+      border-color: #c084fc;
+      color: #e9d5ff;
+    }
+
+    .feedback-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 11px;
     }
 
-    .entry-item {
-      background: var(--surface);
-      border: 1px solid var(--line);
+    .fb-card {
+      background: var(--card);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 15px 17px;
       transition: border-color 0.25s ease;
     }
 
-    .entry-item.fresh {
+    .fb-card.highlight {
       border-color: #2dd4bf;
     }
 
-    .entry-head {
+    .fb-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -375,36 +409,46 @@
       flex-wrap: wrap;
     }
 
-    .entry-user {
+    .fb-author {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
 
-    .entry-name {
+    .fb-name {
       font-weight: 800;
       font-size: 0.94rem;
     }
 
-    .entry-id {
+    .fb-id {
       font-size: 0.7rem;
       font-weight: 700;
       color: #5eead4;
-      background: var(--teal-bg);
+      background: var(--teal-soft);
       padding: 2px 8px;
       border-radius: 6px;
       font-variant-numeric: tabular-nums;
     }
 
-    .entry-stars {
-      color: var(--amber);
+    .repeat-badge {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: #e9d5ff;
+      background: var(--purple-soft);
+      border: 1px solid rgba(192, 132, 252, 0.4);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .fb-stars {
+      color: var(--gold);
       font-size: 0.9rem;
       letter-spacing: 1px;
       font-weight: 700;
     }
 
-    .entry-comment {
+    .fb-comment {
       margin: 10px 0;
       font-size: 0.88rem;
       color: #e2e8f0;
@@ -412,189 +456,300 @@
       word-break: break-word;
     }
 
-    .entry-foot {
+    .fb-photo {
+      margin: 10px 0;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      max-width: 340px;
+    }
+
+    .fb-photo img {
+      display: block;
+      width: 100%;
+      max-height: 260px;
+      object-fit: cover;
+    }
+
+    .fb-foot {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
       font-size: 0.72rem;
-      color: var(--sub);
+      color: var(--muted);
       padding-top: 8px;
-      border-top: 1px solid var(--line);
+      border-top: 1px solid var(--border);
       font-variant-numeric: tabular-nums;
     }
 
-    .empty-box {
-      background: var(--surface);
-      border: 1px dashed var(--line);
+    .empty-msg {
+      background: var(--card);
+      border: 1px dashed var(--border);
       border-radius: var(--radius);
       padding: 32px 16px;
       text-align: center;
-      color: var(--sub);
+      color: var(--muted);
       font-size: 0.86rem;
     }
 
-    .admin-panel {
+    .popup-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 13, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .popup-backdrop.show {
+      display: flex;
+    }
+
+    .popup-card {
+      width: 100%;
+      max-width: 380px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+    }
+
+    .popup-card.warn {
+      border-color: rgba(244, 63, 94, 0.55);
+    }
+
+    .popup-card.ok {
+      border-color: rgba(20, 184, 166, 0.55);
+    }
+
+    .popup-heading {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .popup-card.warn .popup-heading {
+      color: #fda4af;
+    }
+
+    .popup-card.ok .popup-heading {
+      color: #5eead4;
+    }
+
+    .popup-body {
+      margin: 0 0 16px;
+      font-size: 0.86rem;
+      color: #e2e8f0;
+    }
+
+    .admin-wrap {
       display: none;
       margin-top: 24px;
     }
 
-    .admin-panel.show {
+    .admin-wrap.visible {
       display: block;
     }
 
-    .admin-row {
+    .admin-actions {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
       margin-top: 10px;
     }
+
+    .status-note {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #5eead4;
+    }
   </style>
 </head>
-<body>
+<body oncopy="return false;" oncut="return false;" oncontextmenu="return false;">
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand-wrap" onclick="handleSecretTap()" title="Klik 5x untuk akses Admin">
-        <span class="brand-badge">NOKOS</span>
-        <div class="brand-name">SYAH<span>STORE</span></div>
+      <div class="brand-trigger" onclick="handleSecretTap()" title="Klik 5x untuk akses Admin">
+        <span class="brand-tag">NOKOS</span>
+        <div class="brand-title">SYAH<span>STORE</span></div>
       </div>
-      <div class="topbar-right">
-        <span id="clockText">--:--:-- MYT</span>
-        <span id="liveStatus" class="live-indicator off"><span class="dot"></span>Menyambung...</span>
+      <div class="top-meta">
+        <span id="clockMYT">--:--:-- MYT</span>
+        <span id="liveBadge" class="live-pill offline"><span class="live-dot"></span>Menyambung...</span>
       </div>
     </div>
   </header>
 
-  <main class="page">
-    <section class="intro-strip">
+  <main class="wrap">
+    <section class="header-row">
       <div>
-        <h1>Log Feedback Pelanggan Nokos</h1>
-        <p>Maklum balas terkini servis WhatsApp Nokos SyahStore secara langsung.</p>
+        <h1>Feedback Pelanggan Nokos</h1>
+        <p>Semua maklumat &amp; gambar feedback wajib diisi dan dikemas kini secara realtime.</p>
       </div>
-      <div class="metrics-bar">
-        <div class="metric-chip">
+      <div class="stats-row">
+        <div class="stat-box">
           <small>Purata</small>
-          <strong id="mAvg">0.0 / 5</strong>
+          <strong id="sAvg">0.0 / 5</strong>
         </div>
-        <div class="metric-chip">
+        <div class="stat-box">
           <small>Jumlah</small>
-          <strong id="mTotal">0</strong>
+          <strong id="sTotal">0</strong>
         </div>
-        <div class="metric-chip">
-          <small>Bulan Ini</small>
-          <strong id="mMonth">0</strong>
+        <div class="stat-box">
+          <small>Repeat &gt;1x</small>
+          <strong id="sRepeat">0</strong>
         </div>
       </div>
     </section>
 
-    <div class="workspace">
-      <aside class="box">
-        <h2 class="box-title">
-          <span>Hantar Ulasan</span>
-          <span id="myIdTag" style="font-size:0.72rem;color:#5eead4;font-weight:700;">ID: SS-...</span>
+    <div class="main-grid">
+      <aside class="panel">
+        <h2 class="panel-title">
+          <span>Tulis Feedback</span>
+          <span id="visitorIdLabel" style="font-size:0.72rem;color:#5eead4;">ID: SS-...</span>
         </h2>
-        <form id="fbForm" onsubmit="onSubmitFeedback(event); return false;" novalidate>
+        <form id="reviewForm" onsubmit="submitFeedback(event); return false;" novalidate>
           <div class="field">
-            <label for="fName">Nama Pelanggan</label>
-            <input type="text" id="fName" maxlength="32" placeholder="Contoh: Faris" />
+            <label for="inpName">Nama Pelanggan *</label>
+            <input type="text" id="inpName" maxlength="32" placeholder="Wajib diisi (cth: Hakim)" required />
           </div>
 
           <div class="field">
-            <label>Rating (1 - 5)</label>
-            <div class="star-selector" id="starGroup">
-              <button type="button" class="star-option" data-val="1" onclick="pickRating(1)">1 ★</button>
-              <button type="button" class="star-option" data-val="2" onclick="pickRating(2)">2 ★</button>
-              <button type="button" class="star-option" data-val="3" onclick="pickRating(3)">3 ★</button>
-              <button type="button" class="star-option" data-val="4" onclick="pickRating(4)">4 ★</button>
-              <button type="button" class="star-option selected" data-val="5" onclick="pickRating(5)">5 ★</button>
+            <label>Rating (1 - 5) *</label>
+            <div class="star-grid" id="starPicker">
+              <button type="button" class="star-btn" data-r="1" onclick="selectStar(1)">1 ★</button>
+              <button type="button" class="star-btn" data-r="2" onclick="selectStar(2)">2 ★</button>
+              <button type="button" class="star-btn" data-r="3" onclick="selectStar(3)">3 ★</button>
+              <button type="button" class="star-btn" data-r="4" onclick="selectStar(4)">4 ★</button>
+              <button type="button" class="star-btn active" data-r="5" onclick="selectStar(5)">5 ★</button>
             </div>
           </div>
 
           <div class="field">
-            <label for="fComment">Pengalaman Anda</label>
-            <textarea id="fComment" maxlength="500" placeholder="Tulis komen anda (elak kongsi OTP atau kata laluan)..."></textarea>
+            <label for="inpComment">Komen / Pengalaman *</label>
+            <textarea id="inpComment" maxlength="500" placeholder="Wajib diisi (jangan kongsi OTP atau kata laluan)..." required></textarea>
           </div>
 
-          <button type="submit" class="btn btn-send" id="btnSend">Hantar Feedback</button>
-          <div id="formBanner" class="msg-banner" aria-live="polite"></div>
+          <div class="field">
+            <label for="inpPhoto">Gambar Feedback (Wajib) *</label>
+            <input type="file" id="inpPhoto" accept="image/png,image/jpeg,image/webp" onchange="onPhotoSelected(this)" required />
+            <div id="previewBox" class="img-preview-box">
+              <img id="previewImg" alt="Pratonton gambar feedback" />
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="btnSubmit">Hantar Feedback</button>
         </form>
       </aside>
 
       <section>
-        <div class="feed-toolbar">
-          <div class="pills" id="starFilters">
-            <button type="button" class="pill active" data-f="0" onclick="applyStarFilter(0)">Semua</button>
-            <button type="button" class="pill" data-f="5" onclick="applyStarFilter(5)">5 ★</button>
-            <button type="button" class="pill" data-f="4" onclick="applyStarFilter(4)">4 ★</button>
-            <button type="button" class="pill" data-f="3" onclick="applyStarFilter(3)">3 ★</button>
-            <button type="button" class="pill" data-f="2" onclick="applyStarFilter(2)">2 ★</button>
-            <button type="button" class="pill" data-f="1" onclick="applyStarFilter(1)">1 ★</button>
+        <div class="toolbar">
+          <div class="filter-group" id="starFilterBar">
+            <button type="button" class="f-btn active" data-f="0" onclick="setStarFilter(0)">Semua</button>
+            <button type="button" class="f-btn" data-f="5" onclick="setStarFilter(5)">5 ★</button>
+            <button type="button" class="f-btn" data-f="4" onclick="setStarFilter(4)">4 ★</button>
+            <button type="button" class="f-btn" data-f="3" onclick="setStarFilter(3)">3 ★</button>
+            <button type="button" class="f-btn" data-f="2" onclick="setStarFilter(2)">2 ★</button>
+            <button type="button" class="f-btn" data-f="1" onclick="setStarFilter(1)">1 ★</button>
+            <button type="button" class="f-btn repeat-filter" id="btnRepeatFilter" onclick="toggleRepeatFilter()">Repeat &gt;1x (0)</button>
           </div>
-          <button type="button" class="btn btn-ghost" onclick="loadFromCloud()">Segar Semula</button>
+          <button type="button" class="btn btn-sec" onclick="syncOnce()">Sync Realtime</button>
         </div>
 
-        <div id="feedContainer" class="feed-list">
-          <div class="empty-box">Memuatkan feedback realtime...</div>
+        <div id="listContainer" class="feedback-list">
+          <div class="empty-msg">Memuatkan data realtime...</div>
         </div>
       </section>
     </div>
 
-    <section id="adminPanel" class="box admin-panel">
-      <div class="box-title">
+    <section id="adminPanel" class="panel admin-wrap">
+      <div class="panel-title">
         <span>Panel Pemilik (Nokos)</span>
-        <button type="button" class="btn btn-remove" id="btnLockAdmin" onclick="lockAdminPanel()" style="display:none;">Kunci</button>
+        <button type="button" class="btn btn-del" id="btnLock" onclick="lockAdmin()" style="display:none;">Kunci</button>
       </div>
 
-      <div id="pinGate">
+      <div id="pinStep">
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <input type="password" id="pinField" placeholder="PIN Admin" inputmode="numeric" style="max-width:200px;" />
-          <button type="button" class="btn btn-send" onclick="verifyAdminPin()" style="width:auto;">Buka Panel</button>
+          <input type="password" id="pinInput" placeholder="PIN Admin" inputmode="numeric" style="max-width:200px;" />
+          <button type="button" class="btn btn-primary" onclick="unlockAdmin()" style="width:auto;">Buka</button>
         </div>
       </div>
 
-      <div id="adminControls" style="display:none;">
+      <div id="adminBody" style="display:none;">
         <div class="field">
-          <label for="dbEndpointInput">Firebase Realtime Database URL</label>
-          <input type="url" id="dbEndpointInput" />
+          <label for="dbUrlField">Firebase Realtime Database URL</label>
+          <input type="url" id="dbUrlField" />
         </div>
-        <div class="admin-row">
-          <button type="button" class="btn btn-ghost" onclick="saveEndpoint()">Simpan URL</button>
-          <button type="button" class="btn btn-ghost" onclick="exportCsvFile()">Eksport CSV</button>
-          <button type="button" class="btn btn-ghost" onclick="exportJsonFile()">Eksport JSON</button>
-          <button type="button" class="btn btn-ghost" onclick="byId('jsonUploadInput').click()">Import JSON</button>
-          <input type="file" id="jsonUploadInput" accept=".json,application/json" style="display:none;" onchange="importJsonFile(this)" />
+        <div class="admin-actions">
+          <button type="button" class="btn btn-sec" onclick="updateDbUrl()">Simpan URL</button>
+          <button type="button" class="btn btn-sec" onclick="exportCsv()">Eksport CSV</button>
+          <button type="button" class="btn btn-sec" onclick="exportJson()">Eksport JSON</button>
+          <button type="button" class="btn btn-sec" onclick="byId('jsonFile').click()">Import JSON</button>
+          <input type="file" id="jsonFile" accept=".json,application/json" style="display:none;" onchange="importJson(this)" />
         </div>
-        <div id="adminBanner" class="msg-banner ok"></div>
+        <div id="adminMsg" class="status-note"></div>
       </div>
     </section>
   </main>
 
-  <script>
-    var NOKOS_DB_URL = "https://nokos-675be-default-rtdb.asia-southeast1.firebasedatabase.app";
-    var DB_NODE = "feedback";
-    var ADMIN_PIN = "132343";
-    var CACHE_KEY = "syahstore_nokos_ui2_cache";
-    var URL_KEY = "syahstore_nokos_ui2_url";
-    var VID_KEY = "syahstore_nokos_ui2_vid";
-    var CD_KEY = "syahstore_nokos_ui2_cd";
-    var COOLDOWN_SEC = 30;
+  <div id="popupModal" class="popup-backdrop" role="dialog" aria-modal="true" onclick="closePopup()">
+    <div id="popupCard" class="popup-card warn" onclick="event.stopPropagation()">
+      <h3 id="popupTitle" class="popup-heading">Amaran</h3>
+      <p id="popupText" class="popup-body"></p>
+      <button type="button" class="btn btn-primary" onclick="closePopup()">Faham</button>
+    </div>
+  </div>
 
-    var recordsMap = {};
-    var recordsList = [];
-    var currentRating = 5;
-    var currentFilter = 0;
-    var isSending = false;
-    var isAdminOpen = false;
-    var tapCount = 0;
-    var tapTimer = null;
-    var esSource = null;
-    var esRetryTimer = null;
-    var freshId = "";
-    var freshTimer = null;
+  <script>
+    var DB_DEFAULT = "https://nokos-675be-default-rtdb.asia-southeast1.firebasedatabase.app";
+    var DB_PATH = "feedback";
+    var ADMIN_PIN = "132343";
+    var REPEAT_THRESHOLD = 1; // Badge aktif apabila ulangan > 1 kali (2 kali ke atas)
+    var MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
+    var MAX_IMAGE_BASE64_CHARS = 360000;
+    var COOLDOWN_MS = 20000;
+
+    var K_CACHE = "ss_nokos_v3_cache";
+    var K_URL = "ss_nokos_v3_url";
+    var K_CID = "ss_nokos_v3_cid";
+    var K_CD = "ss_nokos_v3_cd";
+
+    var mapStore = {};
+    var listStore = [];
+    var chosenRating = 5;
+    var chosenPhotoData = "";
+    var starFilterVal = 0;
+    var repeatOnly = false;
+    var submitting = false;
+    var adminActive = false;
+    var tapCounter = 0;
+    var tapResetTimer = null;
+    var streamEs = null;
+    var streamRetry = null;
+    var lastAddedId = "";
+    var lastAddedTimer = null;
 
     function byId(id) { return document.getElementById(id); }
 
-    function sanitizeUrl(raw) {
+    function showPopup(title, message, mode) {
+      var card = byId("popupCard");
+      card.className = "popup-card " + (mode === "ok" ? "ok" : "warn");
+      byId("popupTitle").textContent = title || (mode === "ok" ? "Berjaya" : "Amaran");
+      byId("popupText").textContent = message || "";
+      byId("popupModal").classList.add("show");
+    }
+
+    function closePopup() {
+      byId("popupModal").classList.remove("show");
+    }
+
+    function sanitizeDbUrl(raw) {
       try {
         var u = new URL(String(raw || "").trim());
         if (u.protocol !== "https:") return "";
@@ -605,43 +760,50 @@
       }
     }
 
-    function activeDbUrl() {
+    function getBaseUrl() {
       try {
-        var saved = sanitizeUrl(localStorage.getItem(URL_KEY));
+        var saved = sanitizeDbUrl(localStorage.getItem(K_URL));
         if (saved) return saved;
       } catch (e) {}
-      return NOKOS_DB_URL;
+      return DB_DEFAULT;
     }
 
-    function feedbackUrl(key) {
-      var base = activeDbUrl() + "/" + DB_NODE;
-      return key ? base + "/" + key + ".json" : base + ".json";
+    function endpoint(id) {
+      var base = getBaseUrl() + "/" + DB_PATH;
+      return id ? base + "/" + id + ".json" : base + ".json";
     }
 
-    function cleanLine(str, max) {
-      return String(str || "")
-        .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "")
+    function cleanSingleLine(val, maxLen) {
+      return String(val || "")
+        .replace(/[\u0000-\u001F\u007F]/g, "")
         .replace(/\s+/g, " ")
         .trim()
-        .slice(0, max);
+        .slice(0, maxLen);
     }
 
-    function cleanBody(str, max) {
-      return String(str || "")
+    function cleanMultiLine(val, maxLen) {
+      return String(val || "")
         .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "")
         .trim()
-        .slice(0, max);
+        .slice(0, maxLen);
     }
 
-    function maskName(n) {
-      var s = String(n || "").trim();
+    function sanitizePhotoDataUrl(raw) {
+      var s = String(raw || "").trim();
+      if (!/^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$/i.test(s)) return "";
+      if (s.length > MAX_IMAGE_BASE64_CHARS) return "";
+      return s;
+    }
+
+    function maskName(nameStr) {
+      var s = String(nameStr || "").trim();
       if (!s) return "****";
       if (s.length === 1) return "****";
       return s.charAt(0) + "****";
     }
 
-    function escapeText(s) {
-      return String(s || "")
+    function esc(str) {
+      return String(str || "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
@@ -649,19 +811,19 @@
         .replace(/'/g, "&#39;");
     }
 
-    function getVisitorId() {
+    function getCustomerId() {
       try {
-        var v = String(localStorage.getItem(VID_KEY) || "").trim();
-        if (/^SS-\d{4,10}$/.test(v)) return v;
-        var created = "SS-" + Math.floor(1000 + Math.random() * 9000) + String(Date.now()).slice(-3);
-        localStorage.setItem(VID_KEY, created);
-        return created;
+        var cur = String(localStorage.getItem(K_CID) || "").trim();
+        if (/^SS-\d{4,10}$/.test(cur)) return cur;
+        var next = "SS-" + Math.floor(1000 + Math.random() * 9000) + String(Date.now()).slice(-3);
+        localStorage.setItem(K_CID, next);
+        return next;
       } catch (e) {
-        return "SS-0000";
+        return "SS-1000";
       }
     }
 
-    function formatClockMYT(d) {
+    function fmtMYT(dateObj) {
       try {
         return new Intl.DateTimeFormat("ms-MY", {
           timeZone: "Asia/Kuala_Lumpur",
@@ -671,144 +833,240 @@
           hour: "2-digit",
           minute: "2-digit",
           second: "2-digit"
-        }).format(d) + " MYT";
+        }).format(dateObj) + " MYT";
       } catch (e) {
-        return d.toLocaleTimeString() + " MYT";
+        return dateObj.toLocaleTimeString() + " MYT";
       }
     }
 
-    function setBanner(elId, text, kind) {
-      var el = byId(elId);
+    function setLiveState(isOnline, label) {
+      var el = byId("liveBadge");
       if (!el) return;
-      el.textContent = text || "";
-      el.className = "msg-banner" + (kind ? " " + kind : "");
+      el.className = "live-pill" + (isOnline ? "" : " offline");
+      el.innerHTML = '<span class="live-dot"></span>' + esc(label || (isOnline ? "Realtime Live" : "Terputus"));
     }
 
-    function setLiveBadge(connected, label) {
-      var el = byId("liveStatus");
-      if (!el) return;
-      el.className = "live-indicator" + (connected ? "" : " off");
-      el.innerHTML = '<span class="dot"></span>' + escapeText(label || (connected ? "Realtime Live" : "Terputus"));
-    }
-
-    function pickRating(val) {
-      currentRating = Math.min(5, Math.max(1, Number(val) || 5));
-      var btns = byId("starGroup").querySelectorAll(".star-option");
+    function selectStar(val) {
+      chosenRating = Math.min(5, Math.max(1, Number(val) || 5));
+      var btns = byId("starPicker").querySelectorAll(".star-btn");
       for (var i = 0; i < btns.length; i++) {
-        var v = Number(btns[i].getAttribute("data-val"));
-        if (v === currentRating) btns[i].classList.add("selected");
-        else btns[i].classList.remove("selected");
+        var r = Number(btns[i].getAttribute("data-r"));
+        if (r === chosenRating) btns[i].classList.add("active");
+        else btns[i].classList.remove("active");
       }
     }
 
-    function applyStarFilter(val) {
-      currentFilter = Number(val) || 0;
-      var pills = byId("starFilters").querySelectorAll(".pill");
-      for (var i = 0; i < pills.length; i++) {
-        var f = Number(pills[i].getAttribute("data-f"));
-        if (f === currentFilter) pills[i].classList.add("active");
-        else pills[i].classList.remove("active");
+    function setStarFilter(val) {
+      starFilterVal = Number(val) || 0;
+      var btns = byId("starFilterBar").querySelectorAll(".f-btn[data-f]");
+      for (var i = 0; i < btns.length; i++) {
+        if (Number(btns[i].getAttribute("data-f")) === starFilterVal) btns[i].classList.add("active");
+        else btns[i].classList.remove("active");
       }
-      renderFeed();
+      renderBoard();
     }
 
-    function normalizeRecord(obj, id) {
-      if (!obj || typeof obj !== "object") return null;
-      var nm = cleanLine(obj.name || obj.username, 32);
-      var cmt = cleanBody(obj.comment, 500);
-      if (nm.length < 2 || cmt.length < 3) return null;
-      var rt = Math.min(5, Math.max(1, Math.floor(Number(obj.rating) || 5)));
-      var ts = Number(obj.createdAt);
+    function toggleRepeatFilter() {
+      repeatOnly = !repeatOnly;
+      var btn = byId("btnRepeatFilter");
+      if (repeatOnly) btn.classList.add("active");
+      else btn.classList.remove("active");
+      renderBoard();
+    }
+
+    function compressImageFile(file, callback) {
+      var reader = new FileReader();
+      reader.onload = function (ev) {
+        var img = new Image();
+        img.onload = function () {
+          var maxSide = 720;
+          var w = img.width;
+          var h = img.height;
+          if (w > maxSide || h > maxSide) {
+            if (w >= h) {
+              h = Math.round((h * maxSide) / w);
+              w = maxSide;
+            } else {
+              w = Math.round((w * maxSide) / h);
+              h = maxSide;
+            }
+          }
+          var canvas = document.createElement("canvas");
+          canvas.width = Math.max(1, w);
+          canvas.height = Math.max(1, h);
+          var ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+          var qualities = [0.76, 0.62, 0.48];
+          var resultUrl = "";
+          for (var i = 0; i < qualities.length; i++) {
+            var candidate = canvas.toDataURL("image/jpeg", qualities[i]);
+            if (candidate.length <= MAX_IMAGE_BASE64_CHARS) {
+              resultUrl = candidate;
+              break;
+            }
+          }
+          callback(sanitizePhotoDataUrl(resultUrl));
+        };
+        img.onerror = function () { callback(""); };
+        img.src = ev.target.result;
+      };
+      reader.onerror = function () { callback(""); };
+      reader.readAsDataURL(file);
+    }
+
+    function onPhotoSelected(input) {
+      chosenPhotoData = "";
+      byId("previewBox").classList.remove("has-img");
+      byId("previewImg").removeAttribute("src");
+
+      var file = input.files && input.files[0];
+      if (!file) return;
+
+      if (!/^image\/(png|jpeg|jpg|webp)$/i.test(file.type)) {
+        input.value = "";
+        showPopup("Format Tidak Sah", "Sila pilih gambar format JPG, PNG atau WEBP sahaja.", "warn");
+        return;
+      }
+
+      if (file.size > MAX_UPLOAD_BYTES) {
+        input.value = "";
+        showPopup("Fail Terlalu Besar", "Saiz gambar maksimum ialah 4 MB.", "warn");
+        return;
+      }
+
+      compressImageFile(file, function (compressedUrl) {
+        if (!compressedUrl) {
+          input.value = "";
+          showPopup("Gambar Gagal Diproses", "Gambar melebihi had saiz data atau rosak. Sila pilih gambar lain.", "warn");
+          return;
+        }
+        chosenPhotoData = compressedUrl;
+        byId("previewImg").src = compressedUrl;
+        byId("previewBox").classList.add("has-img");
+      });
+    }
+
+    function normalizeEntry(raw, id) {
+      if (!raw || typeof raw !== "object") return null;
+      var nm = cleanSingleLine(raw.name || raw.username, 32);
+      var cmt = cleanMultiLine(raw.comment, 500);
+      var photo = sanitizePhotoDataUrl(raw.image || raw.photo);
+      if (nm.length < 2 || cmt.length < 3 || !photo) return null;
+
+      var rt = Math.min(5, Math.max(1, Math.floor(Number(raw.rating) || 5)));
+      var ts = Number(raw.createdAt);
       if (!isFinite(ts) || ts <= 0) ts = Date.now();
-      var cid = /^SS-\d{4,10}$/.test(String(obj.customerId || "")) ? String(obj.customerId) : ("SS-" + (String(id || ts).replace(/\D/g, "").slice(-7) || "1001"));
+      var cid = /^SS-\d{4,10}$/.test(String(raw.customerId || ""))
+        ? String(raw.customerId)
+        : ("SS-" + (String(id || ts).replace(/\D/g, "").slice(-7) || "1001"));
+
       return {
         id: id ? String(id) : "",
         customerId: cid,
         name: nm,
         rating: rt,
         comment: cmt,
+        image: photo,
         createdAt: ts
       };
     }
 
-    function rebuildList() {
+    function rebuildStore() {
       var arr = [];
-      var keys = Object.keys(recordsMap);
+      var keys = Object.keys(mapStore);
       for (var i = 0; i < keys.length; i++) {
-        var norm = normalizeRecord(recordsMap[keys[i]], keys[i]);
+        var norm = normalizeEntry(mapStore[keys[i]], keys[i]);
         if (norm) {
-          recordsMap[keys[i]] = norm;
+          mapStore[keys[i]] = norm;
           arr.push(norm);
         }
       }
       arr.sort(function (a, b) { return b.createdAt - a.createdAt; });
-      recordsList = arr;
-      try { localStorage.setItem(CACHE_KEY, JSON.stringify(recordsList)); } catch (e) {}
+      listStore = arr;
+      try { localStorage.setItem(K_CACHE, JSON.stringify(listStore)); } catch (e) {}
     }
 
-    function loadCache() {
+    function loadCacheStore() {
       try {
-        var raw = localStorage.getItem(CACHE_KEY);
+        var raw = localStorage.getItem(K_CACHE);
         if (!raw) return;
         var parsed = JSON.parse(raw);
         if (!Array.isArray(parsed)) return;
-        recordsMap = {};
+        mapStore = {};
         for (var i = 0; i < parsed.length; i++) {
-          var k = parsed[i].id || ("c_" + i);
-          var n = normalizeRecord(parsed[i], k);
-          if (n) recordsMap[k] = n;
+          var key = parsed[i].id || ("cache_" + i);
+          var n = normalizeEntry(parsed[i], key);
+          if (n) mapStore[key] = n;
         }
-        rebuildList();
+        rebuildStore();
       } catch (e) {}
     }
 
-    function renderMetrics() {
-      var total = recordsList.length;
-      var sum = 0;
-      var monthCount = 0;
-      var now = new Date();
-      var curKey = now.getFullYear() + "-" + now.getMonth();
-      for (var i = 0; i < total; i++) {
-        sum += recordsList[i].rating;
-        var d = new Date(recordsList[i].createdAt);
-        if ((d.getFullYear() + "-" + d.getMonth()) === curKey) monthCount += 1;
+    function buildRepeatMap(list) {
+      var counts = {};
+      for (var i = 0; i < list.length; i++) {
+        var cid = list[i].customerId;
+        if (cid) counts[cid] = (counts[cid] || 0) + 1;
       }
-      byId("mAvg").textContent = total ? (sum / total).toFixed(1) + " / 5" : "0.0 / 5";
-      byId("mTotal").textContent = String(total);
-      byId("mMonth").textContent = String(monthCount);
+      return counts;
     }
 
-    function renderFeed() {
-      renderMetrics();
-      var list = currentFilter ? recordsList.filter(function (r) { return r.rating === currentFilter; }) : recordsList.slice();
-      var container = byId("feedContainer");
+    function renderBoard() {
+      var total = listStore.length;
+      var sum = 0;
+      var countsById = buildRepeatMap(listStore);
+      var repeatEntriesCount = 0;
 
-      if (!list.length) {
-        container.innerHTML = '<div class="empty-box">Tiada feedback untuk dipaparkan.</div>';
+      for (var i = 0; i < total; i++) {
+        sum += listStore[i].rating;
+        if ((countsById[listStore[i].customerId] || 0) > REPEAT_THRESHOLD) {
+          repeatEntriesCount += 1;
+        }
+      }
+
+      byId("sAvg").textContent = total ? (sum / total).toFixed(1) + " / 5" : "0.0 / 5";
+      byId("sTotal").textContent = String(total);
+      byId("sRepeat").textContent = String(repeatEntriesCount);
+      byId("btnRepeatFilter").textContent = "Repeat >1x (" + repeatEntriesCount + ")";
+
+      var filtered = listStore.filter(function (item) {
+        var okStar = starFilterVal ? item.rating === starFilterVal : true;
+        var okRepeat = repeatOnly ? ((countsById[item.customerId] || 0) > REPEAT_THRESHOLD) : true;
+        return okStar && okRepeat;
+      });
+
+      var container = byId("listContainer");
+      if (!filtered.length) {
+        container.innerHTML = '<div class="empty-msg">Tiada feedback untuk dipaparkan.</div>';
         return;
       }
 
       var html = "";
-      for (var i = 0; i < list.length; i++) {
-        var item = list[i];
-        var stars = "★".repeat(item.rating) + "☆".repeat(5 - item.rating);
-        var isFresh = freshId && item.id === freshId;
-        var delBtn = isAdminOpen
-          ? '<button type="button" class="btn btn-remove" onclick="removeItem(\'' + escapeText(item.id) + '\')">Padam</button>'
+      for (var j = 0; j < filtered.length; j++) {
+        var entry = filtered[j];
+        var repeatTimes = countsById[entry.customerId] || 1;
+        var isRepeatBadge = repeatTimes > REPEAT_THRESHOLD;
+        var stars = "★".repeat(entry.rating) + "☆".repeat(5 - entry.rating);
+        var isHighlight = lastAddedId && entry.id === lastAddedId;
+        var delBtn = adminActive
+          ? '<button type="button" class="btn btn-del" onclick="deleteEntry(\'' + esc(entry.id) + '\')">Padam</button>'
           : "";
 
         html +=
-          '<article class="entry-item' + (isFresh ? " fresh" : "") + '">' +
-            '<div class="entry-head">' +
-              '<div class="entry-user">' +
-                '<span class="entry-name">' + escapeText(maskName(item.name)) + '</span>' +
-                '<span class="entry-id">' + escapeText(item.customerId) + '</span>' +
+          '<article class="fb-card' + (isHighlight ? " highlight" : "") + '">' +
+            '<div class="fb-top">' +
+              '<div class="fb-author">' +
+                '<span class="fb-name">' + esc(maskName(entry.name)) + '</span>' +
+                '<span class="fb-id">' + esc(entry.customerId) + '</span>' +
+                (isRepeatBadge ? '<span class="repeat-badge">Repeat Customer (' + repeatTimes + 'x)</span>' : '') +
               '</div>' +
-              '<span class="entry-stars">' + stars + '</span>' +
+              '<span class="fb-stars">' + stars + '</span>' +
             '</div>' +
-            '<p class="entry-comment">' + escapeText(item.comment) + '</p>' +
-            '<div class="entry-foot">' +
-              '<span>' + escapeText(formatClockMYT(new Date(item.createdAt))) + '</span>' +
+            '<p class="fb-comment">' + esc(entry.comment) + '</p>' +
+            '<div class="fb-photo"><img src="' + esc(entry.image) + '" alt="Bukti feedback pelanggan" loading="lazy" /></div>' +
+            '<div class="fb-foot">' +
+              '<span>' + esc(fmtMYT(new Date(entry.createdAt))) + '</span>' +
               delBtn +
             '</div>' +
           '</article>';
@@ -816,145 +1074,155 @@
       container.innerHTML = html;
     }
 
-    function applySnapshot(data) {
-      recordsMap = {};
+    function applySnapshotData(data) {
+      mapStore = {};
       if (data && typeof data === "object") {
         var keys = Object.keys(data);
         for (var i = 0; i < keys.length; i++) {
-          var n = normalizeRecord(data[keys[i]], keys[i]);
-          if (n) recordsMap[keys[i]] = n;
+          var n = normalizeEntry(data[keys[i]], keys[i]);
+          if (n) mapStore[keys[i]] = n;
         }
       }
-      rebuildList();
-      renderFeed();
+      rebuildStore();
+      renderBoard();
     }
 
-    function applyStreamEvent(pathStr, val) {
+    function applyRealtimeEvent(pathStr, val) {
       var clean = String(pathStr || "/").replace(/^\/+|\/+$/g, "");
       if (!clean) {
-        applySnapshot(val);
+        applySnapshotData(val);
         return;
       }
       var parts = clean.split("/");
       var recId = parts[0];
+
       if (parts.length === 1) {
         if (val === null || val === undefined) {
-          delete recordsMap[recId];
+          delete mapStore[recId];
         } else {
-          var n = normalizeRecord(val, recId);
+          var n = normalizeEntry(val, recId);
           if (n) {
-            recordsMap[recId] = n;
-            freshId = recId;
-            clearTimeout(freshTimer);
-            freshTimer = setTimeout(function () { freshId = ""; renderFeed(); }, 3000);
+            mapStore[recId] = n;
+            lastAddedId = recId;
+            clearTimeout(lastAddedTimer);
+            lastAddedTimer = setTimeout(function () { lastAddedId = ""; renderBoard(); }, 3000);
           }
         }
-      } else if (recordsMap[recId]) {
-        if (val === null || val === undefined) delete recordsMap[recId][parts[1]];
-        else recordsMap[recId][parts[1]] = val;
+      } else if (mapStore[recId]) {
+        if (val === null || val === undefined) delete mapStore[recId][parts[1]];
+        else mapStore[recId][parts[1]] = val;
       }
-      rebuildList();
-      renderFeed();
+      rebuildStore();
+      renderBoard();
     }
 
-    function connectRealtime() {
-      if (esSource) {
-        try { esSource.close(); } catch (e) {}
-        esSource = null;
+    function startRealtimeListener() {
+      if (streamEs) {
+        try { streamEs.close(); } catch (e) {}
+        streamEs = null;
       }
-      clearTimeout(esRetryTimer);
+      clearTimeout(streamRetry);
       if (!window.EventSource) return;
 
-      var es = new EventSource(feedbackUrl(""));
-      esSource = es;
+      var es = new EventSource(endpoint(""));
+      streamEs = es;
 
-      es.onopen = function () { setLiveBadge(true, "Realtime Live"); };
+      es.onopen = function () { setLiveState(true, "Realtime Live"); };
 
       es.addEventListener("put", function (ev) {
-        setLiveBadge(true, "Realtime Live");
+        setLiveState(true, "Realtime Live");
         try {
           var payload = JSON.parse(ev.data || "{}");
-          applyStreamEvent(payload.path, payload.data);
+          applyRealtimeEvent(payload.path, payload.data);
         } catch (e) {}
       });
 
       es.addEventListener("patch", function (ev) {
-        setLiveBadge(true, "Realtime Live");
+        setLiveState(true, "Realtime Live");
         try {
           var payload = JSON.parse(ev.data || "{}");
           var base = String(payload.path || "/").replace(/^\/+|\/+$/g, "");
           if (!base && payload.data && typeof payload.data === "object") {
-            Object.keys(payload.data).forEach(function (k) { applyStreamEvent(k, payload.data[k]); });
+            Object.keys(payload.data).forEach(function (k) { applyRealtimeEvent(k, payload.data[k]); });
           } else if (base) {
-            applyStreamEvent(base, payload.data);
+            applyRealtimeEvent(base, payload.data);
           }
         } catch (e) {}
       });
 
       es.onerror = function () {
-        setLiveBadge(false, "Menyambung semula...");
+        setLiveState(false, "Menyambung semula...");
         try { es.close(); } catch (e) {}
-        esSource = null;
-        esRetryTimer = setTimeout(connectRealtime, 3000);
+        streamEs = null;
+        streamRetry = setTimeout(startRealtimeListener, 2500);
       };
     }
 
-    function loadFromCloud() {
-      fetch(feedbackUrl(""), { cache: "no-store" })
+    function syncOnce() {
+      fetch(endpoint(""), { cache: "no-store" })
         .then(function (r) {
           if (!r.ok) throw new Error("HTTP " + r.status);
           return r.json();
         })
-        .then(function (d) {
-          setLiveBadge(true, "Realtime Live");
-          applySnapshot(d);
+        .then(function (data) {
+          setLiveState(true, "Realtime Live");
+          applySnapshotData(data);
         })
         .catch(function () {
-          setLiveBadge(false, "Offline / Cache");
-          loadCache();
-          renderFeed();
+          setLiveState(false, "Offline / Cache");
+          loadCacheStore();
+          renderBoard();
         });
     }
 
-    function onSubmitFeedback(ev) {
+    function submitFeedback(ev) {
       if (ev) ev.preventDefault();
-      if (isSending) return;
+      if (submitting) return;
 
       var cdUntil = 0;
-      try { cdUntil = Number(localStorage.getItem(CD_KEY) || 0); } catch (e) {}
+      try { cdUntil = Number(localStorage.getItem(K_CD) || 0); } catch (e) {}
       if (cdUntil > Date.now()) {
-        setBanner("formBanner", "Sila tunggu sebentar sebelum menghantar feedback lagi.", "err");
+        showPopup("Sila Tunggu", "Anda baru sahaja menghantar feedback. Sila tunggu beberapa saat sebelum menghantar lagi.", "warn");
         return;
       }
 
-      var nm = cleanLine(byId("fName").value, 32);
-      var cmt = cleanBody(byId("fComment").value, 500);
+      var nm = cleanSingleLine(byId("inpName").value, 32);
+      var cmt = cleanMultiLine(byId("inpComment").value, 500);
+      var photo = sanitizePhotoDataUrl(chosenPhotoData);
 
       if (nm.length < 2) {
-        setBanner("formBanner", "Sila isi nama sekurang-kurangnya 2 aksara.", "err");
+        showPopup("Maklumat Wajib", "Sila isi Nama Pelanggan (sekurang-kurangnya 2 huruf).", "warn");
+        return;
+      }
+      if (!chosenRating || chosenRating < 1 || chosenRating > 5) {
+        showPopup("Maklumat Wajib", "Sila pilih Rating 1 hingga 5 bintang.", "warn");
         return;
       }
       if (cmt.length < 3) {
-        setBanner("formBanner", "Sila isi komen sekurang-kurangnya 3 aksara.", "err");
+        showPopup("Maklumat Wajib", "Sila isi Komen / Pengalaman (sekurang-kurangnya 3 huruf).", "warn");
+        return;
+      }
+      if (!photo) {
+        showPopup("Gambar Wajib", "Sila muat naik gambar feedback sebelum menghantar.", "warn");
         return;
       }
 
-      var item = {
-        customerId: getVisitorId(),
+      var payload = {
+        customerId: getCustomerId(),
         name: nm,
-        rating: currentRating,
+        rating: chosenRating,
         comment: cmt,
+        image: photo,
         createdAt: Date.now()
       };
 
-      isSending = true;
-      byId("btnSend").disabled = true;
-      setBanner("formBanner", "Menghantar...", "");
+      submitting = true;
+      byId("btnSubmit").disabled = true;
 
-      fetch(feedbackUrl(""), {
+      fetch(endpoint(""), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(item)
+        body: JSON.stringify(payload)
       })
         .then(function (r) {
           if (!r.ok) throw new Error("HTTP " + r.status);
@@ -962,106 +1230,112 @@
         })
         .then(function (res) {
           var newId = (res && res.name) ? String(res.name) : String(Date.now());
-          item.id = newId;
-          recordsMap[newId] = item;
-          freshId = newId;
-          rebuildList();
-          renderFeed();
+          payload.id = newId;
+          mapStore[newId] = payload;
+          lastAddedId = newId;
+          rebuildStore();
+          renderBoard();
 
-          byId("fbForm").reset();
-          pickRating(5);
-          try { localStorage.setItem(CD_KEY, String(Date.now() + COOLDOWN_SEC * 1000)); } catch (e) {}
-          setBanner("formBanner", "Feedback berjaya dihantar.", "ok");
-        })
-        .catch(function () {
-          setBanner("formBanner", "Gagal menghantar. Semak sambungan atau Firebase Rules.", "err");
-        })
-        .finally(function () {
-          isSending = false;
-          byId("btnSend").disabled = false;
-        });
-    }
+          byId("reviewForm").reset();
+          chosenPhotoData = "";
+          byId("previewBox").classList.remove("has-img");
+          byId("previewImg").removeAttribute("src");
+          selectStar(5);
 
-    function removeItem(id) {
-      if (!isAdminOpen || !id) return;
-      fetch(feedbackUrl(encodeURIComponent(id)), { method: "DELETE" })
-        .then(function (r) {
-          if (!r.ok) throw new Error("HTTP " + r.status);
-          delete recordsMap[id];
-          rebuildList();
-          renderFeed();
-          setBanner("adminBanner", "Rekod dipadam.", "ok");
+          try { localStorage.setItem(K_CD, String(Date.now() + COOLDOWN_MS)); } catch (e) {}
+          showPopup("Berjaya Dihantar", "Feedback dan gambar anda telah berjaya direkodkan secara realtime.", "ok");
         })
         .catch(function (err) {
-          var detail = (err && err.message) ? " (" + err.message + ")" : "";
-          setBanner("adminBanner", "Gagal memadam rekod" + detail + ". Semak Firebase Realtime Database Rules.", "err");
+          showPopup("Gagal Menghantar", "Tidak dapat menghantar ke database (" + (err.message || "ralat rangkaian") + "). Semak Firebase Rules.", "warn");
+        })
+        .finally(function () {
+          submitting = false;
+          byId("btnSubmit").disabled = false;
         });
     }
 
-    function openAdminGate() {
-      byId("adminPanel").classList.add("show");
-      if (!isAdminOpen) byId("pinField").focus();
+    function deleteEntry(id) {
+      if (!adminActive || !id) return;
+      var cleanId = String(id).replace(/[^A-Za-z0-9_-]/g, "");
+      fetch(endpoint(encodeURIComponent(cleanId)), { method: "DELETE" })
+        .then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          delete mapStore[cleanId];
+          rebuildStore();
+          renderBoard();
+          byId("adminMsg").textContent = "Rekod berjaya dipadam.";
+        })
+        .catch(function (err) {
+          byId("adminMsg").textContent = "Gagal memadam (" + (err.message || "ralat") + "). Semak Firebase Rules.";
+        });
+    }
+
+    function revealAdminGate() {
+      byId("adminPanel").classList.add("visible");
+      if (!adminActive) byId("pinInput").focus();
     }
 
     function handleSecretTap() {
-      tapCount += 1;
-      clearTimeout(tapTimer);
-      if (tapCount >= 5) {
-        tapCount = 0;
-        openAdminGate();
+      tapCounter += 1;
+      clearTimeout(tapResetTimer);
+      if (tapCounter >= 5) {
+        tapCounter = 0;
+        revealAdminGate();
         return;
       }
-      tapTimer = setTimeout(function () { tapCount = 0; }, 1400);
+      tapResetTimer = setTimeout(function () { tapCounter = 0; }, 1400);
     }
 
-    function verifyAdminPin() {
-      if (byId("pinField").value.trim() === ADMIN_PIN) {
-        isAdminOpen = true;
-        byId("pinField").value = "";
-        byId("pinGate").style.display = "none";
-        byId("adminControls").style.display = "block";
-        byId("btnLockAdmin").style.display = "inline-flex";
-        byId("dbEndpointInput").value = activeDbUrl();
-        renderFeed();
-        setBanner("adminBanner", "Panel admin dibuka.", "ok");
+    function unlockAdmin() {
+      if (byId("pinInput").value.trim() === ADMIN_PIN) {
+        adminActive = true;
+        byId("pinInput").value = "";
+        byId("pinStep").style.display = "none";
+        byId("adminBody").style.display = "block";
+        byId("btnLock").style.display = "inline-flex";
+        byId("dbUrlField").value = getBaseUrl();
+        renderBoard();
+        byId("adminMsg").textContent = "Panel admin dibuka.";
       } else {
-        byId("pinField").value = "";
-        setBanner("adminBanner", "PIN salah.", "err");
+        byId("pinInput").value = "";
+        showPopup("PIN Salah", "PIN admin yang dimasukkan tidak tepat.", "warn");
       }
     }
 
-    function lockAdminPanel() {
-      isAdminOpen = false;
-      byId("adminControls").style.display = "none";
-      byId("btnLockAdmin").style.display = "none";
-      byId("pinGate").style.display = "block";
-      byId("adminPanel").classList.remove("show");
-      renderFeed();
+    function lockAdmin() {
+      adminActive = false;
+      byId("adminBody").style.display = "none";
+      byId("btnLock").style.display = "none";
+      byId("pinStep").style.display = "block";
+      byId("adminPanel").classList.remove("visible");
+      byId("adminMsg").textContent = "";
+      renderBoard();
     }
 
-    function saveEndpoint() {
-      if (!isAdminOpen) return;
-      var safe = sanitizeUrl(byId("dbEndpointInput").value);
+    function updateDbUrl() {
+      if (!adminActive) return;
+      var safe = sanitizeDbUrl(byId("dbUrlField").value);
       if (!safe) {
-        setBanner("adminBanner", "URL Firebase tidak sah.", "err");
+        byId("adminMsg").textContent = "URL Firebase tidak sah.";
         return;
       }
-      try { localStorage.setItem(URL_KEY, safe); } catch (e) {}
-      loadFromCloud();
-      connectRealtime();
-      setBanner("adminBanner", "URL disimpan: " + safe, "ok");
+      try { localStorage.setItem(K_URL, safe); } catch (e) {}
+      syncOnce();
+      startRealtimeListener();
+      byId("adminMsg").textContent = "URL dikemas kini: " + safe;
     }
 
-    function exportCsvFile() {
-      if (!isAdminOpen) return;
-      var rows = ["ID,Nama Tersensor,Rating,Komen,Masa MYT"];
-      recordsList.forEach(function (r) {
+    function exportCsv() {
+      if (!adminActive) return;
+      var rows = ["ID,Nama Tersensor,Rating,Komen,Ada Gambar,Masa MYT"];
+      listStore.forEach(function (r) {
         var cols = [
           r.customerId,
           maskName(r.name),
           r.rating,
           r.comment.replace(/"/g, '""'),
-          formatClockMYT(new Date(r.createdAt))
+          r.image ? "Ya" : "Tidak",
+          fmtMYT(new Date(r.createdAt))
         ].map(function (c) { return '"' + String(c).replace(/\r?\n/g, " ") + '"'; });
         rows.push(cols.join(","));
       });
@@ -1072,30 +1346,30 @@
       a.click();
     }
 
-    function exportJsonFile() {
-      if (!isAdminOpen) return;
-      var blob = new Blob([JSON.stringify(recordsList, null, 2)], { type: "application/json" });
+    function exportJson() {
+      if (!adminActive) return;
+      var blob = new Blob([JSON.stringify(listStore, null, 2)], { type: "application/json" });
       var a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
       a.download = "syahstore_nokos_" + Date.now() + ".json";
       a.click();
     }
 
-    function importJsonFile(input) {
-      if (!isAdminOpen || !input.files || !input.files[0]) return;
+    function importJson(input) {
+      if (!adminActive || !input.files || !input.files[0]) return;
       var reader = new FileReader();
       reader.onload = function () {
         try {
           var arr = JSON.parse(reader.result);
           if (!Array.isArray(arr)) throw new Error("Bukan array");
           var chain = Promise.resolve();
-          var added = 0;
+          var count = 0;
           arr.forEach(function (raw) {
-            var n = normalizeRecord(raw, "");
+            var n = normalizeEntry(raw, "");
             if (n) {
-              added += 1;
+              count += 1;
               chain = chain.then(function () {
-                return fetch(feedbackUrl(""), {
+                return fetch(endpoint(""), {
                   method: "POST",
                   headers: { "Content-Type": "application/json" },
                   body: JSON.stringify({
@@ -1103,6 +1377,7 @@
                     name: n.name,
                     rating: n.rating,
                     comment: n.comment,
+                    image: n.image,
                     createdAt: n.createdAt
                   })
                 });
@@ -1110,11 +1385,11 @@
             }
           });
           chain.then(function () {
-            loadFromCloud();
-            setBanner("adminBanner", added + " rekod diimport.", "ok");
+            syncOnce();
+            byId("adminMsg").textContent = count + " rekod diimport.";
           });
         } catch (e) {
-          setBanner("adminBanner", "Fail JSON tidak sah.", "err");
+          byId("adminMsg").textContent = "Fail JSON tidak sah.";
         } finally {
           input.value = "";
         }
@@ -1125,18 +1400,18 @@
     document.addEventListener("keydown", function (e) {
       if ((e.ctrlKey || e.metaKey) && e.shiftKey && String(e.key).toLowerCase() === "a") {
         e.preventDefault();
-        openAdminGate();
+        revealAdminGate();
       }
     });
 
-    byId("myIdTag").textContent = "ID: " + getVisitorId();
-    byId("dbEndpointInput").value = activeDbUrl();
-    setInterval(function () { byId("clockText").textContent = formatClockMYT(new Date()); }, 1000);
-    byId("clockText").textContent = formatClockMYT(new Date());
-    loadCache();
-    renderFeed();
-    loadFromCloud();
-    connectRealtime();
+    byId("visitorIdLabel").textContent = "ID: " + getCustomerId();
+    byId("dbUrlField").value = getBaseUrl();
+    setInterval(function () { byId("clockMYT").textContent = fmtMYT(new Date()); }, 1000);
+    byId("clockMYT").textContent = fmtMYT(new Date());
+    loadCacheStore();
+    renderBoard();
+    syncOnce();
+    startRealtimeListener();
   </script>
 </body>
 </html>
