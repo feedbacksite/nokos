@@ -11,8 +11,10 @@
     body{margin:0;background:radial-gradient(ellipse at 50% -15%,#263044 0,transparent 48%),var(--bg);color:var(--white);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
     .wrap{width:min(760px,100%);margin:auto;padding:28px 17px 50px}
     header{display:flex;align-items:center;justify-content:space-between;margin-bottom:34px}
-    .brand{font-weight:900;letter-spacing:2px;font-size:19px}.brand span{color:var(--gold)}
+    .brand{font-weight:900;letter-spacing:2px;font-size:19px;user-select:none}.brand span{color:var(--gold)}
     .tag{font-size:11px;letter-spacing:1.5px;color:#10140f;background:var(--gold);padding:7px 10px;border-radius:999px;font-weight:800}
+    .live-pill{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:#69dfa6;background:#11261e;border:1px solid #22543f;padding:5px 10px;border-radius:999px}
+    .live-dot{width:7px;height:7px;border-radius:50%;background:var(--green)}
     .hero{text-align:center;margin-bottom:25px}
     .eyebrow{color:var(--green);font-size:11px;font-weight:800;letter-spacing:2.5px}
     h1{font-size:clamp(27px,7vw,42px);line-height:1.1;margin:12px 0;color:var(--white)}
@@ -32,7 +34,8 @@
     button:disabled{opacity:.55;cursor:not-allowed}
     .status{min-height:20px;margin:12px 0 0;font-size:13px;color:var(--muted);text-align:center}
     .status.ok{color:#69dfa6}.status.err{color:#ff9292}
-    .section-head{display:flex;align-items:end;justify-content:space-between;gap:12px}
+    .section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .meta-right{display:flex;align-items:center;gap:10px}
     .count{font-size:12px;color:var(--muted)}
     .summary{display:flex;align-items:center;gap:12px;background:#0c121b;border:1px solid var(--line);padding:13px;border-radius:13px;margin:15px 0}
     .avg{font-size:28px;font-weight:900;color:var(--gold)}.avg small{font-size:12px;color:var(--muted);font-weight:500}
@@ -41,7 +44,6 @@
     .review-name{font-size:14px;font-weight:800}.review-date{font-size:11px;color:var(--muted)}
     .review-stars{color:var(--gold);letter-spacing:2px;font-size:13px;margin:6px 0}
     .review-text{font-size:13px;color:#c3ccda;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
-    .delete-btn{margin-top:10px;padding:8px 11px;border:1px solid #75404a;border-radius:9px;background:#321c24;color:#ffb6bd;font-weight:700;cursor:pointer}
     .empty{text-align:center;color:var(--muted);font-size:13px;padding:24px 5px}
     footer{text-align:center;color:#697487;font-size:11px;line-height:1.7;margin-top:27px}
     @media(min-width:600px){.card{padding:27px}.wrap{padding-top:36px}}
@@ -63,9 +65,10 @@
     <section class="card">
       <h2>Hantar feedback</h2>
       <p class="hint">Sila berikan penilaian yang jujur berdasarkan pengalaman anda.</p>
-      <form id="feedbackForm">
+      <form id="feedbackForm" novalidate>
         <label for="customerName">Nama pelanggan</label>
         <input id="customerName" maxlength="40" placeholder="Contoh: Ali" required autocomplete="name">
+
         <label>Penilaian anda</label>
         <div class="stars" id="starPicker" role="group" aria-label="Pilih rating">
           <button class="star" type="button" data-rating="1" aria-label="1 bintang">★</button>
@@ -75,52 +78,47 @@
           <button class="star" type="button" data-rating="5" aria-label="5 bintang">★</button>
         </div>
         <div class="rating-label" id="ratingText">Belum dipilih</div>
+
         <label for="comment">Komen / pengalaman</label>
         <textarea id="comment" maxlength="500" placeholder="Ceritakan pengalaman anda..." required></textarea>
+
         <button class="submit" id="submitBtn" type="submit">HANTAR FEEDBACK</button>
         <p class="status" id="formStatus" aria-live="polite"></p>
       </form>
     </section>
 
-    <section class="card" id="adminSection" hidden>
-      <div class="section-head">
-        <div><h2>Admin panel</h2><p class="hint" style="margin:5px 0 0">Log masuk untuk mengurus feedback</p></div>
-        <span class="tag" id="adminState">ADMIN</span>
-      </div>
-      <form id="adminLoginForm">
-        <label for="adminEmail">Email admin</label>
-        <input id="adminEmail" type="email" placeholder="Email Firebase Authentication" required autocomplete="username">
-        <label for="adminPassword">Password admin</label>
-        <input id="adminPassword" type="password" placeholder="Password" required autocomplete="current-password">
-        <button class="submit" id="adminLoginBtn" type="submit">LOG MASUK ADMIN</button>
-        <p class="status" id="adminStatus" aria-live="polite"></p>
-      </form>
-      <div id="adminTools" hidden>
-        <p class="hint">Anda telah log masuk. Anda boleh memadam feedback yang tidak sesuai.</p>
-        <button class="submit" id="adminLogoutBtn" type="button">LOG KELUAR</button>
-        <p class="status" id="adminToolsStatus"></p>
-      </div>
-    </section>
-
     <section class="card">
       <div class="section-head">
-        <div><h2>Feedback pelanggan</h2><p class="hint" style="margin:5px 0 0">Paparan maklum balas terkini</p></div>
-        <span class="count" id="reviewCount">0 feedback</span>
+        <div>
+          <h2>Feedback pelanggan</h2>
+          <p class="hint" style="margin:5px 0 0">Kemaskini langsung secara realtime</p>
+        </div>
+        <div class="meta-right">
+          <span class="live-pill"><span class="live-dot"></span>LIVE</span>
+          <span class="count" id="reviewCount">0 feedback</span>
+        </div>
       </div>
+
       <div class="summary">
         <div class="avg" id="averageRating">—<small>/ 5</small></div>
-        <div><div style="color:var(--gold);letter-spacing:2px" id="averageStars">☆☆☆☆☆</div><div class="count">Purata rating pelanggan</div></div>
+        <div>
+          <div style="color:var(--gold);letter-spacing:2px" id="averageStars">☆☆☆☆☆</div>
+          <div class="count">Purata rating pelanggan</div>
+        </div>
       </div>
-      <div id="reviews"><div class="empty">Memuatkan feedback...</div></div>
+
+      <div id="reviews"><div class="empty">Menyambung ke database realtime...</div></div>
     </section>
 
-    <footer>SYAHSTORE NOKOS · Terima kasih atas kepercayaan anda.<br>Jangan kongsi OTP, kata laluan atau maklumat keselamatan dalam ruangan feedback.</footer>
+    <footer>
+      SYAHSTORE NOKOS · Terima kasih atas kepercayaan anda.<br>
+      Jangan kongsi OTP, kata laluan atau maklumat keselamatan dalam ruangan feedback.
+    </footer>
   </main>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
-    import { getDatabase, ref, push, onValue, query, limitToLast, remove } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
-    import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+    import { getDatabase, ref, push, onValue, query, limitToLast } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyAZNHrEO-ko50ooXTnJohI6yBOiTcRWJIA",
@@ -135,13 +133,13 @@
 
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
-    const auth = getAuth(app);
     const feedbackRef = ref(db, "feedback");
 
+    // Tetapan keselamatan di bahagian klien
+    const COOLDOWN_MS = 30000; // Jeda 30 saat antara setiap penghantaran
+    const COOLDOWN_KEY = "syahstore_last_feedback_at";
     let selectedRating = 0;
-    let isAdmin = false;
-    let currentEntries = [];
-    let hasLoadedReviews = false;
+    let latestCommentFingerprint = "";
 
     const stars = [...document.querySelectorAll(".star")];
     const ratingText = document.getElementById("ratingText");
@@ -159,85 +157,51 @@
     }
     stars.forEach(star => star.addEventListener("click", () => setRating(Number(star.dataset.rating))));
 
-    function renderReviews() {
-      if (!hasLoadedReviews) return;
+    // Bersihkan ruang kosong berlebihan & aksara kawalan
+    function cleanText(raw, maxLen) {
+      return raw
+        .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "")
+        .replace(/\s+/g, " ")
+        .trim()
+        .slice(0, maxLen);
+    }
 
-      document.getElementById("reviewCount").textContent = `${currentEntries.length} feedback`;
-      if (!currentEntries.length) {
-        reviewsEl.innerHTML = '<div class="empty">Belum ada feedback. Jadilah pelanggan pertama yang berkongsi pengalaman!</div>';
-        document.getElementById("averageRating").innerHTML = '—<small>/ 5</small>';
-        document.getElementById("averageStars").textContent = "☆☆☆☆☆";
-        return;
-      }
-
-      const avg = currentEntries.reduce((sum, item) => sum + Number(item.rating || 0), 0) / currentEntries.length;
-      document.getElementById("averageRating").innerHTML = `${avg.toFixed(1)}<small>/ 5</small>`;
-      document.getElementById("averageStars").textContent = "★★★★★".slice(0, Math.round(avg)) + "☆☆☆☆☆".slice(0, 5 - Math.round(avg));
-
-      reviewsEl.replaceChildren();
-      currentEntries.forEach(item => {
-        const article = document.createElement("article");
-        article.className = "review";
-
-        const top = document.createElement("div");
-        top.className = "review-top";
-        const name = document.createElement("div");
-        name.className = "review-name";
-        name.textContent = item.name || "Pelanggan";
-        const date = document.createElement("div");
-        date.className = "review-date";
-        date.textContent = item.createdAt
-          ? new Date(item.createdAt).toLocaleDateString("ms-MY", { day: "numeric", month: "short", year: "numeric" })
-          : "";
-        top.append(name, date);
-
-        const safeRating = Math.max(0, Math.min(5, Number(item.rating) || 0));
-        const rating = document.createElement("div");
-        rating.className = "review-stars";
-        rating.textContent = "★".repeat(safeRating) + "☆".repeat(5 - safeRating);
-
-        const comment = document.createElement("div");
-        comment.className = "review-text";
-        comment.textContent = item.comment || "";
-
-        article.append(top, rating, comment);
-
-        if (isAdmin) {
-          const deleteButton = document.createElement("button");
-          deleteButton.type = "button";
-          deleteButton.className = "delete-btn";
-          deleteButton.textContent = "Padam feedback";
-          deleteButton.addEventListener("click", async () => {
-            if (!auth.currentUser) return alert("Sila log masuk semula.");
-            if (!confirm("Padam feedback ini? Tindakan ini tidak boleh dibatalkan.")) return;
-            deleteButton.disabled = true;
-            try {
-              await remove(ref(db, "feedback/" + item.id));
-            } catch (error) {
-              console.error(error);
-              alert("Tidak berjaya memadam. Semak Firebase Rules dan akaun admin.");
-              deleteButton.disabled = false;
-            }
-          });
-          article.append(deleteButton);
-        }
-
-        reviewsEl.append(article);
-      });
+    function getRemainingCooldownSec() {
+      const last = Number(localStorage.getItem(COOLDOWN_KEY) || 0);
+      const diff = Date.now() - last;
+      return diff < COOLDOWN_MS ? Math.ceil((COOLDOWN_MS - diff) / 1000) : 0;
     }
 
     document.getElementById("feedbackForm").addEventListener("submit", async event => {
       event.preventDefault();
-      const name = document.getElementById("customerName").value.trim();
-      const comment = document.getElementById("comment").value.trim();
 
-      if (!selectedRating) {
+      const waitSec = getRemainingCooldownSec();
+      if (waitSec > 0) {
+        statusEl.textContent = `Sila tunggu ${waitSec} saat sebelum menghantar feedback seterusnya.`;
+        statusEl.className = "status err";
+        return;
+      }
+
+      const name = cleanText(document.getElementById("customerName").value, 40);
+      const comment = document.getElementById("comment").value
+        .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "")
+        .trim()
+        .slice(0, 500);
+
+      if (!Number.isInteger(selectedRating) || selectedRating < 1 || selectedRating > 5) {
         statusEl.textContent = "Sila pilih rating 1 hingga 5 bintang.";
         statusEl.className = "status err";
         return;
       }
       if (name.length < 2 || comment.length < 3) {
-        statusEl.textContent = "Sila isi nama dan komen dengan lengkap.";
+        statusEl.textContent = "Sila isi nama (min. 2 huruf) dan komen (min. 3 huruf).";
+        statusEl.className = "status err";
+        return;
+      }
+
+      const fingerprint = `${name.toLowerCase()}|${selectedRating}|${comment.toLowerCase()}`;
+      if (fingerprint === latestCommentFingerprint) {
+        statusEl.textContent = "Feedback yang sama baru sahaja dihantar.";
         statusEl.className = "status err";
         return;
       }
@@ -245,6 +209,7 @@
       submitBtn.disabled = true;
       submitBtn.textContent = "SEDANG MENGHANTAR...";
       statusEl.textContent = "";
+
       try {
         await push(feedbackRef, {
           name,
@@ -252,9 +217,12 @@
           comment,
           createdAt: Date.now()
         });
+
+        localStorage.setItem(COOLDOWN_KEY, String(Date.now()));
+        latestCommentFingerprint = fingerprint;
         document.getElementById("feedbackForm").reset();
         setRating(0);
-        statusEl.textContent = "Feedback berjaya dihantar. Terima kasih!";
+        statusEl.textContent = "Feedback berjaya dihantar dan dipaparkan secara realtime.";
         statusEl.className = "status ok";
       } catch (error) {
         console.error(error);
@@ -266,82 +234,70 @@
       }
     });
 
-    // Pintu masuk admin tersembunyi: klik logo SYAHSTORE 5 kali dengan cepat.
-    let logoTapCount = 0;
-    let logoTapTimer;
-    const brandLogo = document.querySelector(".brand");
-    brandLogo.title = "";
-    brandLogo.style.cursor = "default";
-    brandLogo.addEventListener("click", () => {
-      logoTapCount += 1;
-      clearTimeout(logoTapTimer);
-      logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1800);
-      if (logoTapCount >= 5) {
-        logoTapCount = 0;
-        const panel = document.getElementById("adminSection");
-        panel.hidden = !panel.hidden;
-        if (!panel.hidden) panel.scrollIntoView({ behavior: "smooth", block: "center" });
+    function renderReviews(entries) {
+      document.getElementById("reviewCount").textContent = `${entries.length} feedback`;
+
+      if (!entries.length) {
+        reviewsEl.innerHTML = '<div class="empty">Belum ada feedback. Jadilah pelanggan pertama yang berkongsi pengalaman!</div>';
+        document.getElementById("averageRating").innerHTML = '—<small>/ 5</small>';
+        document.getElementById("averageStars").textContent = "☆☆☆☆☆";
+        return;
       }
-    });
 
-    const adminLoginForm = document.getElementById("adminLoginForm");
-    const adminStatus = document.getElementById("adminStatus");
-    const adminTools = document.getElementById("adminTools");
-    const adminToolsStatus = document.getElementById("adminToolsStatus");
-    const adminState = document.getElementById("adminState");
+      const avg = entries.reduce((sum, item) => sum + Number(item.rating || 0), 0) / entries.length;
+      document.getElementById("averageRating").innerHTML = `${avg.toFixed(1)}<small>/ 5</small>`;
+      document.getElementById("averageStars").textContent =
+        "★★★★★".slice(0, Math.round(avg)) + "☆☆☆☆☆".slice(0, 5 - Math.round(avg));
 
-    adminLoginForm.addEventListener("submit", async event => {
-      event.preventDefault();
-      const email = document.getElementById("adminEmail").value.trim();
-      const password = document.getElementById("adminPassword").value;
-      const loginButton = document.getElementById("adminLoginBtn");
-      loginButton.disabled = true;
-      adminStatus.className = "status";
-      adminStatus.textContent = "Sedang log masuk...";
-      try {
-        await signInWithEmailAndPassword(auth, email, password);
-        adminStatus.textContent = "Log masuk berjaya.";
-        adminStatus.className = "status ok";
-        adminLoginForm.reset();
-      } catch (error) {
-        console.error(error);
-        adminStatus.textContent = "Log masuk gagal. Semak email, password dan tetapan Email/Password di Firebase Authentication.";
-        adminStatus.className = "status err";
-      } finally {
-        loginButton.disabled = false;
-      }
-    });
+      reviewsEl.replaceChildren();
+      entries.forEach(item => {
+        const article = document.createElement("article");
+        article.className = "review";
 
-    document.getElementById("adminLogoutBtn").addEventListener("click", async () => {
-      adminToolsStatus.textContent = "";
-      try {
-        await signOut(auth);
-      } catch (error) {
-        console.error(error);
-        adminToolsStatus.className = "status err";
-        adminToolsStatus.textContent = "Log keluar tidak berjaya.";
-      }
-    });
+        const top = document.createElement("div");
+        top.className = "review-top";
 
-    onAuthStateChanged(auth, user => {
-      isAdmin = !!user;
-      adminLoginForm.hidden = isAdmin;
-      adminTools.hidden = !isAdmin;
-      adminState.textContent = isAdmin ? "LOG MASUK" : "ADMIN";
-      adminState.style.background = isAdmin ? "#20c878" : "#e5c477";
-      renderReviews();
-    });
+        const name = document.createElement("div");
+        name.className = "review-name";
+        name.textContent = String(item.name || "Pelanggan").slice(0, 40);
 
+        const date = document.createElement("div");
+        date.className = "review-date";
+        const ts = Number(item.createdAt);
+        date.textContent = Number.isFinite(ts) && ts > 0
+          ? new Date(ts).toLocaleDateString("ms-MY", { day: "numeric", month: "short", year: "numeric" })
+          : "";
+
+        top.append(name, date);
+
+        const safeRating = Math.max(0, Math.min(5, Math.round(Number(item.rating) || 0)));
+        const rating = document.createElement("div");
+        rating.className = "review-stars";
+        rating.textContent = "★".repeat(safeRating) + "☆".repeat(5 - safeRating);
+
+        const comment = document.createElement("div");
+        comment.className = "review-text";
+        comment.textContent = String(item.comment || "").slice(0, 500);
+
+        article.append(top, rating, comment);
+        reviewsEl.append(article);
+      });
+    }
+
+    // Listener realtime Firebase
     onValue(query(feedbackRef, limitToLast(50)), snapshot => {
       const entries = [];
-      snapshot.forEach(child => entries.push({ id: child.key, ...child.val() }));
-      entries.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-      currentEntries = entries;
-      hasLoadedReviews = true;
-      renderReviews();
+      snapshot.forEach(child => {
+        const val = child.val();
+        if (val && typeof val === "object") {
+          entries.push({ id: child.key, ...val });
+        }
+      });
+      entries.sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0));
+      renderReviews(entries);
     }, error => {
       console.error(error);
-      reviewsEl.innerHTML = '<div class="empty">Tidak dapat membaca database. Semak Firebase Realtime Database Rules.</div>';
+      reviewsEl.innerHTML = '<div class="empty">Tidak dapat membaca database realtime. Semak Firebase Realtime Database Rules.</div>';
     });
   </script>
 </body>
