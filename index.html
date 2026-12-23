@@ -238,6 +238,7 @@
     input[type="password"],
     input[type="url"],
     input[type="file"],
+    select,
     textarea {
       width: 100%;
       background: var(--bg);
@@ -249,7 +250,15 @@
       font-family: inherit;
     }
 
+    select {
+      width: auto;
+      padding: 6px 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
     input:focus,
+    select:focus,
     textarea:focus {
       outline: none;
       border-color: var(--gold);
@@ -301,7 +310,7 @@
       border-radius: 10px;
       overflow: hidden;
       background: var(--bg);
-      padding: 6px;
+      padding: 8px;
       width: fit-content;
     }
 
@@ -364,7 +373,14 @@
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
+    }
+
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .filter-group {
@@ -394,6 +410,12 @@
       background: var(--purple-soft);
       border-color: #c084fc;
       color: #e9d5ff;
+    }
+
+    .small-note {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 12px;
     }
 
     .feedback-list {
@@ -507,6 +529,36 @@
       text-align: center;
     }
 
+    .admin-reply-box {
+      margin: 10px 0 4px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--teal-soft);
+      border: 1px solid rgba(20, 184, 166, 0.35);
+      font-size: 0.8rem;
+      color: #ccfbf1;
+    }
+
+    .admin-reply-box strong {
+      display: block;
+      font-size: 0.72rem;
+      color: #5eead4;
+      margin-bottom: 2px;
+    }
+
+    .admin-reply-editor {
+      margin-top: 8px;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .admin-reply-editor input {
+      flex: 1 1 200px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+    }
+
     .fb-foot {
       display: flex;
       justify-content: space-between;
@@ -515,6 +567,7 @@
       font-size: 0.72rem;
       color: var(--muted);
       padding-top: 8px;
+      margin-top: 8px;
       border-top: 1px solid var(--border);
       font-variant-numeric: tabular-nums;
     }
@@ -742,6 +795,9 @@
             <input type="file" id="inpPhoto" accept="image/png,image/jpeg,image/webp" onchange="onPhotoSelected(this)" required />
             <div id="previewBox" class="img-preview-box">
               <img id="previewImg" alt="Pratonton gambar feedback" onclick="openLightbox(this.src)" />
+              <div style="margin-top:6px;text-align:center;">
+                <button type="button" class="btn btn-del" onclick="clearSelectedPhoto()">Buang Gambar</button>
+              </div>
             </div>
           </div>
 
@@ -760,8 +816,16 @@
             <button type="button" class="f-btn" data-f="1" onclick="setStarFilter(1)">1 ★</button>
             <button type="button" class="f-btn repeat-filter" id="btnRepeatFilter" onclick="toggleRepeatFilter()">Repeat &gt;1x (0)</button>
           </div>
-          <button type="button" class="btn btn-sec" onclick="syncOnce()">Sync Realtime</button>
+          <div class="toolbar-right">
+            <select id="sortSelect" aria-label="Susun feedback" onchange="changeSortOrder(this.value)">
+              <option value="newest">Susun: Terbaru</option>
+              <option value="high">Rating: Tertinggi</option>
+              <option value="low">Rating: Terendah</option>
+            </select>
+            <button type="button" class="btn btn-sec" onclick="syncOnce()">Sync Realtime</button>
+          </div>
         </div>
+        <div class="small-note">Nota: Lencana Repeat Customer dikira mengikut ID sesi/peranti pelanggan (&gt;1 penghantaran).</div>
 
         <div id="listContainer" class="feedback-list">
           <div class="empty-msg">Memuatkan data realtime...</div>
@@ -851,10 +915,10 @@
       5: "5 Bintang — Terbaik! Sangat berpuas hati dengan servis SyahStore Nokos."
     };
 
-    var K_CACHE = "ss_nokos_v4_cache";
-    var K_URL = "ss_nokos_v4_url";
-    var K_CID = "ss_nokos_v4_cid";
-    var K_CD = "ss_nokos_v4_cd";
+    var K_CACHE = "ss_nokos_v5_cache";
+    var K_URL = "ss_nokos_v5_url";
+    var K_CID = "ss_nokos_v5_cid";
+    var K_CD = "ss_nokos_v5_cd";
 
     var mapStore = {};
     var listStore = [];
@@ -863,6 +927,7 @@
     var pendingPayload = null;
     var starFilterVal = 0;
     var repeatOnly = false;
+    var sortMode = "newest";
     var submitting = false;
     var adminActive = false;
     var tapCounter = 0;
@@ -1045,6 +1110,19 @@
       renderBoard();
     }
 
+    function changeSortOrder(mode) {
+      sortMode = mode || "newest";
+      rebuildStore();
+      renderBoard();
+    }
+
+    function clearSelectedPhoto() {
+      chosenPhotoData = "";
+      byId("inpPhoto").value = "";
+      byId("previewBox").classList.remove("has-img");
+      byId("previewImg").removeAttribute("src");
+    }
+
     function compressImageFile(file, callback) {
       var reader = new FileReader();
       reader.onload = function (ev) {
@@ -1087,28 +1165,23 @@
     }
 
     function onPhotoSelected(input) {
-      chosenPhotoData = "";
-      byId("previewBox").classList.remove("has-img");
-      byId("previewImg").removeAttribute("src");
+      clearSelectedPhoto();
 
       var file = input.files && input.files[0];
       if (!file) return;
 
       if (!/^image\/(png|jpeg|jpg|webp)$/i.test(file.type)) {
-        input.value = "";
         showPopup("Format Tidak Sah", "Sila pilih gambar format JPG, PNG atau WEBP sahaja.", "warn");
         return;
       }
 
       if (file.size > MAX_UPLOAD_BYTES) {
-        input.value = "";
         showPopup("Fail Terlalu Besar", "Saiz gambar maksimum ialah 5 MB.", "warn");
         return;
       }
 
       compressImageFile(file, function (compressedUrl) {
         if (!compressedUrl) {
-          input.value = "";
           showPopup("Gambar Gagal Diproses", "Gambar terlalu besar selepas dimampatkan. Sila pilih gambar lain.", "warn");
           return;
         }
@@ -1131,6 +1204,7 @@
       var cid = /^SS-\d{4,10}$/.test(String(raw.customerId || ""))
         ? String(raw.customerId)
         : ("SS-" + (String(id || ts).replace(/\D/g, "").slice(-7) || "1001"));
+      var reply = cleanSingleLine(raw.reply || "", 240);
 
       return {
         id: id ? String(id) : "",
@@ -1139,6 +1213,7 @@
         rating: rt,
         comment: cmt,
         image: photo,
+        reply: reply,
         createdAt: ts
       };
     }
@@ -1153,7 +1228,11 @@
           arr.push(norm);
         }
       }
-      arr.sort(function (a, b) { return b.createdAt - a.createdAt; });
+      arr.sort(function (a, b) {
+        if (sortMode === "high") return b.rating - a.rating || b.createdAt - a.createdAt;
+        if (sortMode === "low") return a.rating - b.rating || b.createdAt - a.createdAt;
+        return b.createdAt - a.createdAt;
+      });
       listStore = arr;
       try { localStorage.setItem(K_CACHE, JSON.stringify(listStore)); } catch (e) {}
     }
@@ -1220,9 +1299,20 @@
         var isRepeatBadge = repeatTimes > REPEAT_THRESHOLD;
         var stars = "★".repeat(entry.rating) + "☆".repeat(5 - entry.rating);
         var isHighlight = lastAddedId && entry.id === lastAddedId;
-        var delBtn = adminActive
-          ? '<button type="button" class="btn btn-del" onclick="deleteEntry(\'' + esc(entry.id) + '\')">Padam</button>'
+
+        var replyBlock = entry.reply
+          ? '<div class="admin-reply-box"><strong>Balasan SyahStore</strong>' + esc(entry.reply) + '</div>'
           : "";
+
+        var adminControlsHtml = "";
+        if (adminActive) {
+          adminControlsHtml =
+            '<div class="admin-reply-editor">' +
+              '<input type="text" id="replyInput_' + esc(entry.id) + '" maxlength="240" value="' + esc(entry.reply) + '" placeholder="Balasan pemilik..." />' +
+              '<button type="button" class="btn btn-sec" onclick="saveReply(\'' + esc(entry.id) + '\')">Simpan Balas</button>' +
+              '<button type="button" class="btn btn-del" onclick="deleteEntry(\'' + esc(entry.id) + '\')">Padam</button>' +
+            '</div>';
+        }
 
         html +=
           '<article class="fb-card' + (isHighlight ? " highlight" : "") + '">' +
@@ -1242,9 +1332,11 @@
               '<img src="' + esc(entry.image) + '" alt="Bukti feedback pelanggan" loading="lazy" onclick="openLightbox(this.src)" />' +
               '<div class="fb-photo-hint">Klik buka</div>' +
             '</div>' +
+            replyBlock +
+            adminControlsHtml +
             '<div class="fb-foot">' +
               '<span>' + esc(fmtMYT(new Date(entry.createdAt))) + '</span>' +
-              delBtn +
+              '<span>' + repeatTimes + 'x</span>' +
             '</div>' +
           '</article>';
       }
@@ -1390,6 +1482,7 @@
         rating: chosenRating,
         comment: cmt,
         image: photo,
+        reply: "",
         createdAt: Date.now()
       };
 
@@ -1428,9 +1521,7 @@
           renderBoard();
 
           byId("reviewForm").reset();
-          chosenPhotoData = "";
-          byId("previewBox").classList.remove("has-img");
-          byId("previewImg").removeAttribute("src");
+          clearSelectedPhoto();
           selectStar(5);
 
           try { localStorage.setItem(K_CD, String(Date.now() + COOLDOWN_MS)); } catch (e) {}
@@ -1442,6 +1533,38 @@
         .finally(function () {
           submitting = false;
           byId("btnSubmit").disabled = false;
+        });
+    }
+
+    function saveReply(id) {
+      if (!adminActive || !id || !mapStore[id]) return;
+      var inp = byId("replyInput_" + id);
+      var text = inp ? cleanSingleLine(inp.value, 240) : "";
+      var updated = {
+        customerId: mapStore[id].customerId,
+        name: mapStore[id].name,
+        rating: mapStore[id].rating,
+        comment: mapStore[id].comment,
+        image: mapStore[id].image,
+        reply: text,
+        createdAt: mapStore[id].createdAt
+      };
+
+      fetch(endpoint(encodeURIComponent(id)), {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(updated)
+      })
+        .then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          updated.id = id;
+          mapStore[id] = updated;
+          rebuildStore();
+          renderBoard();
+          byId("adminMsg").textContent = "Balasan disimpan.";
+        })
+        .catch(function (err) {
+          byId("adminMsg").textContent = "Gagal simpan balasan (" + (err.message || "ralat") + ").";
         });
     }
 
@@ -1518,7 +1641,7 @@
 
     function exportCsv() {
       if (!adminActive) return;
-      var rows = ["ID,Nama Tersensor,Rating,Ulasan Bintang,Komen,Ada Gambar,Masa MYT"];
+      var rows = ["ID,Nama Tersensor,Rating,Ulasan Bintang,Komen,Balasan Admin,Ada Gambar,Masa MYT"];
       listStore.forEach(function (r) {
         var cols = [
           r.customerId,
@@ -1526,6 +1649,7 @@
           r.rating,
           getStarPhrase(r.rating),
           r.comment.replace(/"/g, '""'),
+          (r.reply || "").replace(/"/g, '""'),
           r.image ? "Ya" : "Tidak",
           fmtMYT(new Date(r.createdAt))
         ].map(function (c) { return '"' + String(c).replace(/\r?\n/g, " ") + '"'; });
@@ -1570,6 +1694,7 @@
                     rating: n.rating,
                     comment: n.comment,
                     image: n.image,
+                    reply: n.reply,
                     createdAt: n.createdAt
                   })
                 });
