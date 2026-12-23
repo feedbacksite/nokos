@@ -34,7 +34,6 @@
       min-height: 100vh;
     }
 
-    /* TOP BAR */
     .topbar {
       border-bottom: 1px solid var(--line);
       background: rgba(20, 25, 35, 0.92);
@@ -120,7 +119,6 @@
       background: var(--red);
     }
 
-    /* MAIN LAYOUT */
     .page {
       max-width: 1040px;
       margin: 0 auto;
@@ -224,7 +222,6 @@
     input[type="text"],
     input[type="password"],
     input[type="url"],
-    select,
     textarea {
       width: 100%;
       background: var(--bg);
@@ -237,7 +234,6 @@
     }
 
     input:focus,
-    select:focus,
     textarea:focus {
       outline: none;
       border-color: var(--amber);
@@ -321,7 +317,6 @@
     .msg-banner.ok { color: #5eead4; }
     .msg-banner.err { color: #fda4af; }
 
-    /* FEED STREAM */
     .feed-toolbar {
       display: flex;
       justify-content: space-between;
@@ -402,16 +397,6 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .entry-service {
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: #cbd5e1;
-      background: var(--surface-alt);
-      border: 1px solid var(--line);
-      padding: 2px 8px;
-      border-radius: 6px;
-    }
-
     .entry-stars {
       color: var(--amber);
       font-size: 0.9rem;
@@ -449,7 +434,6 @@
       font-size: 0.86rem;
     }
 
-    /* HIDDEN ADMIN DRAWER */
     .admin-panel {
       display: none;
       margin-top: 24px;
@@ -513,15 +497,6 @@
           <div class="field">
             <label for="fName">Nama Pelanggan</label>
             <input type="text" id="fName" maxlength="32" placeholder="Contoh: Faris" />
-          </div>
-
-          <div class="field">
-            <label for="fService">Kategori Servis</label>
-            <select id="fService">
-              <option value="Nokos WhatsApp Fresh">Nokos WhatsApp Fresh</option>
-              <option value="Nokos WhatsApp Temp">Nokos WhatsApp Temp</option>
-              <option value="Nokos Borong / Pakej">Nokos Borong / Pakej</option>
-            </select>
           </div>
 
           <div class="field">
@@ -750,7 +725,6 @@
         id: id ? String(id) : "",
         customerId: cid,
         name: nm,
-        service: cleanLine(obj.service || "Nokos WhatsApp Fresh", 40) || "Nokos WhatsApp Fresh",
         rating: rt,
         comment: cmt,
         createdAt: ts
@@ -829,7 +803,6 @@
               '<div class="entry-user">' +
                 '<span class="entry-name">' + escapeText(maskName(item.name)) + '</span>' +
                 '<span class="entry-id">' + escapeText(item.customerId) + '</span>' +
-                '<span class="entry-service">' + escapeText(item.service) + '</span>' +
               '</div>' +
               '<span class="entry-stars">' + stars + '</span>' +
             '</div>' +
@@ -955,7 +928,6 @@
       }
 
       var nm = cleanLine(byId("fName").value, 32);
-      var srv = cleanLine(byId("fService").value, 40) || "Nokos WhatsApp Fresh";
       var cmt = cleanBody(byId("fComment").value, 500);
 
       if (nm.length < 2) {
@@ -970,7 +942,6 @@
       var item = {
         customerId: getVisitorId(),
         name: nm,
-        service: srv,
         rating: currentRating,
         comment: cmt,
         createdAt: Date.now()
@@ -1021,8 +992,9 @@
           renderFeed();
           setBanner("adminBanner", "Rekod dipadam.", "ok");
         })
-        .catch(function () {
-          setBanner("adminBanner", "Gagal memadam rekod.", "err");
+        .catch(function (err) {
+          var detail = (err && err.message) ? " (" + err.message + ")" : "";
+          setBanner("adminBanner", "Gagal memadam rekod" + detail + ". Semak Firebase Realtime Database Rules.", "err");
         });
     }
 
@@ -1082,12 +1054,11 @@
 
     function exportCsvFile() {
       if (!isAdminOpen) return;
-      var rows = ["ID,Nama Tersensor,Servis,Rating,Komen,Masa MYT"];
+      var rows = ["ID,Nama Tersensor,Rating,Komen,Masa MYT"];
       recordsList.forEach(function (r) {
         var cols = [
           r.customerId,
           maskName(r.name),
-          r.service,
           r.rating,
           r.comment.replace(/"/g, '""'),
           formatClockMYT(new Date(r.createdAt))
@@ -1130,7 +1101,6 @@
                   body: JSON.stringify({
                     customerId: n.customerId,
                     name: n.name,
-                    service: n.service,
                     rating: n.rating,
                     comment: n.comment,
                     createdAt: n.createdAt
