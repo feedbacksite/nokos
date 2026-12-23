@@ -989,7 +989,7 @@
               <button type="button" class="btn btn-sec" onclick="syncOnce()">Sync Realtime</button>
             </div>
           </div>
-          <div class="small-note">Nota: Lencana Repeat Customer dikira mengikut ID sesi/peranti pelanggan (&gt;1 penghantaran).</div>
+          <div class="small-note">Nota: Lencana Repeat Customer dipaparkan pada feedback terkini pelanggan yang menghantar &gt;1 kali.</div>
         </div>
 
         <div id="listContainer" class="feedback-list">
@@ -1084,8 +1084,8 @@
     var ADMIN_PIN = "132343";
     var REPEAT_THRESHOLD = 1;
     var MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
-    var MAX_IMAGE_BASE64_CHARS = 900000;
-    var COOLDOWN_MS = 20000;
+    var MAX_IMAGE_BASE64_CHARS = 750000;
+    var COOLDOWN_MS = 0;
 
     var STAR_MESSAGES = {
       1: "1 Bintang — Kurang memuaskan, banyak perkara perlu diperbaiki.",
@@ -1309,7 +1309,7 @@
       reader.onload = function (ev) {
         var img = new Image();
         img.onload = function () {
-          var maxSide = 960;
+          var maxSide = 720;
           var w = img.naturalWidth || img.width || 1;
           var h = img.naturalHeight || img.height || 1;
           if (w > maxSide || h > maxSide) {
@@ -1327,7 +1327,7 @@
           var ctx = canvas.getContext("2d");
           ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
 
-          var qualities = [0.82, 0.68, 0.52, 0.38];
+          var qualities = [0.72, 0.54, 0.38];
           var resultUrl = "";
           for (var i = 0; i < qualities.length; i++) {
             var candidate = canvas.toDataURL("image/jpeg", qualities[i]);
@@ -1441,36 +1441,50 @@
       } catch (e) {}
     }
 
-    function buildRepeatMap(list) {
+    function buildCustomerStats(list) {
       var counts = {};
+      var latestIdByCid = {};
       for (var i = 0; i < list.length; i++) {
-        var cid = list[i].customerId;
-        if (cid) counts[cid] = (counts[cid] || 0) + 1;
+        var item = list[i];
+        var cid = item.customerId;
+        if (!cid) continue;
+        counts[cid] = (counts[cid] || 0) + 1;
+        var prevLatest = latestIdByCid[cid];
+        if (!prevLatest) {
+          latestIdByCid[cid] = item;
+        } else if (item.createdAt > prevLatest.createdAt || (item.createdAt === prevLatest.createdAt && item.id > prevLatest.id)) {
+          latestIdByCid[cid] = item;
+        }
       }
-      return counts;
+      var badgeEntryIds = {};
+      Object.keys(counts).forEach(function (cid) {
+        if (counts[cid] > REPEAT_THRESHOLD && latestIdByCid[cid]) {
+          badgeEntryIds[latestIdByCid[cid].id] = true;
+        }
+      });
+      return { counts: counts, badgeEntryIds: badgeEntryIds };
     }
 
     function renderBoard() {
       var total = listStore.length;
       var sum = 0;
-      var countsById = buildRepeatMap(listStore);
-      var repeatEntriesCount = 0;
+      var stats = buildCustomerStats(listStore);
+      var countsById = stats.counts;
+      var badgeEntryIds = stats.badgeEntryIds;
+      var repeatCustomersCount = Object.keys(badgeEntryIds).length;
 
       for (var i = 0; i < total; i++) {
         sum += listStore[i].rating;
-        if ((countsById[listStore[i].customerId] || 0) > REPEAT_THRESHOLD) {
-          repeatEntriesCount += 1;
-        }
       }
 
       byId("sAvg").textContent = total ? (sum / total).toFixed(1) + " / 5" : "0.0 / 5";
       byId("sTotal").textContent = String(total);
-      byId("sRepeat").textContent = String(repeatEntriesCount);
-      byId("btnRepeatFilter").textContent = "Repeat >1x (" + repeatEntriesCount + ")";
+      byId("sRepeat").textContent = String(repeatCustomersCount);
+      byId("btnRepeatFilter").textContent = "Repeat >1x (" + repeatCustomersCount + ")";
 
       var filtered = listStore.filter(function (item) {
         var okStar = starFilterVal ? item.rating === starFilterVal : true;
-        var okRepeat = repeatOnly ? ((countsById[item.customerId] || 0) > REPEAT_THRESHOLD) : true;
+        var okRepeat = repeatOnly ? Boolean(badgeEntryIds[item.id]) : true;
         return okStar && okRepeat;
       });
 
@@ -1484,7 +1498,7 @@
       for (var j = 0; j < filtered.length; j++) {
         var entry = filtered[j];
         var repeatTimes = countsById[entry.customerId] || 1;
-        var isRepeatBadge = repeatTimes > REPEAT_THRESHOLD;
+        var showRepeatOnThisCard = Boolean(badgeEntryIds[entry.id]);
         var stars = "★".repeat(entry.rating) + "☆".repeat(5 - entry.rating);
         var isHighlight = lastAddedId && entry.id === lastAddedId;
 
@@ -1508,7 +1522,7 @@
               '<div class="fb-author">' +
                 '<span class="fb-name">' + esc(maskName(entry.name)) + '</span>' +
                 '<span class="fb-id">' + esc(entry.customerId) + '</span>' +
-                (isRepeatBadge ? '<span class="repeat-badge">Repeat Customer (' + repeatTimes + 'x)</span>' : '') +
+                (showRepeatOnThisCard ? '<span class="repeat-badge">Repeat Customer (' + repeatTimes + 'x)</span>' : '') +
               '</div>' +
               '<div class="fb-rating-box">' +
                 '<span class="fb-stars">' + stars + '</span>' +
@@ -1638,11 +1652,13 @@
       if (ev) ev.preventDefault();
       if (submitting) return;
 
-      var cdUntil = 0;
-      try { cdUntil = Number(localStorage.getItem(K_CD) || 0); } catch (e) {}
-      if (cdUntil > Date.now()) {
-        showPopup("Sila Tunggu", "Anda baru sahaja menghantar feedback. Sila tunggu beberapa saat sebelum menghantar lagi.", "warn");
-        return;
+      if (COOLDOWN_MS > 0) {
+        var cdUntil = 0;
+        try { cdUntil = Number(localStorage.getItem(K_CD) || 0); } catch (e) {}
+        if (cdUntil > Date.now()) {
+          showPopup("Sila Tunggu", "Anda baru sahaja menghantar feedback. Sila tunggu beberapa saat sebelum menghantar lagi.", "warn");
+          return;
+        }
       }
 
       var nm = cleanSingleLine(byId("inpName").value, 32);
@@ -1713,7 +1729,9 @@
           clearSelectedPhoto();
           selectStar(5);
 
-          try { localStorage.setItem(K_CD, String(Date.now() + COOLDOWN_MS)); } catch (e) {}
+          if (COOLDOWN_MS > 0) {
+            try { localStorage.setItem(K_CD, String(Date.now() + COOLDOWN_MS)); } catch (e) {}
+          }
           showPopup("Berjaya Dihantar", "Feedback dan gambar anda telah berjaya direkodkan secara realtime.", "ok");
         })
         .catch(function (err) {
