@@ -792,7 +792,7 @@
 
           <div class="field">
             <label for="inpPhoto">Gambar Feedback (Wajib) *</label>
-            <input type="file" id="inpPhoto" accept="image/png,image/jpeg,image/webp" onchange="onPhotoSelected(this)" required />
+            <input type="file" id="inpPhoto" accept="image/*" onchange="onPhotoSelected(this)" required />
             <div id="previewBox" class="img-preview-box">
               <img id="previewImg" alt="Pratonton gambar feedback" onclick="openLightbox(this.src)" />
               <div style="margin-top:6px;text-align:center;">
@@ -903,8 +903,8 @@
     var DB_PATH = "feedback";
     var ADMIN_PIN = "132343";
     var REPEAT_THRESHOLD = 1;
-    var MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
-    var MAX_IMAGE_BASE64_CHARS = 580000;
+    var MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
+    var MAX_IMAGE_BASE64_CHARS = 900000;
     var COOLDOWN_MS = 20000;
 
     var STAR_MESSAGES = {
@@ -915,10 +915,10 @@
       5: "5 Bintang — Terbaik! Sangat berpuas hati dengan servis SyahStore Nokos."
     };
 
-    var K_CACHE = "ss_nokos_v5_cache";
-    var K_URL = "ss_nokos_v5_url";
-    var K_CID = "ss_nokos_v5_cid";
-    var K_CD = "ss_nokos_v5_cd";
+    var K_CACHE = "ss_nokos_v6_cache";
+    var K_URL = "ss_nokos_v6_url";
+    var K_CID = "ss_nokos_v6_cid";
+    var K_CD = "ss_nokos_v6_cd";
 
     var mapStore = {};
     var listStore = [];
@@ -1025,9 +1025,10 @@
 
     function sanitizePhotoDataUrl(raw) {
       var s = String(raw || "").trim();
-      if (!/^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$/i.test(s)) return "";
-      if (s.length > MAX_IMAGE_BASE64_CHARS) return "";
-      return s;
+      if (!/^data:image\/[a-z0-9.+-]+;base64,[A-Za-z0-9+/=\s]+$/i.test(s)) return "";
+      var compact = s.replace(/\s+/g, "");
+      if (compact.length > MAX_IMAGE_BASE64_CHARS) return "";
+      return compact;
     }
 
     function maskName(nameStr) {
@@ -1128,9 +1129,9 @@
       reader.onload = function (ev) {
         var img = new Image();
         img.onload = function () {
-          var maxSide = 1080;
-          var w = img.width;
-          var h = img.height;
+          var maxSide = 960;
+          var w = img.naturalWidth || img.width || 1;
+          var h = img.naturalHeight || img.height || 1;
           if (w > maxSide || h > maxSide) {
             if (w >= h) {
               h = Math.round((h * maxSide) / w);
@@ -1146,11 +1147,11 @@
           var ctx = canvas.getContext("2d");
           ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
 
-          var qualities = [0.84, 0.72, 0.58, 0.45];
+          var qualities = [0.82, 0.68, 0.52, 0.38];
           var resultUrl = "";
           for (var i = 0; i < qualities.length; i++) {
             var candidate = canvas.toDataURL("image/jpeg", qualities[i]);
-            if (candidate.length <= MAX_IMAGE_BASE64_CHARS) {
+            if (candidate && candidate.length <= MAX_IMAGE_BASE64_CHARS) {
               resultUrl = candidate;
               break;
             }
@@ -1165,24 +1166,31 @@
     }
 
     function onPhotoSelected(input) {
-      clearSelectedPhoto();
+      chosenPhotoData = "";
+      byId("previewBox").classList.remove("has-img");
+      byId("previewImg").removeAttribute("src");
 
-      var file = input.files && input.files[0];
+      var file = input && input.files && input.files[0];
       if (!file) return;
 
-      if (!/^image\/(png|jpeg|jpg|webp)$/i.test(file.type)) {
-        showPopup("Format Tidak Sah", "Sila pilih gambar format JPG, PNG atau WEBP sahaja.", "warn");
+      var isImageMime = /^image\//i.test(file.type || "");
+      var isImageExt = /\.(jpe?g|png|webp|gif|heic|heif)$/i.test(file.name || "");
+      if (!isImageMime && !isImageExt) {
+        input.value = "";
+        showPopup("Format Tidak Sah", "Sila pilih fail gambar yang sah (JPG, PNG, WEBP).", "warn");
         return;
       }
 
       if (file.size > MAX_UPLOAD_BYTES) {
-        showPopup("Fail Terlalu Besar", "Saiz gambar maksimum ialah 5 MB.", "warn");
+        input.value = "";
+        showPopup("Fail Terlalu Besar", "Saiz gambar maksimum ialah 10 MB.", "warn");
         return;
       }
 
       compressImageFile(file, function (compressedUrl) {
         if (!compressedUrl) {
-          showPopup("Gambar Gagal Diproses", "Gambar terlalu besar selepas dimampatkan. Sila pilih gambar lain.", "warn");
+          input.value = "";
+          showPopup("Gambar Gagal Diproses", "Gambar tidak dapat diproses atau terlalu besar. Sila cuba gambar lain.", "warn");
           return;
         }
         chosenPhotoData = compressedUrl;
