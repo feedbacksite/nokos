@@ -720,7 +720,7 @@
 
     .popup-card {
       width: 100%;
-      max-width: 420px;
+      max-width: 440px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -735,7 +735,9 @@
     .popup-card.confirm { border-color: rgba(245, 158, 11, 0.5); }
 
     .popup-heading {
-      margin: 0 0 8px;
+      margin: 0 0 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
       font-size: 1.04rem;
       font-weight: 800;
     }
@@ -752,14 +754,53 @@
       word-break: break-word;
     }
 
+    .confirm-layout {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 16px;
+      background: #0d111a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
     .confirm-thumb {
-      width: 96px;
-      height: 126px;
+      width: 92px;
+      height: 120px;
       object-fit: cover;
       display: block;
-      margin: 0 auto 16px;
-      border-radius: 9px;
+      flex-shrink: 0;
+      border-radius: 8px;
       border: 1px solid var(--border);
+    }
+
+    .confirm-details {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .confirm-row {
+      font-size: 0.82rem;
+      color: #e2e8f0;
+      word-break: break-word;
+    }
+
+    .confirm-row strong {
+      display: block;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .confirm-comment {
+      white-space: pre-wrap;
+      color: #f8fafc;
     }
 
     .popup-actions {
@@ -1000,8 +1041,23 @@
   <div id="confirmModal" class="popup-backdrop" role="dialog" aria-modal="true" onclick="closeConfirmModal()">
     <div class="popup-card confirm" onclick="event.stopPropagation()">
       <h3 class="popup-heading">Kepastian Sebelum Dihantar</h3>
-      <p id="confirmSummaryText" class="popup-body"></p>
-      <img id="confirmThumbImg" class="confirm-thumb" alt="Gambar untuk disahkan" />
+      <div class="confirm-layout">
+        <img id="confirmThumbImg" class="confirm-thumb" alt="Gambar untuk disahkan" />
+        <div class="confirm-details">
+          <div class="confirm-row">
+            <strong>Nama</strong>
+            <span id="confirmNameVal"></span>
+          </div>
+          <div class="confirm-row">
+            <strong>Penilaian</strong>
+            <span id="confirmRatingVal"></span>
+          </div>
+          <div class="confirm-row">
+            <strong>Komen</strong>
+            <div id="confirmCommentVal" class="confirm-comment"></div>
+          </div>
+        </div>
+      </div>
       <div class="popup-actions">
         <button type="button" class="btn btn-sec" onclick="closeConfirmModal()">Semak Semula</button>
         <button type="button" class="btn btn-primary" style="width:auto;padding:10px 18px;" onclick="confirmAndSendFeedback()">Pasti &amp; Hantar</button>
@@ -1460,11 +1516,11 @@
               '</div>' +
             '</div>' +
             '<div class="fb-content-row">' +
-              '<p class="fb-comment">' + esc(entry.comment) + '</p>' +
               '<div class="fb-photo">' +
                 '<img src="' + esc(entry.image) + '" alt="Bukti feedback pelanggan" loading="lazy" onclick="openLightbox(this.src)" />' +
                 '<div class="fb-photo-hint">Klik buka</div>' +
               '</div>' +
+              '<p class="fb-comment">' + esc(entry.comment) + '</p>' +
             '</div>' +
             replyBlock +
             adminControlsHtml +
@@ -1620,10 +1676,9 @@
         createdAt: Date.now()
       };
 
-      byId("confirmSummaryText").textContent =
-        "Nama: " + maskName(pendingPayload.name) + "\n" +
-        "Penilaian: " + getStarPhrase(pendingPayload.rating) + "\n" +
-        "Komen: " + pendingPayload.comment;
+      byId("confirmNameVal").textContent = maskName(pendingPayload.name);
+      byId("confirmRatingVal").textContent = getStarPhrase(pendingPayload.rating);
+      byId("confirmCommentVal").textContent = pendingPayload.comment;
       byId("confirmThumbImg").src = pendingPayload.image;
       byId("confirmModal").classList.add("show");
     }
