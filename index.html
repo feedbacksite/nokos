@@ -1,304 +1,2651 @@
 <!DOCTYPE html>
 <html lang="ms">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0b0d12">
-  <title>SYAHSTORE NOKOS | Customer Feedback</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Feedback Customer SyahStore Nokos — Papan Feedback Rasmi</title>
   <style>
-    :root{--bg:#090b10;--panel:#121722;--panel2:#171e2b;--line:#283244;--gold:#e5c477;--muted:#9ba7b8;--green:#20c878;--white:#f4f6fa}
-    *{box-sizing:border-box}
-    body{margin:0;background:radial-gradient(ellipse at 50% -15%,#263044 0,transparent 48%),var(--bg);color:var(--white);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
-    .wrap{width:min(760px,100%);margin:auto;padding:28px 17px 50px}
-    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:34px}
-    .brand{font-weight:900;letter-spacing:2px;font-size:19px;user-select:none}.brand span{color:var(--gold)}
-    .tag{font-size:11px;letter-spacing:1.5px;color:#10140f;background:var(--gold);padding:7px 10px;border-radius:999px;font-weight:800}
-    .live-pill{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:#69dfa6;background:#11261e;border:1px solid #22543f;padding:5px 10px;border-radius:999px}
-    .live-dot{width:7px;height:7px;border-radius:50%;background:var(--green)}
-    .hero{text-align:center;margin-bottom:25px}
-    .eyebrow{color:var(--green);font-size:11px;font-weight:800;letter-spacing:2.5px}
-    h1{font-size:clamp(27px,7vw,42px);line-height:1.1;margin:12px 0;color:var(--white)}
-    h1 span{color:var(--gold)}
-    .sub{color:var(--muted);font-size:14px;line-height:1.7;max-width:470px;margin:0 auto}
-    .card{background:linear-gradient(160deg,#151c29,#10151e);border:1px solid var(--line);border-radius:20px;padding:22px;margin:18px 0;box-shadow:0 18px 55px #0005}
-    .card h2{font-size:17px;margin:0 0 5px}.hint{color:var(--muted);font-size:12px;margin:0 0 19px}
-    label{display:block;font-size:13px;font-weight:700;margin:15px 0 8px}
-    input,textarea{width:100%;background:#0b1018;border:1px solid #303b4e;color:var(--white);border-radius:11px;padding:13px 14px;font:inherit;font-size:14px;outline:none}
-    input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #e5c47718}
-    textarea{min-height:112px;resize:vertical}
-    .stars{display:flex;gap:7px;margin:5px 0 2px}
-    .star{border:0;background:#202938;color:#667184;border-radius:10px;width:45px;height:43px;font-size:25px;cursor:pointer}
-    .star.active{color:var(--gold);background:#3a3120}
-    .rating-label{font-size:12px;color:var(--muted);margin-top:6px}
-    button.submit{width:100%;margin-top:19px;border:0;border-radius:12px;padding:14px;background:linear-gradient(100deg,#e5c477,#f3dda5);color:#17130a;font-weight:900;font-size:14px;cursor:pointer}
-    button:disabled{opacity:.55;cursor:not-allowed}
-    .status{min-height:20px;margin:12px 0 0;font-size:13px;color:var(--muted);text-align:center}
-    .status.ok{color:#69dfa6}.status.err{color:#ff9292}
-    .section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-    .meta-right{display:flex;align-items:center;gap:10px}
-    .count{font-size:12px;color:var(--muted)}
-    .summary{display:flex;align-items:center;gap:12px;background:#0c121b;border:1px solid var(--line);padding:13px;border-radius:13px;margin:15px 0}
-    .avg{font-size:28px;font-weight:900;color:var(--gold)}.avg small{font-size:12px;color:var(--muted);font-weight:500}
-    .review{padding:15px 0;border-top:1px solid var(--line)}
-    .review:first-child{border-top:0}.review-top{display:flex;justify-content:space-between;gap:10px}
-    .review-name{font-size:14px;font-weight:800}.review-date{font-size:11px;color:var(--muted)}
-    .review-stars{color:var(--gold);letter-spacing:2px;font-size:13px;margin:6px 0}
-    .review-text{font-size:13px;color:#c3ccda;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
-    .empty{text-align:center;color:var(--muted);font-size:13px;padding:24px 5px}
-    footer{text-align:center;color:#697487;font-size:11px;line-height:1.7;margin-top:27px}
-    @media(min-width:600px){.card{padding:27px}.wrap{padding-top:36px}}
+    :root {
+      --bg: #0f131f;
+      --bg-elev: #151b2b;
+      --surface: #1a2134;
+      --surface-2: #222b42;
+      --input-bg: #111624;
+      --border: rgba(214, 224, 245, 0.11);
+      --border-strong: rgba(214, 224, 245, 0.20);
+      --border-accent: rgba(244, 206, 116, 0.36);
+      --text: #f5f7fc;
+      --muted: #98a4be;
+      --accent-1: #f4ce74;
+      --accent-1-soft: rgba(244, 206, 116, 0.13);
+      --accent-2: #a78bfa;
+      --accent-3: #60a5fa;
+      --mint: #4ade80;
+      --rose: #fb7185;
+      --glow-1: rgba(167, 139, 250, 0.14);
+      --glow-2: rgba(244, 206, 116, 0.10);
+      --pattern-dot: rgba(214, 224, 245, 0.065);
+      --pattern-card: rgba(244, 206, 116, 0.045);
+      --radius: 22px;
+      --radius-sm: 14px;
+    }
+
+    body[data-theme="amethyst"] {
+      --bg: #14101f;
+      --bg-elev: #1b1629;
+      --surface: #221c33;
+      --surface-2: #2c2442;
+      --input-bg: #151121;
+      --border: rgba(226, 214, 250, 0.12);
+      --border-strong: rgba(226, 214, 250, 0.22);
+      --border-accent: rgba(232, 180, 254, 0.38);
+      --text: #f8f5fc;
+      --muted: #aba0c4;
+      --accent-1: #e8b4fe;
+      --accent-1-soft: rgba(232, 180, 254, 0.14);
+      --accent-2: #5eead4;
+      --accent-3: #f9a8d4;
+      --glow-1: rgba(232, 180, 254, 0.15);
+      --glow-2: rgba(94, 234, 212, 0.09);
+      --pattern-dot: rgba(232, 180, 254, 0.065);
+      --pattern-card: rgba(232, 180, 254, 0.05);
+    }
+
+    body[data-theme="emerald"] {
+      --bg: #0d1718;
+      --bg-elev: #132022;
+      --surface: #18282b;
+      --surface-2: #203438;
+      --input-bg: #0f1a1c;
+      --border: rgba(190, 228, 222, 0.12);
+      --border-strong: rgba(190, 228, 222, 0.22);
+      --border-accent: rgba(110, 231, 183, 0.36);
+      --text: #f2faf8;
+      --muted: #93b0ad;
+      --accent-1: #6ee7b7;
+      --accent-1-soft: rgba(110, 231, 183, 0.13);
+      --accent-2: #7dd3fc;
+      --accent-3: #fde047;
+      --glow-1: rgba(110, 231, 183, 0.14);
+      --glow-2: rgba(125, 211, 252, 0.09);
+      --pattern-dot: rgba(110, 231, 183, 0.065);
+      --pattern-card: rgba(110, 231, 183, 0.045);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: rgba(244, 206, 116, 0.16);
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    input,
+    textarea,
+    select {
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      -ms-user-select: text;
+      user-select: text;
+      -webkit-touch-callout: default;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 85% 36% at 50% -6%, var(--glow-1), transparent 70%),
+        radial-gradient(ellipse 65% 30% at 88% 12%, var(--glow-2), transparent 65%),
+        radial-gradient(var(--pattern-dot) 1.15px, transparent 1.15px);
+      background-size: 100% 100%, 100% 100%, 22px 22px;
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 104px;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .top-accent-line {
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-1), var(--accent-2), var(--accent-3), var(--mint));
+    }
+
+    .container {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 22px 16px;
+    }
+
+    .hero-card {
+      position: relative;
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          var(--pattern-card) 0px,
+          var(--pattern-card) 1px,
+          transparent 1px,
+          transparent 12px
+        ),
+        linear-gradient(155deg, var(--surface-2) 0%, var(--surface) 100%);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 18px 40px rgba(4, 7, 15, 0.38);
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--accent-1-soft) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-mark {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--accent-1) 0%, var(--accent-2) 100%);
+      color: #111521;
+      font-weight: 900;
+      font-size: 1.4rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.28);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .brand-mark:active {
+      transform: scale(0.94);
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-1);
+      margin-bottom: 2px;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .hero-title .store-highlight {
+      color: var(--accent-1);
+    }
+
+    .hero-sub {
+      margin: 4px 0 0 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .clock-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(11, 15, 25, 0.65);
+      border: 1px solid var(--border-strong);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--rose);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .status-dot.online {
+      background: var(--mint);
+      box-shadow: 0 0 9px rgba(74, 222, 128, 0.75);
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: rgba(74, 222, 128, 0.14);
+      border: 1px solid rgba(74, 222, 128, 0.32);
+      color: var(--mint);
+    }
+
+    .live-badge.offline {
+      background: rgba(251, 113, 133, 0.14);
+      border-color: rgba(251, 113, 133, 0.32);
+      color: var(--rose);
+    }
+
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .trust-badges-left {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .trust-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .my-flag-icon {
+      width: 18px;
+      height: 12px;
+      border-radius: 2px;
+      display: inline-block;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
+    }
+
+    .trust-badge.gold {
+      background: var(--accent-1-soft);
+      border-color: var(--border-accent);
+      color: var(--accent-1);
+    }
+
+    .trust-badge.emerald {
+      background: rgba(74, 222, 128, 0.11);
+      border-color: rgba(74, 222, 128, 0.28);
+      color: var(--mint);
+    }
+
+    .theme-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: rgba(11, 15, 25, 0.55);
+      border: 1px solid var(--border);
+      padding: 3px;
+      border-radius: 999px;
+    }
+
+    .theme-chip {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .theme-chip.active {
+      background: var(--accent-1-soft);
+      color: var(--accent-1);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 640px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .stat-card {
+      background:
+        radial-gradient(var(--pattern-dot) 1px, transparent 1px),
+        var(--surface);
+      background-size: 14px 14px, 100% 100%;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 12px;
+      text-align: left;
+      box-shadow: 0 10px 24px rgba(4, 7, 15, 0.24);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .stat-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      gap: 4px;
+    }
+
+    .stat-label {
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .stat-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.74rem;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.05);
+      flex-shrink: 0;
+    }
+
+    .stat-card:nth-child(1) .stat-icon { color: var(--accent-1); background: var(--accent-1-soft); }
+    .stat-card:nth-child(2) .stat-icon { color: var(--accent-2); background: rgba(167, 139, 250, 0.14); }
+    .stat-card:nth-child(3) .stat-icon { color: var(--mint); background: rgba(74, 222, 128, 0.13); }
+    .stat-card:nth-child(4) .stat-icon { color: var(--accent-3); background: rgba(96, 165, 250, 0.14); }
+
+    .stat-value {
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+
+    .stat-card:nth-child(1) .stat-value { color: var(--accent-1); }
+    .stat-card:nth-child(2) .stat-value { color: var(--text); }
+    .stat-card:nth-child(3) .stat-value { color: var(--mint); }
+    .stat-card:nth-child(4) .stat-value { color: var(--accent-3); }
+
+    .stat-sub {
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .panel-card {
+      background:
+        repeating-linear-gradient(
+          90deg,
+          var(--pattern-card) 0px,
+          var(--pattern-card) 1px,
+          transparent 1px,
+          transparent 24px
+        ),
+        var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 24px;
+      box-shadow: 0 14px 32px rgba(4, 7, 15, 0.28);
+    }
+
+    .panel-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 4px;
+      height: 18px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--accent-1), var(--accent-2));
+      display: inline-block;
+    }
+
+    .device-id-chip {
+      font-size: 0.71rem;
+      font-weight: 800;
+      color: var(--accent-2);
+      background: rgba(167, 139, 250, 0.12);
+      border: 1px solid rgba(167, 139, 250, 0.26);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 520px) {
+      .form-grid-2 {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+    }
+
+    .field-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.81rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .field-hint {
+      margin: 6px 0 0 0;
+      font-size: 0.73rem;
+      color: var(--muted);
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="password"],
+    input[type="url"],
+    textarea,
+    select {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      padding: 11px 14px;
+      font-size: 0.93rem;
+      font-family: inherit;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--accent-1);
+      box-shadow: 0 0 0 3px var(--accent-1-soft);
+    }
+
+    textarea {
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    .rating-box-wrapper {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+    }
+
+    .rating-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .star-btn {
+      flex: 1;
+      max-width: 54px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: #5e6a85;
+      font-size: 1.38rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+
+    .star-btn.active {
+      color: var(--accent-1);
+      border-color: var(--border-accent);
+      background: var(--accent-1-soft);
+    }
+
+    .star-btn:active {
+      transform: scale(0.93);
+    }
+
+    .rating-guide-bar {
+      margin-top: 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.73rem;
+      color: var(--muted);
+    }
+
+    .rating-current-pill {
+      font-weight: 800;
+      color: var(--accent-1);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rating-note {
+      margin-top: 8px;
+      padding: 8px 12px;
+      border-radius: 11px;
+      background: var(--accent-1-soft);
+      border: 1px solid var(--border-accent);
+      font-size: 0.81rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .btn {
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      font-size: 0.91rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.1s ease, opacity 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn:hover {
+      filter: brightness(1.04);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, var(--accent-1) 0%, var(--accent-2) 100%);
+      color: #111521;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      font-size: 0.79rem;
+      padding: 8px 13px;
+    }
+
+    .btn-danger {
+      background: rgba(251, 113, 133, 0.14);
+      color: var(--rose);
+      border: 1px solid rgba(251, 113, 133, 0.34);
+      font-size: 0.75rem;
+      padding: 6px 11px;
+    }
+
+    .bottom-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translate(-50%, 16px);
+      width: calc(100% - 32px);
+      max-width: 460px;
+      padding: 13px 16px;
+      border-radius: 15px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      line-height: 1.4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 1000;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.52);
+      backdrop-filter: blur(8px);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .bottom-toast.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, 0);
+    }
+
+    .bottom-toast.error {
+      background: rgba(34, 18, 28, 0.96);
+      border: 1px solid rgba(251, 113, 133, 0.52);
+      color: var(--rose);
+    }
+
+    .bottom-toast.success {
+      background: rgba(16, 35, 28, 0.96);
+      border: 1px solid rgba(74, 222, 128, 0.52);
+      color: var(--mint);
+    }
+
+    .toast-close-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: inherit;
+      border-radius: 9px;
+      padding: 4px 9px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .confirm-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 10, 18, 0.78);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 998;
+    }
+
+    .confirm-modal-backdrop.open {
+      display: flex;
+    }
+
+    .confirm-modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: linear-gradient(165deg, var(--surface-2) 0%, var(--surface) 100%);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.5);
+    }
+
+    .confirm-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-1-soft);
+      border: 1px solid var(--border-accent);
+      color: var(--accent-1);
+      margin-bottom: 10px;
+    }
+
+    .confirm-title {
+      margin: 0 0 6px 0;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .confirm-desc {
+      margin: 0 0 14px 0;
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .confirm-summary-box {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 0.83rem;
+    }
+
+    .confirm-summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .confirm-summary-row:last-child {
+      border-bottom: none;
+    }
+
+    .confirm-summary-key {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .confirm-summary-val {
+      color: var(--text);
+      font-weight: 800;
+      text-align: right;
+      word-break: break-word;
+    }
+
+    .confirm-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .confirm-actions .btn-secondary {
+      flex: 1;
+      padding: 11px 14px;
+      font-size: 0.86rem;
+    }
+
+    .confirm-actions .btn-primary {
+      flex: 1.35;
+      padding: 11px 14px;
+      font-size: 0.86rem;
+    }
+
+    .feed-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .feed-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sort-select {
+      width: auto;
+      min-width: 162px;
+      padding: 8px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border-radius: 12px;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+
+    .filter-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-pill.active {
+      background: var(--accent-1-soft);
+      border-color: var(--border-accent);
+      color: var(--accent-1);
+    }
+
+    .filter-pill.repeat-pill.active {
+      background: rgba(167, 139, 250, 0.16);
+      border-color: rgba(167, 139, 250, 0.42);
+      color: var(--accent-2);
+    }
+
+    .feedback-card {
+      background:
+        repeating-linear-gradient(
+          45deg,
+          var(--pattern-card) 0px,
+          var(--pattern-card) 1px,
+          transparent 1px,
+          transparent 16px
+        ),
+        var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent-1);
+      border-radius: 20px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 28px rgba(4, 7, 15, 0.24);
+      transition: border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .feedback-card.just-added {
+      border-color: rgba(74, 222, 128, 0.65);
+      border-left-color: var(--mint);
+      box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.16), 0 14px 30px rgba(0, 0, 0, 0.32);
+    }
+
+    .feedback-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .customer-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(167, 139, 250, 0.22), rgba(244, 206, 116, 0.18));
+      border: 1px solid rgba(167, 139, 250, 0.34);
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      text-transform: uppercase;
+    }
+
+    .customer-name {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text);
+      letter-spacing: 0.02em;
+    }
+
+    .primary-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 5px;
+    }
+
+    .meta-badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 11px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .service-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(96, 165, 250, 0.13);
+      border: 1px solid rgba(96, 165, 250, 0.30);
+      color: var(--accent-3);
+    }
+
+    .auto-id-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(167, 139, 250, 0.13);
+      border: 1px solid rgba(167, 139, 250, 0.30);
+      color: var(--accent-2);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .purchase-count-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .repeat-customer-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(167, 139, 250, 0.15);
+      border: 1px solid rgba(167, 139, 250, 0.38);
+      color: var(--accent-2);
+    }
+
+    .verified-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(74, 222, 128, 0.12);
+      border: 1px solid rgba(74, 222, 128, 0.30);
+      color: var(--mint);
+    }
+
+    .rating-box {
+      text-align: right;
+    }
+
+    .stars-display {
+      color: var(--accent-1);
+      font-size: 1.06rem;
+      letter-spacing: 1.5px;
+      white-space: nowrap;
+    }
+
+    .rating-caption {
+      display: block;
+      margin-top: 2px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .feedback-comment {
+      margin: 14px 0 8px 0;
+      font-size: 0.94rem;
+      color: var(--text);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .feedback-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .skeleton-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .skeleton-line {
+      height: 12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(214, 224, 245, 0.06) 25%, rgba(214, 224, 245, 0.14) 50%, rgba(214, 224, 245, 0.06) 75%);
+      background-size: 200% 100%;
+      animation: shimmerPulse 1.4s infinite;
+      margin-bottom: 10px;
+    }
+
+    .skeleton-line.short { width: 42%; }
+    .skeleton-line.med { width: 74%; }
+    .skeleton-line.full { width: 100%; }
+
+    @keyframes shimmerPulse {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 38px 16px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: 20px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .admin-section {
+      display: none;
+      margin-top: 24px;
+    }
+
+    .admin-section.visible-to-owner {
+      display: block;
+    }
+
+    .admin-drawer {
+      display: none;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .admin-drawer.open {
+      display: block;
+    }
+
+    .admin-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.76rem;
+      line-height: 1.7;
+      margin-top: 28px;
+    }
   </style>
 </head>
-<body>
-  <main class="wrap">
-    <header>
-      <div class="brand">SYAH<span>STORE</span></div>
-      <div class="tag">NOKOS WHATSAPP</div>
+<body data-theme="midnight">
+  <div class="top-accent-line"></div>
+
+  <div class="container">
+    <header class="hero-card">
+      <div class="hero-top">
+        <div class="brand-group">
+          <div class="brand-mark" onclick="handleSecretTap()" title="SyahStore Nokos">&#9733;</div>
+          <div>
+            <span class="hero-kicker">Official Storefront Board</span>
+            <h1 class="hero-title">Feedback Customer <span class="store-highlight">SyahStore Nokos</span></h1>
+            <p class="hero-sub">Rekod feedback sebenar pelanggan servis Nokos WhatsApp SyahStore.</p>
+          </div>
+        </div>
+        <div class="clock-pill">
+          <span id="cloudDot" class="status-dot"></span>
+          <span id="mytClock">Memuatkan waktu MYT...</span>
+          <span id="liveBadge" class="live-badge offline">Live</span>
+        </div>
+      </div>
+
+      <div class="trust-strip">
+        <div class="trust-badges-left">
+          <span class="trust-badge">
+            <svg class="my-flag-icon" viewBox="0 0 28 14" aria-label="Bendera Malaysia">
+              <rect width="28" height="14" fill="#ffffff" />
+              <rect y="0" width="28" height="1.08" fill="#cc0001" />
+              <rect y="2.15" width="28" height="1.08" fill="#cc0001" />
+              <rect y="4.31" width="28" height="1.08" fill="#cc0001" />
+              <rect y="6.46" width="28" height="1.08" fill="#cc0001" />
+              <rect y="8.62" width="28" height="1.08" fill="#cc0001" />
+              <rect y="10.77" width="28" height="1.08" fill="#cc0001" />
+              <rect y="12.92" width="28" height="1.08" fill="#cc0001" />
+              <rect width="14" height="7.54" fill="#010066" />
+              <circle cx="5.6" cy="3.77" r="2.45" fill="#ffcc00" />
+              <circle cx="6.45" cy="3.77" r="2.0" fill="#010066" />
+              <polygon points="8.4,3.77 7.45,4.05 7.95,4.88 7.12,4.38 6.84,5.33 6.56,4.38 5.73,4.88 6.23,4.05 5.28,3.77 6.23,3.49 5.73,2.66 6.56,3.16 6.84,2.21 7.12,3.16 7.95,2.66 7.45,3.49" fill="#ffcc00" />
+            </svg>
+            Malaysia
+          </span>
+          <span class="trust-badge gold">&#10003; Nokos WhatsApp</span>
+          <span class="trust-badge emerald">&#9889; Pantas &amp; Realtime</span>
+        </div>
+
+        <div class="theme-switcher" role="group" aria-label="Tukar Tema">
+          <button type="button" class="theme-chip active" data-theme-val="midnight" onclick="setTheme('midnight')">Midnight</button>
+          <button type="button" class="theme-chip" data-theme-val="amethyst" onclick="setTheme('amethyst')">Amethyst</button>
+          <button type="button" class="theme-chip" data-theme-val="emerald" onclick="setTheme('emerald')">Emerald</button>
+        </div>
+      </div>
     </header>
 
-    <section class="hero">
-      <div class="eyebrow">CUSTOMER EXPERIENCE</div>
-      <h1>SUARA ANDA,<br><span>KEUTAMAAN KAMI.</span></h1>
-      <p class="sub">Kongsikan pengalaman anda berurusan dengan SYAHSTORE. Setiap maklum balas membantu kami menambah baik perkhidmatan.</p>
+    <section class="stats-grid" aria-label="Ringkasan Feedback">
+      <div class="stat-card">
+        <div class="stat-top-row">
+          <span class="stat-label">Purata Rating</span>
+          <span class="stat-icon">&#9733;</span>
+        </div>
+        <div class="stat-value" id="statAvg">0.0</div>
+        <div class="stat-sub">Skala 5.0 Bintang</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-top-row">
+          <span class="stat-label">Jumlah Feedback</span>
+          <span class="stat-icon">&#9998;</span>
+        </div>
+        <div class="stat-value" id="statTotal">0</div>
+        <div class="stat-sub">Rekod Keseluruhan</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-top-row">
+          <span class="stat-label">Bulan Ini</span>
+          <span class="stat-icon">&#128197;</span>
+        </div>
+        <div class="stat-value" id="statMonth">0</div>
+        <div class="stat-sub" id="statMonthLabel">-</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-top-row">
+          <span class="stat-label">5 Bintang</span>
+          <span class="stat-icon">&#10003;</span>
+        </div>
+        <div class="stat-value" id="statFiveStar">0</div>
+        <div class="stat-sub">Ulasan Terbaik</div>
+      </div>
     </section>
 
-    <section class="card">
-      <h2>Hantar feedback</h2>
-      <p class="hint">Sila berikan penilaian yang jujur berdasarkan pengalaman anda.</p>
-      <form id="feedbackForm" novalidate>
-        <label for="customerName">Nama pelanggan</label>
-        <input id="customerName" maxlength="40" placeholder="Contoh: Ali" required autocomplete="name">
+    <section class="panel-card">
+      <div class="panel-header-row">
+        <h2 class="section-title">Tulis Feedback Anda</h2>
+        <span class="device-id-chip" id="headerDeviceIdChip">ID: SS-...</span>
+      </div>
 
-        <label>Penilaian anda</label>
-        <div class="stars" id="starPicker" role="group" aria-label="Pilih rating">
-          <button class="star" type="button" data-rating="1" aria-label="1 bintang">★</button>
-          <button class="star" type="button" data-rating="2" aria-label="2 bintang">★</button>
-          <button class="star" type="button" data-rating="3" aria-label="3 bintang">★</button>
-          <button class="star" type="button" data-rating="4" aria-label="4 bintang">★</button>
-          <button class="star" type="button" data-rating="5" aria-label="5 bintang">★</button>
+      <form id="reviewForm" onsubmit="submitReviewForm(event); return false;" novalidate>
+        <div class="form-grid-2">
+          <div class="field-group">
+            <label for="customerNameInput">Nama Pelanggan *</label>
+            <input type="text" id="customerNameInput" placeholder="Contoh: Ali" maxlength="32" oninput="refreshDeviceIdChip()" />
+          </div>
+
+          <div class="field-group">
+            <label for="serviceTypeSelect">Jenis Servis / Kategori *</label>
+            <select id="serviceTypeSelect">
+              <option value="Nokos WhatsApp Fresh">Nokos WhatsApp Fresh</option>
+              <option value="Nokos WhatsApp Rent / Temp">Nokos WhatsApp Rent / Temp</option>
+              <option value="Nokos Bulanan / Borong">Nokos Bulanan / Borong</option>
+              <option value="Servis Lain">Servis Lain</option>
+            </select>
+          </div>
         </div>
-        <div class="rating-label" id="ratingText">Belum dipilih</div>
 
-        <label for="comment">Komen / pengalaman</label>
-        <textarea id="comment" maxlength="500" placeholder="Ceritakan pengalaman anda..." required></textarea>
+        <div class="field-group">
+          <label>Penilaian Servis *</label>
+          <div class="rating-box-wrapper">
+            <div class="rating-row" id="starPicker">
+              <button type="button" class="star-btn active" onclick="setRating(1)" aria-label="1 Bintang">&#9733;</button>
+              <button type="button" class="star-btn active" onclick="setRating(2)" aria-label="2 Bintang">&#9733;</button>
+              <button type="button" class="star-btn active" onclick="setRating(3)" aria-label="3 Bintang">&#9733;</button>
+              <button type="button" class="star-btn active" onclick="setRating(4)" aria-label="4 Bintang">&#9733;</button>
+              <button type="button" class="star-btn active" onclick="setRating(5)" aria-label="5 Bintang">&#9733;</button>
+            </div>
+            <div class="rating-guide-bar">
+              <span>Tekan bintang 1 hingga 5 untuk ubah penilaian anda.</span>
+              <span class="rating-current-pill" id="ratingCurrentLabel">Dipilih: 5 / 5 &#9733;</span>
+            </div>
+            <div class="rating-note" id="starQuoteBanner">5 Bintang — Terbaik / Sangat berpuas hati!</div>
+          </div>
+        </div>
 
-        <button class="submit" id="submitBtn" type="submit">HANTAR FEEDBACK</button>
-        <p class="status" id="formStatus" aria-live="polite"></p>
+        <div class="field-group">
+          <label for="commentInput">Komen / Pengalaman *</label>
+          <textarea id="commentInput" placeholder="Ceritakan pengalaman anda berurusan dengan SyahStore Nokos..." maxlength="500"></textarea>
+          <p class="field-hint">Jangan kongsi OTP, kata laluan atau maklumat peribadi sensitif.</p>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="submitBtn">Hantar Feedback Sekarang</button>
       </form>
     </section>
 
-    <section class="card">
-      <div class="section-head">
-        <div>
-          <h2>Feedback pelanggan</h2>
-          <p class="hint" style="margin:5px 0 0">Kemaskini langsung secara realtime</p>
-        </div>
-        <div class="meta-right">
-          <span class="live-pill"><span class="live-dot"></span>LIVE</span>
-          <span class="count" id="reviewCount">0 feedback</span>
-        </div>
-      </div>
-
-      <div class="summary">
-        <div class="avg" id="averageRating">—<small>/ 5</small></div>
-        <div>
-          <div style="color:var(--gold);letter-spacing:2px" id="averageStars">☆☆☆☆☆</div>
-          <div class="count">Purata rating pelanggan</div>
+    <section id="feedSection">
+      <div class="feed-header">
+        <h2 class="section-title">Feedback Pelanggan</h2>
+        <div class="feed-controls">
+          <select id="sortSelect" class="sort-select" aria-label="Susun Feedback" onchange="setSort(this.value)">
+            <option value="latest">Susun: Terbaru</option>
+            <option value="highest_rating">Susun: Rating Tertinggi</option>
+          </select>
+          <button type="button" class="btn btn-secondary" onclick="fetchCloudReviews()">Muat Semula</button>
         </div>
       </div>
 
-      <div id="reviews"><div class="empty">Menyambung ke database realtime...</div></div>
+      <div class="filter-pills" id="filterBar">
+        <button type="button" class="filter-pill active" data-filter="0" onclick="setFilter(0)">Semua</button>
+        <button type="button" class="filter-pill" data-filter="5" onclick="setFilter(5)">5 &#9733;</button>
+        <button type="button" class="filter-pill" data-filter="4" onclick="setFilter(4)">4 &#9733;</button>
+        <button type="button" class="filter-pill" data-filter="3" onclick="setFilter(3)">3 &#9733;</button>
+        <button type="button" class="filter-pill" data-filter="2" onclick="setFilter(2)">2 &#9733;</button>
+        <button type="button" class="filter-pill" data-filter="1" onclick="setFilter(1)">1 &#9733;</button>
+        <button type="button" class="filter-pill repeat-pill" id="repeatFilterBtn" onclick="toggleRepeatOnlyFilter()">Repeat Customer (0)</button>
+      </div>
+
+      <div id="reviewsList"></div>
+    </section>
+
+    <section class="panel-card admin-section" id="adminBox">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <div>
+          <strong style="font-size:0.92rem;">Mod Pemilik SyahStore Nokos</strong>
+          <div id="adminSubtitle" style="font-size:0.76rem;color:var(--muted);">Terkunci &bull; Khas untuk pentadbir kedai</div>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="btn btn-secondary" id="toggleAdminBtn" onclick="toggleAdminPanel()">Buka Admin</button>
+          <button type="button" class="btn btn-danger" id="lockAdminBtn" onclick="lockAdmin()" style="display:none;">Tutup &amp; Kunci Admin</button>
+        </div>
+      </div>
+
+      <div id="pinBox" style="display:none;margin-top:12px;">
+        <div style="display:flex;gap:8px;">
+          <input type="password" id="pinInput" placeholder="Masukkan PIN Pemilik" inputmode="numeric" />
+          <button type="button" class="btn btn-primary" onclick="unlockAdmin()" style="width:auto;">Sahkan</button>
+          <button type="button" class="btn btn-secondary" onclick="cancelPinBox()">Batal</button>
+        </div>
+      </div>
+
+      <div id="adminBody" class="admin-drawer">
+        <div class="field-group">
+          <label for="dbUrlInput">URL Firebase Realtime Database</label>
+          <input type="url" id="dbUrlInput" />
+        </div>
+        <div class="admin-actions">
+          <button type="button" class="btn btn-secondary" onclick="saveDbAndSync()">Simpan URL &amp; Tarik Data</button>
+          <button type="button" class="btn btn-secondary" onclick="exportSummaryCsv()">Eksport Ringkasan (.csv)</button>
+          <button type="button" class="btn btn-secondary" onclick="exportBackupJson()">Muat Turun Sandaran (.json)</button>
+          <button type="button" class="btn btn-secondary" onclick="triggerImportJson()">Upload / Pulih Sandaran (.json)</button>
+          <button type="button" class="btn btn-secondary" onclick="restoreLocalToCloud()">Muat Naik Semula Cache ke Awan</button>
+          <input type="file" id="importJsonFile" accept=".json,application/json" style="display:none;" onchange="handleImportJson(this)" />
+        </div>
+        <div id="adminStatus" style="margin-top:10px;font-size:0.8rem;color:var(--accent-1);"></div>
+      </div>
     </section>
 
     <footer>
-      SYAHSTORE NOKOS · Terima kasih atas kepercayaan anda.<br>
+      SYAHSTORE NOKOS · Kemaskini langsung secara realtime.<br>
       Jangan kongsi OTP, kata laluan atau maklumat keselamatan dalam ruangan feedback.
     </footer>
-  </main>
+  </div>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
-    import { getDatabase, ref, push, onValue, query, limitToLast } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
+  <div id="bottomToast" class="bottom-toast" role="status" aria-live="polite">
+    <span id="bottomToastMsg"></span>
+    <button type="button" class="toast-close-btn" onclick="hideBottomToast()">Tutup</button>
+  </div>
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyAZNHrEO-ko50ooXTnJohI6yBOiTcRWJIA",
-      authDomain: "nokos-675be.firebaseapp.com",
-      databaseURL: "https://nokos-675be-default-rtdb.asia-southeast1.firebasedatabase.app",
-      projectId: "nokos-675be",
-      storageBucket: "nokos-675be.firebasestorage.app",
-      messagingSenderId: "677435353595",
-      appId: "1:677435353595:web:8e23047a98bc25f127835e",
-      measurementId: "G-2W7Y3BLN3Z"
+  <div class="confirm-modal-backdrop" id="confirmSubmitModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="confirm-modal-card" onclick="event.stopPropagation()">
+      <div class="confirm-badge">&#9888; Pengesahan Terakhir</div>
+      <h3 class="confirm-title" id="confirmModalTitle">Anda pasti nak hantar feedback ini?</h3>
+      <p class="confirm-desc">Pastikan maklumat dan ulasan anda sudah betul sebelum direkodkan secara realtime.</p>
+      <div class="confirm-summary-box">
+        <div class="confirm-summary-row">
+          <span class="confirm-summary-key">Nama</span>
+          <span class="confirm-summary-val" id="confirmNameVal">-</span>
+        </div>
+        <div class="confirm-summary-row">
+          <span class="confirm-summary-key">Servis</span>
+          <span class="confirm-summary-val" id="confirmServiceVal">-</span>
+        </div>
+        <div class="confirm-summary-row">
+          <span class="confirm-summary-key">Penilaian</span>
+          <span class="confirm-summary-val" id="confirmRatingVal">-</span>
+        </div>
+        <div class="confirm-summary-row">
+          <span class="confirm-summary-key">Ulasan</span>
+          <span class="confirm-summary-val" id="confirmCommentVal">-</span>
+        </div>
+      </div>
+      <div class="confirm-actions">
+        <button type="button" class="btn btn-secondary" onclick="closeSubmitConfirmModal()">Semak Semula</button>
+        <button type="button" class="btn btn-primary" onclick="executeConfirmedReviewSubmit()">Ya, Hantar Sekarang</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var DEFAULT_DB_URL = "https://nokos-675be-default-rtdb.asia-southeast1.firebasedatabase.app";
+    var DB_ROOT_PATH = "feedback";
+    var OWNER_PIN = "132343";
+    var STORAGE_KEY = "syahstore_nokos_cache_v1";
+    var OWNER_DEVICE_KEY = "syahstore_nokos_owner_flag_v1";
+    var DB_URL_KEY = "syahstore_nokos_db_url_v1";
+    var CUSTOMER_ID_KEY = "syahstore_nokos_customer_id_v1";
+    var COOLDOWN_KEY = "syahstore_nokos_cooldown_until_v1";
+    var THEME_KEY = "syahstore_nokos_theme_v1";
+    var COOLDOWN_SECONDS = 30;
+    var REPEAT_CUSTOMER_MIN_COUNT = 2;
+    var MAX_NAME_LENGTH = 32;
+    var MAX_COMMENT_LENGTH = 500;
+
+    var STAR_QUOTES = {
+      1: "Kurang memuaskan / Perlu penambahbaikan",
+      2: "Sederhana / Biasa-biasa sahaja",
+      3: "Baik / Memuaskan",
+      4: "Sangat baik / Servis pantas",
+      5: "Terbaik / Sangat berpuas hati!"
     };
 
-    const app = initializeApp(firebaseConfig);
-    const db = getDatabase(app);
-    const feedbackRef = ref(db, "feedback");
+    var reviewsMap = {};
+    var reviews = [];
+    var hasLoadedOnce = false;
+    var selectedRating = 5;
+    var activeFilter = 0;
+    var repeatOnlyFilter = false;
+    var activeSort = "latest";
+    var isSubmittingReview = false;
+    var pendingReviewPayload = null;
+    var adminUnlocked = false;
+    var secretTapCount = 0;
+    var secretTapTimer = null;
+    var realtimeEventSource = null;
+    var reconnectTimer = null;
+    var fallbackPollTimer = null;
+    var highlightedReviewId = "";
+    var highlightClearTimer = null;
+    var toastTimer = null;
 
-    // Tetapan keselamatan di bahagian klien
-    const COOLDOWN_MS = 30000; // Jeda 30 saat antara setiap penghantaran
-    const COOLDOWN_KEY = "syahstore_last_feedback_at";
-    let selectedRating = 0;
-    let latestCommentFingerprint = "";
-
-    const stars = [...document.querySelectorAll(".star")];
-    const ratingText = document.getElementById("ratingText");
-    const statusEl = document.getElementById("formStatus");
-    const submitBtn = document.getElementById("submitBtn");
-    const reviewsEl = document.getElementById("reviews");
-
-    function setRating(value) {
-      selectedRating = value;
-      stars.forEach((star, index) => {
-        star.classList.toggle("active", index < value);
-        star.setAttribute("aria-pressed", String(index < value));
-      });
-      ratingText.textContent = value ? `${value} / 5 bintang dipilih` : "Belum dipilih";
+    function byId(id) {
+      return document.getElementById(id);
     }
-    stars.forEach(star => star.addEventListener("click", () => setRating(Number(star.dataset.rating))));
 
-    // Bersihkan ruang kosong berlebihan & aksara kawalan
+    function markOwnerDevice() {
+      try { localStorage.setItem(OWNER_DEVICE_KEY, "1"); } catch (e) {}
+    }
+
+    function setTheme(themeName) {
+      var allowed = { midnight: true, amethyst: true, emerald: true };
+      var chosen = allowed[themeName] ? themeName : "midnight";
+      document.body.setAttribute("data-theme", chosen);
+      try { localStorage.setItem(THEME_KEY, chosen); } catch (e) {}
+      var chips = document.querySelectorAll(".theme-chip");
+      for (var i = 0; i < chips.length; i++) {
+        if (chips[i].getAttribute("data-theme-val") === chosen) {
+          chips[i].classList.add("active");
+        } else {
+          chips[i].classList.remove("active");
+        }
+      }
+    }
+
+    function loadSavedTheme() {
+      var saved = "midnight";
+      try { saved = localStorage.getItem(THEME_KEY) || "midnight"; } catch (e) {}
+      setTheme(saved);
+    }
+
+    function sanitizeDatabaseBaseUrl(rawUrl) {
+      var trimmed = String(rawUrl || "").trim();
+      try {
+        var parsed = new URL(trimmed);
+        if (parsed.protocol !== "https:") return "";
+        if (!/\.firebaseio\.com$|\.firebasedatabase\.app$/i.test(parsed.hostname)) {
+          return "";
+        }
+        return (parsed.origin + parsed.pathname).replace(/\/+$/, "");
+      } catch (e) {
+        return "";
+      }
+    }
+
+    function getDbUrl() {
+      var saved = "";
+      try { saved = (localStorage.getItem(DB_URL_KEY) || "").trim(); } catch (e) {}
+      var safeSaved = sanitizeDatabaseBaseUrl(saved);
+      if (safeSaved) return safeSaved;
+      return sanitizeDatabaseBaseUrl(DEFAULT_DB_URL) || DEFAULT_DB_URL.replace(/\/+$/, "");
+    }
+
+    function getFeedbackEndpoint(suffix) {
+      var base = getDbUrl() + "/" + DB_ROOT_PATH;
+      if (!suffix) return base + ".json";
+      return base + "/" + suffix + ".json";
+    }
+
+    function isInSilentCooldown() {
+      var until = 0;
+      try { until = Number(localStorage.getItem(COOLDOWN_KEY) || 0) || 0; } catch (e) {}
+      if (until > Date.now() + COOLDOWN_SECONDS * 1000) {
+        until = Date.now() + COOLDOWN_SECONDS * 1000;
+        try { localStorage.setItem(COOLDOWN_KEY, String(until)); } catch (e) {}
+      }
+      return until > Date.now();
+    }
+
+    function startSilentCooldown(seconds) {
+      var secs = Math.max(1, Math.min(COOLDOWN_SECONDS, Number(seconds) || COOLDOWN_SECONDS));
+      var until = Date.now() + secs * 1000;
+      try { localStorage.setItem(COOLDOWN_KEY, String(until)); } catch (e) {}
+    }
+
+    function setConnectionState(isOnline, labelText) {
+      var dot = byId("cloudDot");
+      var badge = byId("liveBadge");
+      if (dot) {
+        if (isOnline) dot.classList.add("online");
+        else dot.classList.remove("online");
+      }
+      if (badge) {
+        badge.textContent = labelText || (isOnline ? "Live" : "Offline");
+        if (isOnline) badge.classList.remove("offline");
+        else badge.classList.add("offline");
+      }
+    }
+
+    function revealAdminSection() {
+      markOwnerDevice();
+      byId("adminBox").classList.add("visible-to-owner");
+      byId("pinBox").style.display = "block";
+      byId("pinInput").focus();
+    }
+
+    function handleSecretTap() {
+      secretTapCount += 1;
+      clearTimeout(secretTapTimer);
+      if (secretTapCount >= 5) {
+        secretTapCount = 0;
+        revealAdminSection();
+        return;
+      }
+      secretTapTimer = setTimeout(function () {
+        secretTapCount = 0;
+      }, 1400);
+    }
+
+    document.addEventListener("keydown", function (e) {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && String(e.key).toLowerCase() === "a") {
+        e.preventDefault();
+        revealAdminSection();
+      }
+    });
+
+    function generateAutoCustomerId() {
+      var randPart = Math.floor(1000 + Math.random() * 9000);
+      var timePart = String(Date.now()).slice(-3);
+      return "SS-" + randPart + timePart;
+    }
+
+    function sanitizeCustomerIdValue(rawId) {
+      var clean = String(rawId || "").trim().toUpperCase().replace(/[^A-Z0-9-]/g, "");
+      if (/^SS-\d{4,10}$/.test(clean)) return clean;
+      return "";
+    }
+
+    function getOrCreateAutoCustomerId() {
+      var existing = "";
+      try { existing = sanitizeCustomerIdValue(localStorage.getItem(CUSTOMER_ID_KEY) || ""); } catch (e) {}
+      if (existing) return existing;
+      var created = generateAutoCustomerId();
+      try { localStorage.setItem(CUSTOMER_ID_KEY, created); } catch (e) {}
+      return created;
+    }
+
+    function refreshDeviceIdChip() {
+      var chip = byId("headerDeviceIdChip");
+      if (chip) {
+        chip.textContent = "ID: " + getOrCreateAutoCustomerId();
+      }
+    }
+
+    function getDisplayCustomerId(item) {
+      if (!item) return "";
+      var cid = sanitizeCustomerIdValue(item.customerId);
+      if (cid) return cid;
+      var seed = String(item.id || item.createdAt || item.name || "0");
+      var digits = seed.replace(/\D/g, "").slice(-7) || "0000001";
+      return "SS-" + digits.padStart(7, "0");
+    }
+
+    function getStarQuote(rating) {
+      var r = Number(rating) || 5;
+      return STAR_QUOTES[r] || STAR_QUOTES[5];
+    }
+
+    function censorCustomerName(nameStr) {
+      var clean = String(nameStr || "").trim().slice(0, MAX_NAME_LENGTH);
+      if (!clean) return "****";
+      if (clean.length === 1) return "****";
+      return clean.charAt(0) + "****";
+    }
+
     function cleanText(raw, maxLen) {
-      return raw
+      return String(raw || "")
         .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "")
         .replace(/\s+/g, " ")
         .trim()
         .slice(0, maxLen);
     }
 
-    function getRemainingCooldownSec() {
-      const last = Number(localStorage.getItem(COOLDOWN_KEY) || 0);
-      const diff = Date.now() - last;
-      return diff < COOLDOWN_MS ? Math.ceil((COOLDOWN_MS - diff) / 1000) : 0;
-    }
-
-    document.getElementById("feedbackForm").addEventListener("submit", async event => {
-      event.preventDefault();
-
-      const waitSec = getRemainingCooldownSec();
-      if (waitSec > 0) {
-        statusEl.textContent = `Sila tunggu ${waitSec} saat sebelum menghantar feedback seterusnya.`;
-        statusEl.className = "status err";
-        return;
-      }
-
-      const name = cleanText(document.getElementById("customerName").value, 40);
-      const comment = document.getElementById("comment").value
+    function cleanMultilineText(raw, maxLen) {
+      return String(raw || "")
         .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "")
         .trim()
-        .slice(0, 500);
-
-      if (!Number.isInteger(selectedRating) || selectedRating < 1 || selectedRating > 5) {
-        statusEl.textContent = "Sila pilih rating 1 hingga 5 bintang.";
-        statusEl.className = "status err";
-        return;
-      }
-      if (name.length < 2 || comment.length < 3) {
-        statusEl.textContent = "Sila isi nama (min. 2 huruf) dan komen (min. 3 huruf).";
-        statusEl.className = "status err";
-        return;
-      }
-
-      const fingerprint = `${name.toLowerCase()}|${selectedRating}|${comment.toLowerCase()}`;
-      if (fingerprint === latestCommentFingerprint) {
-        statusEl.textContent = "Feedback yang sama baru sahaja dihantar.";
-        statusEl.className = "status err";
-        return;
-      }
-
-      submitBtn.disabled = true;
-      submitBtn.textContent = "SEDANG MENGHANTAR...";
-      statusEl.textContent = "";
-
-      try {
-        await push(feedbackRef, {
-          name,
-          rating: selectedRating,
-          comment,
-          createdAt: Date.now()
-        });
-
-        localStorage.setItem(COOLDOWN_KEY, String(Date.now()));
-        latestCommentFingerprint = fingerprint;
-        document.getElementById("feedbackForm").reset();
-        setRating(0);
-        statusEl.textContent = "Feedback berjaya dihantar dan dipaparkan secara realtime.";
-        statusEl.className = "status ok";
-      } catch (error) {
-        console.error(error);
-        statusEl.textContent = "Tidak berjaya dihantar. Semak sambungan atau Firebase Rules.";
-        statusEl.className = "status err";
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "HANTAR FEEDBACK";
-      }
-    });
-
-    function renderReviews(entries) {
-      document.getElementById("reviewCount").textContent = `${entries.length} feedback`;
-
-      if (!entries.length) {
-        reviewsEl.innerHTML = '<div class="empty">Belum ada feedback. Jadilah pelanggan pertama yang berkongsi pengalaman!</div>';
-        document.getElementById("averageRating").innerHTML = '—<small>/ 5</small>';
-        document.getElementById("averageStars").textContent = "☆☆☆☆☆";
-        return;
-      }
-
-      const avg = entries.reduce((sum, item) => sum + Number(item.rating || 0), 0) / entries.length;
-      document.getElementById("averageRating").innerHTML = `${avg.toFixed(1)}<small>/ 5</small>`;
-      document.getElementById("averageStars").textContent =
-        "★★★★★".slice(0, Math.round(avg)) + "☆☆☆☆☆".slice(0, 5 - Math.round(avg));
-
-      reviewsEl.replaceChildren();
-      entries.forEach(item => {
-        const article = document.createElement("article");
-        article.className = "review";
-
-        const top = document.createElement("div");
-        top.className = "review-top";
-
-        const name = document.createElement("div");
-        name.className = "review-name";
-        name.textContent = String(item.name || "Pelanggan").slice(0, 40);
-
-        const date = document.createElement("div");
-        date.className = "review-date";
-        const ts = Number(item.createdAt);
-        date.textContent = Number.isFinite(ts) && ts > 0
-          ? new Date(ts).toLocaleDateString("ms-MY", { day: "numeric", month: "short", year: "numeric" })
-          : "";
-
-        top.append(name, date);
-
-        const safeRating = Math.max(0, Math.min(5, Math.round(Number(item.rating) || 0)));
-        const rating = document.createElement("div");
-        rating.className = "review-stars";
-        rating.textContent = "★".repeat(safeRating) + "☆".repeat(5 - safeRating);
-
-        const comment = document.createElement("div");
-        comment.className = "review-text";
-        comment.textContent = String(item.comment || "").slice(0, 500);
-
-        article.append(top, rating, comment);
-        reviewsEl.append(article);
-      });
+        .slice(0, maxLen);
     }
 
-    // Listener realtime Firebase
-    onValue(query(feedbackRef, limitToLast(50)), snapshot => {
-      const entries = [];
-      snapshot.forEach(child => {
-        const val = child.val();
-        if (val && typeof val === "object") {
-          entries.push({ id: child.key, ...val });
+    function getBuyerTrackingKey(item) {
+      if (!item) return "";
+      var cid = sanitizeCustomerIdValue(item.customerId);
+      if (cid) return "ID:" + cid;
+      if (item.id) return "REC:" + String(item.id);
+      return "";
+    }
+
+    function buildPurchaseCountMap(list) {
+      var counts = {};
+      for (var i = 0; i < list.length; i++) {
+        var key = getBuyerTrackingKey(list[i]);
+        if (key) {
+          counts[key] = (counts[key] || 0) + 1;
         }
+      }
+      return counts;
+    }
+
+    function getPurchaseCountForItem(item, countsMap) {
+      var key = getBuyerTrackingKey(item);
+      if (!key || !countsMap) return 1;
+      return Math.max(1, Number(countsMap[key]) || 1);
+    }
+
+    function isRepeatCustomer(item, countsMap) {
+      return getPurchaseCountForItem(item, countsMap) >= REPEAT_CUSTOMER_MIN_COUNT;
+    }
+
+    function getMYTMonthYearKey(dateObj) {
+      try {
+        var f = new Intl.DateTimeFormat("en-US", {
+          timeZone: "Asia/Kuala_Lumpur",
+          month: "short",
+          year: "numeric"
+        });
+        var parts = f.formatToParts(dateObj);
+        var map = {};
+        for (var i = 0; i < parts.length; i++) {
+          map[parts[i].type] = parts[i].value;
+        }
+        var monthMap = {
+          Jan: "Jan", Feb: "Feb", Mar: "Mac", Apr: "Apr",
+          May: "Mei", Jun: "Jun", Jul: "Jul", Aug: "Ogos",
+          Sep: "Sep", Oct: "Okt", Nov: "Nov", Dec: "Dis"
+        };
+        var mLabel = monthMap[map.month] || map.month;
+        return {
+          key: map.year + "-" + map.month,
+          label: mLabel + " " + map.year
+        };
+      } catch (e) {
+        var mNames = ["Jan", "Feb", "Mac", "Apr", "Mei", "Jun", "Jul", "Ogos", "Sep", "Okt", "Nov", "Dis"];
+        var mIdx = dateObj.getMonth();
+        var yr = dateObj.getFullYear();
+        return {
+          key: yr + "-" + mIdx,
+          label: (mNames[mIdx] || "") + " " + yr
+        };
+      }
+    }
+
+    function getHariFromDateMYT(dateObj) {
+      try {
+        var f = new Intl.DateTimeFormat("en-US", {
+          timeZone: "Asia/Kuala_Lumpur",
+          weekday: "short"
+        });
+        var wd = f.format(dateObj);
+        var dayMap = {
+          Sun: "Ahad", Mon: "Isnin", Tue: "Selasa", Wed: "Rabu",
+          Thu: "Khamis", Fri: "Jumaat", Sat: "Sabtu"
+        };
+        return dayMap[wd] || wd;
+      } catch (e) {
+        var days = ["Ahad", "Isnin", "Selasa", "Rabu", "Khamis", "Jumaat", "Sabtu"];
+        return days[dateObj.getDay()] || "Hari";
+      }
+    }
+
+    function ensureDayInTimestamp(tsStr, createdAtVal) {
+      var daysList = ["Ahad", "Isnin", "Selasa", "Rabu", "Khamis", "Jumaat", "Sabtu"];
+      var raw = String(tsStr || "").trim().slice(0, 64);
+      for (var i = 0; i < daysList.length; i++) {
+        if (raw.indexOf(daysList[i] + ",") === 0) {
+          return raw;
+        }
+      }
+      var targetDate = createdAtVal ? new Date(Number(createdAtVal)) : new Date();
+      if (isNaN(targetDate.getTime())) {
+        targetDate = new Date();
+      }
+      var dayName = getHariFromDateMYT(targetDate);
+      if (raw) {
+        return dayName + ", " + raw;
+      }
+      return formatMYT(targetDate);
+    }
+
+    function formatMYT(dateObj) {
+      try {
+        var formatter = new Intl.DateTimeFormat("en-US", {
+          timeZone: "Asia/Kuala_Lumpur",
+          weekday: "short",
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: true
+        });
+        var parts = formatter.formatToParts(dateObj);
+        var map = {};
+        for (var i = 0; i < parts.length; i++) {
+          map[parts[i].type] = parts[i].value;
+        }
+        var dayMap = {
+          Sun: "Ahad", Mon: "Isnin", Tue: "Selasa", Wed: "Rabu",
+          Thu: "Khamis", Fri: "Jumaat", Sat: "Sabtu"
+        };
+        var monthMap = {
+          Jan: "Jan", Feb: "Feb", Mar: "Mac", Apr: "Apr",
+          May: "Mei", Jun: "Jun", Jul: "Jul", Aug: "Ogos",
+          Sep: "Sep", Oct: "Okt", Nov: "Nov", Dec: "Dis"
+        };
+        var hari = dayMap[map.weekday] || map.weekday;
+        var bulan = monthMap[map.month] || map.month;
+        var ampm = (map.dayPeriod || "").toUpperCase();
+        var prefixHari = hari ? hari + ", " : "";
+        return prefixHari + map.day + " " + bulan + " " + map.year + ", " + map.hour + ":" + map.minute + ":" + map.second + " " + ampm + " MYT";
+      } catch (e) {
+        var h = dateObj.getHours();
+        var ampmFallback = h >= 12 ? "PM" : "AM";
+        var h12 = h % 12;
+        if (h12 === 0) h12 = 12;
+        var min = String(dateObj.getMinutes()).padStart(2, "0");
+        var sec = String(dateObj.getSeconds()).padStart(2, "0");
+        return h12 + ":" + min + ":" + sec + " " + ampmFallback + " MYT";
+      }
+    }
+
+    function updateClock() {
+      var clockEl = byId("mytClock");
+      if (clockEl) clockEl.textContent = formatMYT(new Date());
+    }
+
+    function hideBottomToast() {
+      clearTimeout(toastTimer);
+      var toast = byId("bottomToast");
+      if (toast) toast.classList.remove("open");
+    }
+
+    function showAlert(msg, type) {
+      var toast = byId("bottomToast");
+      var msgEl = byId("bottomToastMsg");
+      if (!toast || !msgEl) return;
+      clearTimeout(toastTimer);
+      msgEl.textContent = msg;
+      toast.className = "bottom-toast " + (type || "error") + " open";
+      toastTimer = setTimeout(function () {
+        toast.classList.remove("open");
+      }, 4200);
+    }
+
+    function clearAlert() {
+      hideBottomToast();
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function escapeCsvCell(val) {
+      var text = String(val === undefined || val === null ? "" : val);
+      text = text.replace(/\r?\n/g, " ");
+      if (/^[=+\-@]/.test(text)) {
+        text = "'" + text;
+      }
+      if (/[",]/.test(text)) {
+        return '"' + text.replace(/"/g, '""') + '"';
+      }
+      return text;
+    }
+
+    function setRating(val) {
+      if (document.activeElement && document.activeElement.blur) {
+        document.activeElement.blur();
+      }
+      var num = Number(val);
+      selectedRating = (num >= 1 && num <= 5) ? Math.floor(num) : 5;
+      var btns = byId("starPicker").querySelectorAll(".star-btn");
+      for (var i = 0; i < btns.length; i++) {
+        if (i < selectedRating) btns[i].classList.add("active");
+        else btns[i].classList.remove("active");
+      }
+      var labelBintang = selectedRating === 1 ? "1 Bintang" : selectedRating + " Bintang";
+      var curLabel = byId("ratingCurrentLabel");
+      if (curLabel) {
+        curLabel.innerHTML = "Dipilih: " + selectedRating + " / 5 &#9733;";
+      }
+      byId("starQuoteBanner").textContent = labelBintang + " — " + getStarQuote(selectedRating);
+    }
+
+    function setFilter(val) {
+      var num = Number(val);
+      activeFilter = (num >= 1 && num <= 5) ? Math.floor(num) : 0;
+      var chips = byId("filterBar").querySelectorAll(".filter-pill[data-filter]");
+      for (var i = 0; i < chips.length; i++) {
+        var f = Number(chips[i].getAttribute("data-filter"));
+        if (f === activeFilter) chips[i].classList.add("active");
+        else chips[i].classList.remove("active");
+      }
+      renderAll();
+    }
+
+    function toggleRepeatOnlyFilter() {
+      repeatOnlyFilter = !repeatOnlyFilter;
+      var btn = byId("repeatFilterBtn");
+      if (btn) {
+        if (repeatOnlyFilter) btn.classList.add("active");
+        else btn.classList.remove("active");
+      }
+      renderAll();
+    }
+
+    function setSort(val) {
+      var allowed = { latest: true, highest_rating: true };
+      activeSort = allowed[val] ? val : "latest";
+      renderAll();
+    }
+
+    function normalizeReviewRecord(rawObj, recordId) {
+      if (!rawObj || typeof rawObj !== "object") return null;
+      var custName = cleanText(rawObj.name || rawObj.username || "", MAX_NAME_LENGTH);
+      if (custName.length < 2) return null;
+
+      var cmt = cleanMultilineText(rawObj.comment || "", MAX_COMMENT_LENGTH);
+      if (cmt.length < 3) return null;
+
+      var rt = Number(rawObj.rating);
+      rt = (rt >= 1 && rt <= 5) ? Math.floor(rt) : 5;
+
+      var created = Number(rawObj.createdAt);
+      if (!isFinite(created) || created <= 0) created = Date.now();
+
+      var cid = sanitizeCustomerIdValue(rawObj.customerId);
+      var srv = cleanText(rawObj.service || "Nokos WhatsApp Fresh", 48) || "Nokos WhatsApp Fresh";
+      var quoteVal = STAR_QUOTES[rt] || getStarQuote(rt);
+      var tsVal = ensureDayInTimestamp(rawObj.timestampMYT, created);
+
+      return {
+        id: recordId ? String(recordId) : "",
+        customerId: cid,
+        name: custName,
+        service: srv,
+        rating: rt,
+        ratingQuote: quoteVal,
+        comment: cmt,
+        createdAt: created,
+        timestampMYT: tsVal
+      };
+    }
+
+    function rebuildReviewsFromMap() {
+      var arr = [];
+      var keys = Object.keys(reviewsMap);
+      for (var i = 0; i < keys.length; i++) {
+        var k = keys[i];
+        var norm = normalizeReviewRecord(reviewsMap[k], k);
+        if (norm) {
+          reviewsMap[k] = norm;
+          arr.push(norm);
+        }
+      }
+      arr.sort(function (a, b) {
+        return (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0);
       });
-      entries.sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0));
-      renderReviews(entries);
-    }, error => {
-      console.error(error);
-      reviewsEl.innerHTML = '<div class="empty">Tidak dapat membaca database realtime. Semak Firebase Realtime Database Rules.</div>';
+      reviews = arr;
+    }
+
+    function saveLocalCache() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(reviews)); } catch (e) {}
+    }
+
+    function loadLocalCache() {
+      try {
+        var raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            reviewsMap = {};
+            for (var i = 0; i < parsed.length; i++) {
+              var entry = parsed[i];
+              var key = (entry && entry.id) ? String(entry.id) : ("local_" + i + "_" + ((entry && entry.createdAt) || Date.now()));
+              var norm = normalizeReviewRecord(entry, key);
+              if (norm) {
+                reviewsMap[key] = norm;
+              }
+            }
+            rebuildReviewsFromMap();
+            if (reviews.length > 0) {
+              hasLoadedOnce = true;
+            }
+          }
+        }
+      } catch (e) {}
+    }
+
+    function renderSkeletonFeed() {
+      var listEl = byId("reviewsList");
+      listEl.innerHTML =
+        '<div class="skeleton-card" aria-hidden="true">' +
+          '<div class="skeleton-line med"></div>' +
+          '<div class="skeleton-line full"></div>' +
+          '<div class="skeleton-line short"></div>' +
+        "</div>" +
+        '<div class="skeleton-card" aria-hidden="true">' +
+          '<div class="skeleton-line med"></div>' +
+          '<div class="skeleton-line full"></div>' +
+          '<div class="skeleton-line short"></div>' +
+        "</div>";
+    }
+
+    function highlightNewCard(reviewId) {
+      if (!reviewId) return;
+      highlightedReviewId = String(reviewId);
+      clearTimeout(highlightClearTimer);
+      highlightClearTimer = setTimeout(function () {
+        highlightedReviewId = "";
+        renderAll();
+      }, 3200);
+    }
+
+    function applyCloudSnapshot(dataObj) {
+      hasLoadedOnce = true;
+      reviewsMap = {};
+      if (dataObj && typeof dataObj === "object") {
+        var keys = Object.keys(dataObj);
+        for (var i = 0; i < keys.length; i++) {
+          var k = keys[i];
+          var norm = normalizeReviewRecord(dataObj[k], k);
+          if (norm) {
+            reviewsMap[k] = norm;
+          }
+        }
+      }
+      rebuildReviewsFromMap();
+      saveLocalCache();
+      renderAll();
+      if (adminUnlocked) {
+        byId("adminStatus").textContent = "Realtime aktif (" + reviews.length + " feedback).";
+      }
+    }
+
+    function applyCloudPatch(pathStr, dataVal) {
+      hasLoadedOnce = true;
+      var cleanPath = String(pathStr || "/").replace(/^\/+|\/+$/g, "");
+      if (!cleanPath) {
+        applyCloudSnapshot(dataVal);
+        return;
+      }
+
+      var parts = cleanPath.split("/");
+      var recordId = parts[0];
+
+      if (parts.length === 1) {
+        if (dataVal === null || dataVal === undefined) {
+          delete reviewsMap[recordId];
+        } else {
+          var norm = normalizeReviewRecord(dataVal, recordId);
+          if (norm) {
+            reviewsMap[recordId] = norm;
+            highlightNewCard(recordId);
+          }
+        }
+      } else if (parts.length > 1 && reviewsMap[recordId]) {
+        var fieldKey = parts[1];
+        if (dataVal === null || dataVal === undefined) {
+          delete reviewsMap[recordId][fieldKey];
+        } else {
+          reviewsMap[recordId][fieldKey] = dataVal;
+        }
+        var updatedNorm = normalizeReviewRecord(reviewsMap[recordId], recordId);
+        if (updatedNorm) {
+          reviewsMap[recordId] = updatedNorm;
+        } else {
+          delete reviewsMap[recordId];
+        }
+      }
+
+      rebuildReviewsFromMap();
+      saveLocalCache();
+      renderAll();
+      if (adminUnlocked) {
+        byId("adminStatus").textContent = "Realtime dikemas kini (" + reviews.length + " feedback).";
+      }
+    }
+
+    function startRealtimeStream() {
+      if (realtimeEventSource) {
+        try { realtimeEventSource.close(); } catch (e) {}
+        realtimeEventSource = null;
+      }
+      clearTimeout(reconnectTimer);
+
+      if (typeof window.EventSource === "undefined") {
+        fetchCloudReviews();
+        return;
+      }
+
+      var streamUrl = getFeedbackEndpoint("");
+      try {
+        var es = new EventSource(streamUrl);
+        realtimeEventSource = es;
+
+        es.onopen = function () {
+          setConnectionState(true, "Live");
+        };
+
+        es.addEventListener("put", function (event) {
+          setConnectionState(true, "Live");
+          try {
+            var msg = JSON.parse(event.data || "{}");
+            if (msg.path === "/") {
+              applyCloudSnapshot(msg.data);
+            } else {
+              applyCloudPatch(msg.path, msg.data);
+            }
+          } catch (err) {}
+        });
+
+        es.addEventListener("patch", function (event) {
+          setConnectionState(true, "Live");
+          try {
+            var msg = JSON.parse(event.data || "{}");
+            var basePath = String(msg.path || "/").replace(/^\/+|\/+$/g, "");
+            if (!basePath && msg.data && typeof msg.data === "object") {
+              var patchKeys = Object.keys(msg.data);
+              for (var i = 0; i < patchKeys.length; i++) {
+                var pk = patchKeys[i];
+                applyCloudPatch(pk, msg.data[pk]);
+              }
+            } else if (basePath) {
+              applyCloudPatch(basePath, msg.data);
+            }
+          } catch (err) {}
+        });
+
+        es.addEventListener("keep-alive", function () {
+          setConnectionState(true, "Live");
+        });
+
+        es.onerror = function () {
+          setConnectionState(false, "Reconnecting");
+          try { es.close(); } catch (e) {}
+          realtimeEventSource = null;
+          clearTimeout(reconnectTimer);
+          reconnectTimer = setTimeout(function () {
+            startRealtimeStream();
+          }, 3000);
+        };
+      } catch (e) {
+        setConnectionState(false, "Offline");
+        fetchCloudReviews();
+      }
+    }
+
+    function getReviewFingerprint(item) {
+      return [
+        sanitizeCustomerIdValue(item.customerId),
+        String(item.name || "").trim().toLowerCase(),
+        String(item.service || "").trim().toLowerCase(),
+        Number(item.rating) || 5,
+        Number(item.createdAt) || 0,
+        String(item.comment || "").trim().toLowerCase()
+      ].join("|");
+    }
+
+    function isDuplicateReview(candidate, existingList) {
+      var candId = candidate && candidate.id ? String(candidate.id) : "";
+      var candFp = getReviewFingerprint(candidate);
+      for (var i = 0; i < existingList.length; i++) {
+        var ex = existingList[i];
+        if (candId && ex.id && String(ex.id) === candId) {
+          return true;
+        }
+        if (getReviewFingerprint(ex) === candFp) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function sortReviewsList(arr) {
+      var copy = arr.slice();
+      copy.sort(function (a, b) {
+        if (activeSort === "highest_rating") {
+          var diffRating = (Number(b.rating) || 0) - (Number(a.rating) || 0);
+          if (diffRating !== 0) return diffRating;
+        }
+        return (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0);
+      });
+      return copy;
+    }
+
+    function renderAll() {
+      var total = reviews.length;
+      var sumStars = 0;
+      var fiveStarCount = 0;
+      var repeatTotalCount = 0;
+      var currentMonthInfo = getMYTMonthYearKey(new Date());
+      var thisMonthCount = 0;
+      var purchaseCounts = buildPurchaseCountMap(reviews);
+
+      for (var i = 0; i < total; i++) {
+        var rVal = Number(reviews[i].rating) || 0;
+        sumStars += rVal;
+        if (rVal === 5) fiveStarCount += 1;
+        if (isRepeatCustomer(reviews[i], purchaseCounts)) repeatTotalCount += 1;
+        var itemDate = new Date(Number(reviews[i].createdAt) || 0);
+        if (!isNaN(itemDate.getTime()) && getMYTMonthYearKey(itemDate).key === currentMonthInfo.key) {
+          thisMonthCount += 1;
+        }
+      }
+      var avg = total > 0 ? (sumStars / total).toFixed(1) : "0.0";
+
+      byId("statAvg").textContent = avg;
+      byId("statTotal").textContent = total.toLocaleString("en-US");
+      byId("statMonth").textContent = thisMonthCount.toLocaleString("en-US");
+      byId("statMonthLabel").textContent = currentMonthInfo.label;
+      byId("statFiveStar").textContent = fiveStarCount.toLocaleString("en-US");
+
+      var repeatBtn = byId("repeatFilterBtn");
+      if (repeatBtn) {
+        repeatBtn.textContent = "Repeat Customer (" + repeatTotalCount + ")";
+      }
+
+      var listEl = byId("reviewsList");
+      if (!hasLoadedOnce && total === 0) {
+        renderSkeletonFeed();
+        return;
+      }
+
+      var filtered = [];
+      for (var f = 0; f < reviews.length; f++) {
+        var rItem = reviews[f];
+        var rStars = Math.min(5, Math.max(1, Number(rItem.rating) || 5));
+        var isRepeat = isRepeatCustomer(rItem, purchaseCounts);
+        var matchStar = (activeFilter === 0 || rStars === activeFilter);
+        var matchRepeat = (!repeatOnlyFilter || isRepeat);
+        if (matchStar && matchRepeat) {
+          filtered.push(rItem);
+        }
+      }
+
+      filtered = sortReviewsList(filtered);
+
+      if (filtered.length === 0) {
+        var msgEmpty;
+        if (total === 0) {
+          msgEmpty = "Belum ada feedback lagi. Jadilah pelanggan pertama berkongsi pengalaman anda di SyahStore Nokos!";
+        } else if (repeatOnlyFilter) {
+          msgEmpty = "Tiada feedback daripada Repeat Customer untuk penapis ini.";
+        } else {
+          msgEmpty = "Tiada feedback untuk penapis bintang yang dipilih.";
+        }
+        listEl.innerHTML = '<div class="empty-state">' + msgEmpty + "</div>";
+        return;
+      }
+
+      var html = "";
+      for (var j = 0; j < filtered.length; j++) {
+        var item = filtered[j];
+        var starsCount = Math.min(5, Math.max(1, Number(item.rating) || 5));
+        var starsHtml = "";
+        for (var s = 0; s < 5; s++) {
+          starsHtml += s < starsCount ? "&#9733;" : "&#9734;";
+        }
+        var rawBuyerName = String(item.name || "Pelanggan").trim() || "Pelanggan";
+        var initial = escapeHtml(rawBuyerName.charAt(0));
+        var maskedName = escapeHtml(censorCustomerName(rawBuyerName));
+        var displayId = escapeHtml(getDisplayCustomerId(item));
+        var autoIdHtml = '<span class="auto-id-tag">ID: ' + displayId + "</span>";
+        var buyerPurchaseCount = getPurchaseCountForItem(item, purchaseCounts);
+        var countTagHtml = '<span class="purchase-count-tag">' + buyerPurchaseCount + "x Urusan</span>";
+        var repeatCustomerHtml = isRepeatCustomer(item, purchaseCounts)
+          ? '<span class="repeat-customer-tag">&#8635; Repeat Customer</span>'
+          : "";
+        var verifiedHtml = '<span class="verified-tag">&#10003; Disahkan</span>';
+        var serviceHtml = '<span class="service-tag">' + escapeHtml(item.service || "Nokos WhatsApp Fresh") + "</span>";
+        var quoteText = escapeHtml(getStarQuote(starsCount));
+        var commentHtml = '<p class="feedback-comment">' + escapeHtml(item.comment) + "</p>";
+        var fullTimeWithDay = ensureDayInTimestamp(item.timestampMYT, item.createdAt);
+        var delHtml = adminUnlocked
+          ? '<button type="button" class="btn btn-danger" onclick="deleteReview(\'' + escapeHtml(item.id) + '\')">Padam Feedback</button>'
+          : "";
+        var cardClass = (highlightedReviewId && String(item.id) === highlightedReviewId)
+          ? "feedback-card just-added"
+          : "feedback-card";
+
+        html +=
+          '<article class="' + cardClass + '" data-review-id="' + escapeHtml(item.id) + '">' +
+            '<div class="feedback-top">' +
+              '<div class="customer-row">' +
+                '<div class="avatar-box">' + initial + "</div>" +
+                '<div>' +
+                  '<div class="customer-name">' + maskedName + "</div>" +
+                  '<div class="primary-pills-row">' +
+                    serviceHtml +
+                    verifiedHtml +
+                    repeatCustomerHtml +
+                  "</div>" +
+                "</div>" +
+              "</div>" +
+              '<div class="rating-box">' +
+                '<div class="stars-display">' + starsHtml + "</div>" +
+                '<span class="rating-caption">' + quoteText + "</span>" +
+              "</div>" +
+            "</div>" +
+            commentHtml +
+            '<div class="meta-badges-row">' +
+              autoIdHtml +
+              countTagHtml +
+            "</div>" +
+            '<div class="feedback-footer">' +
+              "<span>" + escapeHtml(fullTimeWithDay) + "</span>" +
+              delHtml +
+            "</div>" +
+          "</article>";
+      }
+      listEl.innerHTML = html;
+    }
+
+    function fetchCloudReviews(silent) {
+      if (!silent && !hasLoadedOnce && reviews.length === 0) {
+        renderSkeletonFeed();
+      }
+      var url = getFeedbackEndpoint("");
+      fetch(url, { cache: "no-store" })
+        .then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.json();
+        })
+        .then(function (data) {
+          setConnectionState(true, "Live");
+          applyCloudSnapshot(data);
+        })
+        .catch(function (err) {
+          hasLoadedOnce = true;
+          if (!silent) {
+            setConnectionState(false, "Offline");
+            loadLocalCache();
+            renderAll();
+            if (adminUnlocked) {
+              byId("adminStatus").textContent = "Mod tempatan / ralat awan: " + err.message;
+            }
+          }
+        });
+    }
+
+    function openSubmitConfirmModal(payloadObj) {
+      pendingReviewPayload = payloadObj;
+      byId("confirmNameVal").textContent = censorCustomerName(payloadObj.name);
+      byId("confirmServiceVal").textContent = payloadObj.service;
+      byId("confirmRatingVal").textContent = payloadObj.rating + " / 5 ★ (" + getStarQuote(payloadObj.rating) + ")";
+      byId("confirmCommentVal").textContent = payloadObj.comment;
+      byId("confirmSubmitModal").classList.add("open");
+    }
+
+    function closeSubmitConfirmModal() {
+      pendingReviewPayload = null;
+      byId("confirmSubmitModal").classList.remove("open");
+    }
+
+    function submitReviewForm(e) {
+      if (e) e.preventDefault();
+      clearAlert();
+
+      if (isSubmittingReview) return;
+
+      if (isInSilentCooldown()) {
+        showAlert("Feedback anda baru sahaja direkodkan. Sila tunggu sebentar sebelum menghantar lagi.", "error");
+        return;
+      }
+
+      var customerName = cleanText(byId("customerNameInput").value, MAX_NAME_LENGTH);
+      var serviceType = cleanText(byId("serviceTypeSelect").value, 48) || "Nokos WhatsApp Fresh";
+      var comment = cleanMultilineText(byId("commentInput").value, MAX_COMMENT_LENGTH);
+
+      if (customerName.length < 2) {
+        showAlert("Sila masukkan Nama pelanggan (sekurang-kurangnya 2 huruf).", "error");
+        return;
+      }
+      if (comment.length < 3) {
+        showAlert("Sila tulis komen / pengalaman (sekurang-kurangnya 3 huruf).", "error");
+        return;
+      }
+
+      var safeRating = (selectedRating >= 1 && selectedRating <= 5) ? Math.floor(selectedRating) : 5;
+      var autoCustomerId = getOrCreateAutoCustomerId();
+
+      var draftReview = {
+        customerId: autoCustomerId,
+        name: customerName,
+        service: serviceType,
+        rating: safeRating,
+        ratingQuote: getStarQuote(safeRating),
+        comment: comment
+      };
+
+      openSubmitConfirmModal(draftReview);
+    }
+
+    function executeConfirmedReviewSubmit() {
+      if (!pendingReviewPayload || isSubmittingReview) {
+        closeSubmitConfirmModal();
+        return;
+      }
+
+      var newReview = {
+        customerId: pendingReviewPayload.customerId,
+        name: pendingReviewPayload.name,
+        service: pendingReviewPayload.service,
+        rating: pendingReviewPayload.rating,
+        ratingQuote: pendingReviewPayload.ratingQuote,
+        comment: pendingReviewPayload.comment,
+        createdAt: Date.now(),
+        timestampMYT: formatMYT(new Date())
+      };
+
+      closeSubmitConfirmModal();
+
+      var btn = byId("submitBtn");
+      isSubmittingReview = true;
+      btn.disabled = true;
+      btn.textContent = "Menghantar...";
+
+      fetch(getFeedbackEndpoint(""), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(newReview)
+      })
+        .then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.json();
+        })
+        .then(function (created) {
+          hasLoadedOnce = true;
+          var assignedId = (created && created.name) ? String(created.name).replace(/[^A-Za-z0-9_-]/g, "") : "";
+          if (!assignedId) assignedId = String(Date.now());
+          newReview.id = assignedId;
+          reviewsMap[assignedId] = newReview;
+          rebuildReviewsFromMap();
+          saveLocalCache();
+
+          if (activeFilter !== 0 && activeFilter !== newReview.rating) {
+            setFilter(0);
+          }
+          if (repeatOnlyFilter) {
+            var nextCounts = buildPurchaseCountMap(reviews);
+            if (!isRepeatCustomer(newReview, nextCounts)) {
+              toggleRepeatOnlyFilter();
+            }
+          }
+          if (activeSort !== "latest") {
+            activeSort = "latest";
+            byId("sortSelect").value = "latest";
+          }
+
+          highlightNewCard(assignedId);
+          renderAll();
+
+          byId("reviewForm").reset();
+          setRating(5);
+          refreshDeviceIdChip();
+          startSilentCooldown(COOLDOWN_SECONDS);
+          showAlert("Terima kasih! Feedback anda terus dipaparkan secara realtime.", "success");
+
+          var feedEl = byId("feedSection");
+          if (feedEl && feedEl.scrollIntoView) {
+            feedEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        })
+        .catch(function () {
+          showAlert("Gagal menghantar ke database awan. Sila semak sambungan atau Rules Firebase.", "error");
+        })
+        .finally(function () {
+          isSubmittingReview = false;
+          btn.disabled = false;
+          btn.textContent = "Hantar Feedback Sekarang";
+        });
+    }
+
+    function deleteReview(id) {
+      if (!adminUnlocked) return;
+      var cleanId = String(id || "").trim().replace(/[^A-Za-z0-9_-]/g, "");
+      if (!cleanId) return;
+      fetch(getFeedbackEndpoint(encodeURIComponent(cleanId)), { method: "DELETE" })
+        .then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          delete reviewsMap[cleanId];
+          rebuildReviewsFromMap();
+          saveLocalCache();
+          renderAll();
+          byId("adminStatus").textContent = "Feedback berjaya dipadam.";
+        })
+        .catch(function (err) {
+          byId("adminStatus").textContent = "Gagal memadam: " + err.message;
+        });
+    }
+
+    function toggleAdminPanel() {
+      if (adminUnlocked) {
+        var bodyEl = byId("adminBody");
+        var isOpen = bodyEl.classList.toggle("open");
+        byId("toggleAdminBtn").textContent = isOpen ? "Sorok Panel" : "Buka Panel";
+      } else {
+        var box = byId("pinBox");
+        box.style.display = box.style.display === "none" ? "block" : "none";
+      }
+    }
+
+    function cancelPinBox() {
+      byId("pinInput").value = "";
+      byId("pinBox").style.display = "none";
+    }
+
+    function unlockAdmin() {
+      if (byId("pinInput").value.trim() === OWNER_PIN) {
+        adminUnlocked = true;
+        markOwnerDevice();
+        byId("adminBox").classList.add("visible-to-owner");
+        byId("pinInput").value = "";
+        byId("pinBox").style.display = "none";
+        byId("adminBody").classList.add("open");
+        byId("toggleAdminBtn").textContent = "Sorok Panel";
+        byId("lockAdminBtn").style.display = "inline-flex";
+        byId("adminSubtitle").textContent = "Mod Admin Aktif • Butang padam dipaparkan";
+        byId("adminStatus").textContent = "Mod Pemilik aktif.";
+        renderAll();
+      } else {
+        byId("pinInput").value = "";
+        showAlert("PIN Pemilik salah.", "error");
+      }
+    }
+
+    function lockAdmin() {
+      adminUnlocked = false;
+      byId("pinInput").value = "";
+      byId("pinBox").style.display = "none";
+      byId("adminBody").classList.remove("open");
+      byId("toggleAdminBtn").textContent = "Buka Admin";
+      byId("lockAdminBtn").style.display = "none";
+      byId("adminSubtitle").textContent = "Terkunci • Khas untuk pentadbir kedai";
+      byId("adminStatus").textContent = "";
+      byId("adminBox").classList.remove("visible-to-owner");
+      renderAll();
+    }
+
+    function saveDbAndSync() {
+      if (!adminUnlocked) return;
+      var val = byId("dbUrlInput").value.trim();
+      var safeVal = sanitizeDatabaseBaseUrl(val);
+      if (!safeVal) {
+        byId("adminStatus").textContent = "URL Firebase tidak sah. Sila guna URL https://...firebasedatabase.app atau firebaseio.com.";
+        return;
+      }
+      byId("dbUrlInput").value = safeVal;
+      try { localStorage.setItem(DB_URL_KEY, safeVal); } catch (e) {}
+      fetchCloudReviews();
+      startRealtimeStream();
+    }
+
+    function exportSummaryCsv() {
+      if (!adminUnlocked) return;
+      var headers = [
+        "Bil",
+        "Auto ID",
+        "Jumlah Urusan ID",
+        "Nama Tersensor",
+        "Servis",
+        "Rating",
+        "Ringkasan Rating",
+        "Waktu MYT",
+        "Feedback / Komen"
+      ];
+      var lines = [headers.map(escapeCsvCell).join(",")];
+      var purchaseCounts = buildPurchaseCountMap(reviews);
+
+      for (var i = 0; i < reviews.length; i++) {
+        var item = reviews[i];
+        var rt = Math.min(5, Math.max(1, Number(item.rating) || 5));
+        var row = [
+          i + 1,
+          getDisplayCustomerId(item),
+          getPurchaseCountForItem(item, purchaseCounts) + "x",
+          censorCustomerName(item.name || "Pelanggan"),
+          item.service || "Nokos WhatsApp Fresh",
+          rt,
+          getStarQuote(rt),
+          ensureDayInTimestamp(item.timestampMYT, item.createdAt),
+          item.comment || ""
+        ];
+        lines.push(row.map(escapeCsvCell).join(","));
+      }
+
+      var csvContent = "\uFEFF" + lines.join("\r\n");
+      var blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "syahstore_nokos_laporan_" + Date.now() + ".csv";
+      a.click();
+      byId("adminStatus").textContent = "Ringkasan laporan .csv berjaya dimuat turun (" + reviews.length + " rekod).";
+    }
+
+    function exportBackupJson() {
+      if (!adminUnlocked) return;
+      var blob = new Blob([JSON.stringify(reviews, null, 2)], { type: "application/json" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "syahstore_nokos_backup_" + Date.now() + ".json";
+      a.click();
+      byId("adminStatus").textContent = "Fail sandaran .json berjaya dimuat turun (" + reviews.length + " feedback).";
+    }
+
+    function triggerImportJson() {
+      if (!adminUnlocked) return;
+      byId("importJsonFile").click();
+    }
+
+    function uploadItemsToCloud(listItems, statusMessage) {
+      if (!adminUnlocked) return;
+      var uniqueNewItems = [];
+      var skippedCount = 0;
+      var combinedPool = reviews.slice();
+
+      for (var i = 0; i < listItems.length; i++) {
+        var norm = normalizeReviewRecord(listItems[i], "");
+        if (norm) {
+          if (isDuplicateReview(norm, combinedPool)) {
+            skippedCount += 1;
+            continue;
+          }
+
+          var payload = {
+            customerId: norm.customerId || generateAutoCustomerId(),
+            name: norm.name,
+            service: norm.service,
+            rating: norm.rating,
+            ratingQuote: norm.ratingQuote,
+            comment: norm.comment,
+            createdAt: norm.createdAt,
+            timestampMYT: norm.timestampMYT
+          };
+          uniqueNewItems.push(payload);
+          combinedPool.push(norm);
+        }
+      }
+
+      if (uniqueNewItems.length === 0) {
+        byId("adminStatus").textContent = skippedCount > 0
+          ? "Tiada feedback baharu dimuat naik (" + skippedCount + " pendua dielakkan)."
+          : "Tiada data feedback sah ditemui untuk dimuat naik.";
+        return;
+      }
+
+      byId("adminStatus").textContent = "Sedang memuat naik " + uniqueNewItems.length + " feedback baharu ke awan...";
+
+      var chain = Promise.resolve();
+      uniqueNewItems.forEach(function (payload) {
+        chain = chain.then(function () {
+          return fetch(getFeedbackEndpoint(""), {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+        });
+      });
+
+      chain
+        .then(function () {
+          fetchCloudReviews();
+          var skipNote = skippedCount > 0 ? ", " + skippedCount + " pendua dielakkan" : "";
+          byId("adminStatus").textContent = statusMessage + " (" + uniqueNewItems.length + " feedback" + skipNote + ").";
+        })
+        .catch(function (err) {
+          byId("adminStatus").textContent = "Ralat muat naik semula ke awan: " + err.message;
+        });
+    }
+
+    function handleImportJson(input) {
+      if (!adminUnlocked) return;
+      var file = input.files && input.files[0];
+      if (!file) return;
+      if (file.size > 5 * 1024 * 1024) {
+        byId("adminStatus").textContent = "Fail sandaran terlalu besar (maksimum 5 MB).";
+        input.value = "";
+        return;
+      }
+      var reader = new FileReader();
+      reader.onload = function () {
+        try {
+          var imported = JSON.parse(reader.result);
+          if (!Array.isArray(imported)) throw new Error("Format JSON tidak sah.");
+          uploadItemsToCloud(imported, "Sandaran JSON berjaya dimuat naik semula ke awan");
+        } catch (err) {
+          byId("adminStatus").textContent = "Ralat import JSON: " + err.message;
+        } finally {
+          input.value = "";
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function restoreLocalToCloud() {
+      if (!adminUnlocked) return;
+      loadLocalCache();
+      if (!reviews || reviews.length === 0) {
+        byId("adminStatus").textContent = "Tiada feedback dalam cache peranti untuk dimuat naik semula.";
+        return;
+      }
+      uploadItemsToCloud(reviews, "Semakan cache peranti ke awan selesai");
+    }
+
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) {
+        fetchCloudReviews(true);
+        if (!realtimeEventSource) {
+          startRealtimeStream();
+        }
+      }
     });
+
+    loadSavedTheme();
+    refreshDeviceIdChip();
+    byId("dbUrlInput").value = getDbUrl();
+    setRating(5);
+    updateClock();
+    setInterval(updateClock, 1000);
+    loadLocalCache();
+    renderAll();
+    fetchCloudReviews();
+    startRealtimeStream();
+    fallbackPollTimer = setInterval(function () {
+      if (!realtimeEventSource || realtimeEventSource.readyState !== 1) {
+        fetchCloudReviews(true);
+      }
+    }, 8000);
   </script>
 </body>
 </html>
