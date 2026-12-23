@@ -1499,6 +1499,7 @@
         var entry = filtered[j];
         var repeatTimes = countsById[entry.customerId] || 1;
         var showRepeatOnThisCard = Boolean(badgeEntryIds[entry.id]);
+        var footerCountLabel = showRepeatOnThisCard ? (repeatTimes + "x") : "1x";
         var stars = "★".repeat(entry.rating) + "☆".repeat(5 - entry.rating);
         var isHighlight = lastAddedId && entry.id === lastAddedId;
 
@@ -1540,7 +1541,7 @@
             adminControlsHtml +
             '<div class="fb-foot">' +
               '<span>' + esc(fmtMYT(new Date(entry.createdAt))) + '</span>' +
-              '<span>' + repeatTimes + 'x</span>' +
+              '<span>' + footerCountLabel + '</span>' +
             '</div>' +
           '</article>';
       }
