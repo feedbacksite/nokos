@@ -1137,7 +1137,7 @@
     <header class="hero-card">
       <div class="hero-top">
         <div class="brand-group">
-          <div class="brand-mark" onclick="handleSecretTap()" title="SyahStore Nokos">&#9733;</div>
+          <div class="brand-mark" onclick="handleSecretTap()" title="SyahStore Nokos (Klik 5x untuk Admin)">&#9733;</div>
           <div>
             <span class="hero-kicker">Official Storefront Board</span>
             <h1 class="hero-title">Feedback Customer <span class="store-highlight">SyahStore Nokos</span></h1>
@@ -1316,11 +1316,12 @@
 
       <div id="adminBody" class="admin-drawer">
         <div class="field-group">
-          <label for="dbUrlInput">URL Firebase Realtime Database</label>
+          <label for="dbUrlInput">URL Firebase Realtime Database (Nokos)</label>
           <input type="url" id="dbUrlInput" />
         </div>
         <div class="admin-actions">
           <button type="button" class="btn btn-secondary" onclick="saveDbAndSync()">Simpan URL &amp; Tarik Data</button>
+          <button type="button" class="btn btn-secondary" onclick="resetToNokosDefaultUrl()">Reset ke URL Nokos</button>
           <button type="button" class="btn btn-secondary" onclick="exportSummaryCsv()">Eksport Ringkasan (.csv)</button>
           <button type="button" class="btn btn-secondary" onclick="exportBackupJson()">Muat Turun Sandaran (.json)</button>
           <button type="button" class="btn btn-secondary" onclick="triggerImportJson()">Upload / Pulih Sandaran (.json)</button>
@@ -1376,12 +1377,12 @@
     var DEFAULT_DB_URL = "https://nokos-675be-default-rtdb.asia-southeast1.firebasedatabase.app";
     var DB_ROOT_PATH = "feedback";
     var OWNER_PIN = "132343";
-    var STORAGE_KEY = "syahstore_nokos_cache_v1";
-    var OWNER_DEVICE_KEY = "syahstore_nokos_owner_flag_v1";
-    var DB_URL_KEY = "syahstore_nokos_db_url_v1";
-    var CUSTOMER_ID_KEY = "syahstore_nokos_customer_id_v1";
-    var COOLDOWN_KEY = "syahstore_nokos_cooldown_until_v1";
-    var THEME_KEY = "syahstore_nokos_theme_v1";
+    var STORAGE_KEY = "syahstore_nokos_675be_cache_v1";
+    var OWNER_DEVICE_KEY = "syahstore_nokos_675be_owner_flag_v1";
+    var DB_URL_KEY = "syahstore_nokos_675be_db_url_v1";
+    var CUSTOMER_ID_KEY = "syahstore_nokos_675be_customer_id_v1";
+    var COOLDOWN_KEY = "syahstore_nokos_675be_cooldown_until_v1";
+    var THEME_KEY = "syahstore_nokos_675be_theme_v1";
     var COOLDOWN_SECONDS = 30;
     var REPEAT_CUSTOMER_MIN_COUNT = 2;
     var MAX_NAME_LENGTH = 32;
@@ -1429,11 +1430,8 @@
       try { localStorage.setItem(THEME_KEY, chosen); } catch (e) {}
       var chips = document.querySelectorAll(".theme-chip");
       for (var i = 0; i < chips.length; i++) {
-        if (chips[i].getAttribute("data-theme-val") === chosen) {
-          chips[i].classList.add("active");
-        } else {
-          chips[i].classList.remove("active");
-        }
+        if (chips[i].getAttribute("data-theme-val") === chosen) chips[i].classList.add("active");
+        else chips[i].classList.remove("active");
       }
     }
 
@@ -1463,6 +1461,15 @@
       var safeSaved = sanitizeDatabaseBaseUrl(saved);
       if (safeSaved) return safeSaved;
       return sanitizeDatabaseBaseUrl(DEFAULT_DB_URL) || DEFAULT_DB_URL.replace(/\/+$/, "");
+    }
+
+    function resetToNokosDefaultUrl() {
+      if (!adminUnlocked) return;
+      try { localStorage.removeItem(DB_URL_KEY); } catch (e) {}
+      byId("dbUrlInput").value = DEFAULT_DB_URL;
+      fetchCloudReviews();
+      startRealtimeStream();
+      byId("adminStatus").textContent = "URL dikembalikan ke database khusus Nokos (" + DEFAULT_DB_URL + ").";
     }
 
     function getFeedbackEndpoint(suffix) {
@@ -2436,7 +2443,7 @@
         byId("toggleAdminBtn").textContent = "Sorok Panel";
         byId("lockAdminBtn").style.display = "inline-flex";
         byId("adminSubtitle").textContent = "Mod Admin Aktif • Butang padam dipaparkan";
-        byId("adminStatus").textContent = "Mod Pemilik aktif.";
+        byId("adminStatus").textContent = "Mod Pemilik aktif (" + getDbUrl() + ").";
         renderAll();
       } else {
         byId("pinInput").value = "";
